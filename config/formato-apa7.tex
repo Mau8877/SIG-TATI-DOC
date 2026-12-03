@@ -1,0 +1,109 @@
+% =====================================================================
+%  REGLAS DE FORMATO APA 7
+%  Márgenes de 2.54 cm y papel carta: ver paquetes.tex
+% =====================================================================
+
+% --- Párrafos: doble espacio, sangría 1.27 cm, alineado a la izquierda ---
+\doublespacing
+\newlength{\sangriaapa}
+\setlength{\sangriaapa}{1.27cm}
+\setlength{\parskip}{0pt}
+\AtBeginDocument{%
+  \raggedright
+  \setlength{\parindent}{\sangriaapa}%
+}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+% --- Número de página arriba a la derecha en todas las páginas ---
+\fancypagestyle{apa}{%
+  \fancyhf{}%
+  \fancyhead[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\fancypagestyle{plain}[apa]{}
+\pagestyle{apa}
+
+% --- Niveles de encabezado ---
+%  APA no numera los encabezados; solo se numeran los capítulos.
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+
+% Capítulo = nivel 1: centrado, negrita
+\titleformat{\chapter}[display]
+  {\normalfont\normalsize\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-24pt}{12pt}
+
+% Nivel 2: izquierda, negrita
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{0pt}
+
+% Nivel 3: izquierda, negrita cursiva
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\itshape\raggedright}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
+
+% Nivel 4: con sangría, negrita, punto final y texto en la misma línea
+\titleformat{\subsubsection}[runin]
+  {\normalfont\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\subsubsection}{\sangriaapa}{0pt}{0.5em}
+
+% Nivel 5: igual que el 4, en negrita cursiva
+\titleformat{\paragraph}[runin]
+  {\normalfont\normalsize\bfseries\itshape}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{\sangriaapa}{0pt}{0.5em}
+
+% --- Tablas y figuras ---
+%  Número en negrita, título en cursiva en la línea siguiente, ambos arriba.
+\DeclareCaptionFormat{apa}{#1\par\vspace{4pt}#3\par}
+\captionsetup{
+  format=apa,
+  labelfont=bf,
+  textfont=it,
+  labelsep=none,
+  justification=raggedright,
+  singlelinecheck=false,
+  position=top,
+  skip=6pt
+}
+% Numeración corrida en todo el documento (Tabla 1, 2, 3...)
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+
+\graphicspath{{recursos/imagenes/}}
+
+% --- Citas en bloque (40 palabras o más) ---
+\renewenvironment{quote}
+  {\list{}{\leftmargin=\sangriaapa \rightmargin=0pt}\item\relax}
+  {\endlist}
+
+% --- Listas ---
+\setlist{noitemsep,topsep=0pt,partopsep=0pt,parsep=0pt}
+
+% --- Índices ---
+\addto\captionsspanish{%
+  \renewcommand{\contentsname}{Índice general}%
+  \renewcommand{\listfigurename}{Índice de figuras}%
+  \renewcommand{\listtablename}{Índice de tablas}%
+  \renewcommand{\appendixname}{Apéndice}%
+}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+
+% --- Referencias: sangría francesa de 1.27 cm ---
+\setlength{\bibhang}{\sangriaapa}
+\setlength{\bibitemsep}{0pt}
+
+% --- Referencias cruzadas ---
+\crefname{table}{Tabla}{Tablas}
+\crefname{figure}{Figura}{Figuras}
+\crefname{chapter}{Capítulo}{Capítulos}
+\crefname{appendix}{Apéndice}{Apéndices}
+
+% --- Metadatos del PDF ---
+\hypersetup{
+  pdftitle={\DocTitulo},
+  pdfauthor={\DocAutor}
+}

@@ -1,0 +1,41 @@
+% =====================================================================
+%  COMANDOS PROPIOS DEL PROYECTO
+% =====================================================================
+
+% \capitulo{01-paps}
+% Incluye capitulos/<carpeta>/capitulo.tex y define \RutaCapitulo para
+% que el capítulo encuentre sus secciones, imágenes y tablas.
+\newcommand{\RutaCapitulo}{}
+\newcommand{\capitulo}[1]{%
+  \renewcommand{\RutaCapitulo}{capitulos/#1}%
+  \include{capitulos/#1/capitulo}%
+}
+
+% \notaapa{Texto}: nota debajo de una tabla o figura
+\newcommand{\notaapa}[1]{%
+  \par\vspace{4pt}%
+  \begin{minipage}{\linewidth}
+    \raggedright\textit{Nota.} #1
+  \end{minipage}%
+}
+
+% \palabrasclave{una, dos, tres}
+\newcommand{\palabrasclave}[1]{%
+  \par\textit{Palabras clave:} #1\par
+}
+
+% Lista de referencias en página nueva, centrada y en el índice
+\newcommand{\imprimirreferencias}{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Referencias}%
+  \chapter*{Referencias}%
+  \printbibliography[heading=none]%
+}
+
+% Columnas de ancho fijo para tablas: izquierda y centrada
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% \pendiente{texto}: marca visible de trabajo por completar
+\newcommand{\pendiente}[1]{\textcolor{red}{[Pendiente: #1]}}

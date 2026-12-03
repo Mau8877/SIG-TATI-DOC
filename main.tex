@@ -1,0 +1,38 @@
+% !TeX program = lualatex
+% !TeX encoding = UTF-8
+% =====================================================================
+%  Archivo principal. Aquí solo se ensambla el documento:
+%  el contenido vive en preliminares/, capitulos/ y anexos/.
+% =====================================================================
+
+\input{config/fuente}   % define la fuente y su tamaño
+\documentclass[\TamanoFuente,letterpaper,oneside,openany]{report}
+
+\input{config/paquetes}
+\input{config/metadatos}
+\input{config/formato-apa7}
+\input{config/comandos}
+
+\addbibresource{bibliografia/referencias.bib}
+
+% Para compilar más rápido mientras escribes un solo capítulo,
+% descomenta la línea y pon la ruta de ese capítulo:
+% \includeonly{capitulos/01-definicion-problema/capitulo}
+
+\begin{document}
+
+% ---------- Preliminares ----------
+\input{preliminares/portada}
+\input{preliminares/indices}
+
+% ---------- Capítulos ----------
+\input{capitulos/indice}
+
+% ---------- Referencias (APA 7) ----------
+% Activar cuando haya citas
+% \imprimirreferencias
+
+% ---------- Anexos ----------
+\input{anexos/indice}
+
+\end{document}

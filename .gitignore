@@ -1,0 +1,24 @@
+# Salida de compilacion
+build/
+
+# Auxiliares de LaTeX (por si se compila fuera de build/)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# Material de consulta con derechos de autor
+referencias/**/*.pdf
+
+# Sistema
+Thumbs.db
+.DS_Store

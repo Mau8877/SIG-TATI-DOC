@@ -1,0 +1,240 @@
+\chapter{Definición del Problema}
+
+\section{1.1 Antecedentes}
+
+\subsection{A. Contexto Institucional y Acceso a la Información Bibliotecaria}
+
+La Universidad Autónoma Gabriel René Moreno (UAGRM), ubicada en la ciudad de Santa Cruz de la Sierra, cuenta con diferentes espacios destinados al desarrollo académico, la investigación y la formación profesional de sus estudiantes. Entre estos espacios se encuentran las bibliotecas universitarias, que cumplen un papel fundamental en el acceso a recursos bibliográficos, materiales de consulta y fuentes de información necesarias para las actividades académicas.
+
+Las bibliotecas constituyen una infraestructura importante dentro de la universidad, ya que permiten a estudiantes, docentes e investigadores acceder a libros, documentos y otros recursos educativos. Sin embargo, para aprovechar adecuadamente estos servicios, los usuarios necesitan conocer dónde se encuentran ubicadas las bibliotecas, cómo llegar hasta ellas y qué servicios ofrece cada una.
+
+Actualmente, cuando un estudiante, docente o visitante necesita localizar una biblioteca dentro de las instalaciones universitarias, puede recurrir a indicaciones proporcionadas por otras personas, referencias físicas o búsquedas manuales. Este procedimiento puede dificultar la identificación de su ubicación exacta, especialmente para quienes no conocen suficientemente los diferentes módulos y ambientes de la universidad.
+
+Por esta razón, surge la necesidad de contar con una herramienta tecnológica que permita centralizar la información geográfica y descriptiva de las bibliotecas universitarias, facilitando su identificación y consulta mediante un mapa digital interactivo.
+
+\subsection{B. Evolución Tecnológica: De los Mapas Convencionales a los Sistemas de Información Geográfica}
+
+Tradicionalmente, la representación de espacios físicos se ha realizado mediante planos impresos, croquis y mapas convencionales. Aunque estos recursos permiten identificar determinadas ubicaciones, presentan limitaciones cuando se requiere consultar información detallada, actualizar datos o realizar búsquedas específicas sobre los elementos representados.
+
+Con el avance de las tecnologías de información, los Sistemas de Información Geográfica (SIG) han permitido integrar datos espaciales y alfanuméricos dentro de una misma plataforma, facilitando la representación, administración, análisis y consulta de elementos geográficos.
+
+A diferencia de un mapa convencional, un Sistema de Información Geográfica permite representar las bibliotecas mediante entidades geográficas vectoriales. Para el presente proyecto, cada biblioteca será representada principalmente mediante una geometría de tipo punto (Point), que permitirá identificar su ubicación geográfica. Cada punto estará relacionado con información alfanumérica como el nombre de la biblioteca, facultad, sede o campus, edificio, piso, horarios de atención y servicios disponibles.
+
+Mediante una base de datos geoespacial, es posible almacenar las coordenadas geográficas de cada biblioteca junto con sus respectivos atributos, como nombre, ubicación, horarios de atención, servicios disponibles, responsables y demás información relevante.
+
+La utilización de tecnologías como PostgreSQL con PostGIS, junto con herramientas de digitalización geográfica y visualización cartográfica web, permite desarrollar soluciones que integren información espacial y descriptiva, proporcionando una herramienta de consulta accesible y dinámica.
+
+\subsection{C. Justificación del Marco de Trabajo Ágil (Scrum)}
+
+El desarrollo de un Sistema de Información Geográfica para la localización y consulta de bibliotecas universitarias involucra diferentes actividades técnicas, entre ellas la recopilación de información, digitalización de elementos geográficos, estructuración de una base de datos espacial, implementación de consultas y desarrollo de una aplicación web interactiva.
+
+Debido a que estas actividades requieren coordinación entre los integrantes del equipo y validaciones continuas de los resultados obtenidos, se propone utilizar el marco de trabajo ágil Scrum.
+
+Esta metodología permite organizar el desarrollo mediante ciclos de trabajo denominados Sprints, distribuyendo las funcionalidades en entregas incrementales. De esta manera, se facilita la planificación de actividades, la identificación temprana de dificultades y la revisión continua de los avances del proyecto.
+
+Asimismo, Scrum promueve la colaboración entre los integrantes responsables del levantamiento de información geográfica, diseño de la base de datos, desarrollo de la aplicación web y validación de las funcionalidades implementadas.
+
+\section{1.2 Descripción del Problema}
+
+\subsection{A. Planteamiento y Enunciado del Problema Central}
+
+El problema central que aborda el presente proyecto se define como la dificultad para localizar, identificar y consultar de manera integrada la información geográfica y descriptiva de las bibliotecas de la Universidad Autónoma Gabriel René Moreno, debido a la ausencia de una herramienta geográfica centralizada que permita visualizar sus ubicaciones y acceder a sus características mediante consultas espaciales y alfanuméricas.
+
+Esta situación puede generar dificultades para estudiantes, docentes e investigadores que necesitan identificar las bibliotecas disponibles, conocer su ubicación dentro de las instalaciones universitarias y consultar los servicios que ofrecen.
+
+Por consiguiente, se plantea desarrollar un Sistema de Información Geográfica que permita representar las bibliotecas mediante información vectorial, almacenar sus características en una base de datos geoespacial y proporcionar una aplicación web para facilitar su localización y consulta.
+
+\subsection{B. Análisis Causal (¿Por qué ocurre este problema?)}
+
+La problemática descrita se relaciona con las siguientes deficiencias:
+
+\begin{enumerate}
+  \item Deficiencia de Localización Geográfica: La ausencia de un mapa geográfico centralizado que identifique las ubicaciones de las bibliotecas dificulta que los usuarios puedan reconocer rápidamente dónde se encuentran dentro de la infraestructura universitaria.
+  \item Deficiencia en la Centralización de Información: La información descriptiva de las bibliotecas puede encontrarse distribuida en diferentes fuentes o medios de consulta, dificultando el acceso a datos como horarios, servicios, responsables y características de cada establecimiento.
+  \item Limitaciones de los Métodos Convencionales de Orientación: La utilización de indicaciones verbales, referencias físicas o búsquedas manuales no proporciona una representación geográfica interactiva que permita identificar visualmente las bibliotecas y su relación con otros espacios universitarios.
+  \item Ausencia de Consultas Geográficas Integradas: Sin una herramienta SIG que relacione los datos espaciales con los atributos de cada biblioteca, resulta más difícil realizar consultas que permitan identificar ubicaciones y visualizar simultáneamente sus características descriptivas.
+\end{enumerate}
+
+\subsection{C. Efectos y Consecuencias (Impacto del Problema)}
+
+De mantenerse esta situación, pueden presentarse las siguientes consecuencias:
+
+\begin{itemize}
+  \item Dificultad para localizar bibliotecas: Los estudiantes, docentes y visitantes pueden invertir tiempo adicional intentando identificar la ubicación de una biblioteca dentro de las instalaciones universitarias.
+  \item Acceso limitado a información descriptiva: Los usuarios pueden tener dificultades para conocer los horarios de atención, servicios disponibles, responsables y características de cada biblioteca.
+  \item Mayor dependencia de indicaciones presenciales: Las personas que desconocen las instalaciones universitarias pueden depender de terceros para encontrar una biblioteca específica.
+  \item Desaprovechamiento de la información geográfica: La falta de integración entre la ubicación física y los datos descriptivos impide aprovechar las capacidades de los SIG para realizar consultas y análisis espaciales.
+  \item Dificultad para mantener información organizada: La ausencia de una plataforma centralizada puede complicar la actualización y administración de los datos correspondientes a las bibliotecas.
+\end{itemize}
+
+\subsection{D. Formulación Técnica del Problema (Pregunta de Investigación / Proyecto)}
+
+Para dar solución a esta problemática mediante el desarrollo de un Sistema de Información Geográfica, se plantea la siguiente interrogante:
+
+¿De qué manera el diseño y desarrollo de un Sistema de Información Geográfica, mediante el uso de datos vectoriales, una base de datos geoespacial y una aplicación web interactiva, permitirá mejorar la localización, identificación y consulta de información geográfica y alfanumérica de las bibliotecas de la Universidad Autónoma Gabriel René Moreno?
+
+\section{1.3 Situación Problemática}
+
+Actualmente, la identificación y localización de las bibliotecas universitarias puede representar una dificultad para estudiantes, docentes y visitantes que no conocen suficientemente la distribución de los ambientes de la Universidad Autónoma Gabriel René Moreno.
+
+La ausencia de una herramienta geográfica centralizada que permita visualizar las bibliotecas sobre un mapa digital dificulta el reconocimiento de sus ubicaciones y la orientación de los usuarios dentro de las instalaciones universitarias.
+
+Por otra parte, la información descriptiva relacionada con cada biblioteca, como su nombre, ubicación, horarios de atención, servicios disponibles y características generales, requiere encontrarse organizada para facilitar su consulta. Cuando estos datos no están integrados con su correspondiente ubicación geográfica, se limita la posibilidad de acceder a una representación completa de la infraestructura bibliotecaria.
+
+Asimismo, los métodos tradicionales de orientación no permiten realizar consultas espaciales que identifiquen visualmente la ubicación de una biblioteca en función de determinados criterios. Esto representa una limitación para usuarios que necesitan encontrar un establecimiento específico o conocer qué bibliotecas se encuentran en determinadas áreas de la universidad.
+
+En consecuencia, existe la necesidad de desarrollar una solución tecnológica basada en Sistemas de Información Geográfica que permita digitalizar y representar las bibliotecas mediante datos vectoriales, almacenar sus características en una base de datos geoespacial y proporcionar una aplicación web que integre la visualización cartográfica con consultas espaciales y alfanuméricas.
+
+\section{1.4 Situación Deseada}
+
+Se espera desarrollar un Sistema de Información Geográfica que permita identificar, localizar y consultar las bibliotecas de la Universidad Autónoma Gabriel René Moreno mediante una aplicación web interactiva, integrando información geográfica y alfanumérica en una plataforma centralizada.
+
+El sistema contará con un plano geográfico digital en el que las bibliotecas estarán representadas mediante entidades vectoriales, utilizando puntos para identificar sus ubicaciones y polígonos para representar sus edificaciones cuando corresponda. También podrán incorporarse líneas para representar caminos y vías internas que faciliten la orientación de los usuarios.
+
+La información geográfica será almacenada utilizando el sistema de referencia espacial WGS 84, garantizando que las coordenadas utilizadas correspondan a una referencia geográfica definida. Los datos espaciales estarán relacionados con una base de datos alfanumérica que contendrá información descriptiva de cada biblioteca.
+
+La aplicación web permitirá visualizar las bibliotecas sobre un mapa interactivo, seleccionar cada elemento geográfico y consultar sus características mediante ventanas informativas. Asimismo, contará con mecanismos de búsqueda y consultas que permitan identificar bibliotecas según determinados criterios y mostrar sus ubicaciones correspondientes.
+
+Mediante operaciones espaciales será posible realizar consultas relacionadas con la ubicación de las bibliotecas y su distribución dentro del espacio universitario.
+
+Con la implementación de esta solución se busca facilitar el acceso a la información bibliotecaria, mejorar la orientación de los usuarios y aprovechar las capacidades de los Sistemas de Información Geográfica para la administración, representación y consulta de infraestructura universitaria.
+
+\section{1.5 Objetivos del Proyecto}
+
+\subsection{1.5.1 Objetivo General}
+
+Desarrollar un Sistema de Información Geográfica (SIG) para la localización, identificación y consulta de las bibliotecas de la Universidad Autónoma Gabriel René Moreno, mediante la digitalización de información geográfica vectorial, la implementación de una base de datos geoespacial con sistema de referencia WGS 84 y el desarrollo de una aplicación web interactiva que permita visualizar sus ubicaciones y consultar sus características mediante operaciones espaciales y alfanuméricas.
+
+\subsection{1.5.2 Objetivos Específicos}
+
+\begin{itemize}
+  \item Recopilar y organizar información geográfica y descriptiva de las bibliotecas de la Universidad Autónoma Gabriel René Moreno, identificando sus ubicaciones y características principales.
+  \item Digitalizar los elementos geográficos correspondientes a las bibliotecas mediante entidades vectoriales de tipo punto (Point), registrando sus coordenadas geográficas y relacionándolas con sus respectivos atributos alfanuméricos.
+  \item Establecer un sistema de referencia espacial WGS 84 para almacenar y representar correctamente las coordenadas geográficas de los elementos digitalizados.
+  \item Diseñar e implementar una base de datos geoespacial que permita almacenar y relacionar la información espacial con los atributos descriptivos de cada biblioteca.
+  \item Desarrollar funcionalidades de visualización cartográfica que permitan identificar las bibliotecas mediante simbología y leyendas diferenciadas.
+  \item Implementar consultas alfanuméricas que permitan buscar bibliotecas y obtener información relacionada con sus características, servicios y horarios de atención.
+  \item Desarrollar consultas espaciales que permitan identificar y representar geográficamente las bibliotecas según diferentes criterios de búsqueda.
+  \item Construir una aplicación web interactiva que permita a estudiantes, docentes y visitantes visualizar el mapa digital, seleccionar las bibliotecas y consultar su información correspondiente.
+  \item Aplicar el marco de trabajo Scrum durante el desarrollo del proyecto, organizando las actividades en ciclos incrementales que faciliten el seguimiento, evaluación y validación de las funcionalidades implementadas.
+\end{itemize}
+
+\section{1.6 Recursos a Usar}
+
+\subsection{1.6.1 Software}
+
+Para el desarrollo del Sistema de Información Geográfica se propone utilizar herramientas tecnológicas que permitan realizar la digitalización, almacenamiento, procesamiento y visualización de información geográfica.
+
+\begingroup\singlespacing\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{3.4cm}L{4cm}L{\dimexpr\linewidth-7.4cm-6\tabcolsep\relax}@{}}
+\caption{Herramientas de software}\label{tab:01}\\
+\toprule
+Categoría & Herramienta & Uso \\
+\midrule
+\endfirsthead
+\toprule
+Categoría & Herramienta & Uso \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Digitalización SIG & ArcMap 10.8 & Preparación, digitalización y edición de datos geográficos. \\
+Base de datos & PostgreSQL + PostGIS & Almacenamiento de información alfanumérica y espacial. \\
+Administración de datos & Supabase & Administración de la base de datos y servicios de acceso. \\
+Backend / API & Supabase API & Comunicación entre la aplicación y la base de datos. \\
+Seguridad & Supabase RLS & Control de acceso a los registros de la base de datos. \\
+Frontend web & React + TypeScript + Vite & Desarrollo de la interfaz de usuario. \\
+Visualización cartográfica & Leaflet + React Leaflet & Visualización e interacción con el mapa. \\
+Estilos & Tailwind CSS & Diseño y presentación de la interfaz. \\
+\end{longtable}
+\endgroup
+
+\subsection{1.6.2 Hardware}
+
+Se requiere infraestructura física para realizar las actividades de recopilación de información, digitalización geográfica, desarrollo de software y validación de la aplicación.
+
+\begingroup\singlespacing\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{3.6cm}L{2cm}L{\dimexpr\linewidth-5.6cm-6\tabcolsep\relax}@{}}
+\caption{Recursos de hardware}\label{tab:02}\\
+\toprule
+Recurso & Cantidad & Descripción \\
+\midrule
+\endfirsthead
+\toprule
+Recurso & Cantidad & Descripción \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Equipos de computación & 5 & Computadoras para digitalización, programación y administración de la base de datos. \\
+Dispositivos móviles & 2-3 & Teléfonos inteligentes para verificar la visualización y funcionamiento de la aplicación web. \\
+Dispositivo GPS & Variable & Apoyo para la obtención y comprobación de coordenadas geográficas en campo. \\
+Servidor & 1 & Equipo o servicio destinado al alojamiento de la aplicación y base de datos. \\
+Conexión a Internet & 1 & Acceso a servicios cartográficos, herramientas de desarrollo y comunicación del equipo. \\
+\end{longtable}
+\endgroup
+
+\subsection{1.6.3 Humanos}
+
+El proyecto requiere la participación de un equipo de trabajo encargado de realizar las actividades de análisis, recopilación de información, digitalización geográfica, desarrollo e implementación del sistema.
+
+\begingroup\singlespacing\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{3.6cm}L{2cm}L{\dimexpr\linewidth-5.6cm-6\tabcolsep\relax}@{}}
+\caption{Recursos humanos}\label{tab:03}\\
+\toprule
+Rol & Cantidad & Responsabilidad \\
+\midrule
+\endfirsthead
+\toprule
+Rol & Cantidad & Responsabilidad \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Scrum Master & 1 & Facilitar el proceso de trabajo, coordinar las actividades y eliminar impedimentos. \\
+Product Owner & 1 & Definir las necesidades del producto y priorizar los requerimientos. \\
+Developers & 3 & Realizar la digitalización, diseño de datos, programación, pruebas y desarrollo de las funcionalidades del sistema. \\
+\end{longtable}
+\endgroup
+
+\subsection{1.6.4 Económicos}
+
+Se contempla un presupuesto estimado para cubrir los posibles costos operativos y recursos necesarios durante el desarrollo del proyecto.
+
+\begingroup\singlespacing\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{3.4cm}L{\dimexpr\linewidth-6.0cm-6\tabcolsep\relax}L{2.6cm}@{}}
+\caption{Presupuesto estimado}\label{tab:04}\\
+\toprule
+Categoría & Descripción & Estimación \\
+\midrule
+\endfirsthead
+\toprule
+Categoría & Descripción & Estimación \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Software SIG & Utilización de herramientas de código abierto como ArcMap 10.8 y PostgreSQL/PostGIS. & Bajo \\
+Hosting & Servicio de alojamiento para la aplicación web y base de datos. & Bajo / Medio \\
+Dominio & Registro de un dominio para publicar el sistema, si corresponde. & Bajo \\
+Levantamiento de información & Gastos de transporte y recopilación de información en las instalaciones & Bajo \\
+Conectividad & Acceso a Internet durante las actividades de desarrollo. & Bajo \\
+Contingencia & Recursos destinados a cubrir posibles imprevistos técnicos. & Bajo \\
+\end{longtable}
+\endgroup
+
+\section{1.7 Metodología de Desarrollo}
+
+La metodología de desarrollo propuesta para la ejecución del presente proyecto es SCRUM, debido a que este marco de trabajo ágil permite organizar el desarrollo del sistema de manera iterativa e incremental.
+
+Mediante la planificación y ejecución de Sprints, se busca dividir el trabajo en actividades específicas que permitan obtener avances funcionales durante cada ciclo de desarrollo. Esto facilita la organización del equipo, la asignación de responsabilidades y el seguimiento del cumplimiento de los objetivos establecidos.
+
+Asimismo, la aplicación de SCRUM permitirá realizar revisiones periódicas de los resultados obtenidos, identificar posibles dificultades durante la digitalización de los elementos geográficos, validar la estructura de la base de datos y comprobar el correcto funcionamiento de las consultas espaciales y alfanuméricas.
+
+Cada Sprint contemplará actividades relacionadas con el análisis de requerimientos, diseño de datos, digitalización cartográfica, desarrollo de funcionalidades, pruebas y validación del producto.
+
+De esta manera, se pretende garantizar el desarrollo progresivo de un Sistema de Información Geográfica funcional, que responda a las necesidades de localización y consulta de las bibliotecas universitarias, proporcionando una herramienta tecnológica que facilite el acceso a la información y contribuya al aprovechamiento de la infraestructura bibliotecaria de la UAGRM.

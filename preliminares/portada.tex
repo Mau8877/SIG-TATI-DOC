@@ -1,0 +1,54 @@
+% =====================================================================
+%  CARÁTULA UNIVERSITARIA (formato UAGRM – FICCT)
+%  No sigue APA 7: es el formato de la universidad.
+%  Los datos se editan en config/metadatos.tex
+% =====================================================================
+\newcommand{\integrante}[2]{%
+  \item \begin{tabular}{@{}p{7cm}c@{\hspace{0.6cm}}l} #1 & - & #2 \end{tabular}}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \setlength{\parindent}{0pt}
+  \fontspec{Latin Modern Roman} % misma letra que la carátula de referencia
+  \setstretch{1.3}              % interlineado de la carátula
+
+  % -- 1. Universidad y facultad ----------------------------------------
+  \begin{center}
+    {\large\bfseries \DocUniversidad\\[0.3cm]
+     \DocFacultad\par}
+
+    \vspace{0.6cm}
+
+    % -- 2. Logo de la facultad ------------------------------------------
+    \includegraphics[width=0.40\textwidth]{logo-ficct.png}
+
+    \vspace{0.6cm}
+  \end{center}
+
+  % -- 3. Grupo y título del proyecto -----------------------------------
+  \begin{center}
+    {\large\bfseries \DocGrupo\\[0.3cm]
+     \DocTitulo\par}
+  \end{center}
+
+  \vspace{0.7cm}
+
+  % -- 4. Integrantes ---------------------------------------------------
+  {\footnotesize\setstretch{1.35}%
+  \textbf{INTEGRANTES:}\par
+
+  \vspace{0.1cm}
+
+  \begin{itemize}[label={\rule[0.2ex]{0.6ex}{0.6ex}}]
+    \DocIntegrantes
+  \end{itemize}
+
+  \vspace{0.6cm}
+
+  % -- 5. Materia, docente y gestión ------------------------------------
+  \textbf{Materia:} \DocMateria\\[0.15cm]
+  \textbf{Docente:} \DocDocente\\[0.15cm]
+  \textbf{Gestión:} \DocGestion\par
+  }
+\end{titlepage}
+\setcounter{page}{2}

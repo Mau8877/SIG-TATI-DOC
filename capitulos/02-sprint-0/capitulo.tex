@@ -1,0 +1,227 @@
+\chapter{Sprint 0}
+
+\section{2.1. Equipo Scrum}
+
+El equipo Scrum está conformado por cinco integrantes, quienes serán responsables de la planificación, organización, desarrollo y seguimiento del proyecto denominado \enquote{Desarrollo de un Sistema de Información Geográfica para la Localización y Visualización de las Bibliotecas de la Universidad Autónoma Gabriel René Moreno en la Ciudad de Santa Cruz de la Sierra}.
+
+El equipo trabajará de manera colaborativa, aplicando la metodología ágil Scrum para organizar las actividades, establecer prioridades y realizar entregas incrementales durante el desarrollo del sistema.
+
+\begingroup\singlespacing\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{1.2cm}L{\dimexpr\linewidth-5.2cm-6\tabcolsep\relax}L{4cm}@{}}
+\caption{Conformación del equipo Scrum}\label{tab:05}\\
+\toprule
+N.º & Integrante & Rol \\
+\midrule
+\endfirsthead
+\toprule
+N.º & Integrante & Rol \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & Klara Crisel Delgado Rivero & Product Owner \\
+2 & Stephanie Noelia Silvestre Carrasco & Scrum Master \\
+3 & Andres Etienne Sanchez Sandy & Developer \\
+4 & Tatiana Chavez Melgar & Developer \\
+5 & Alejandro Contili & Developer \\
+\end{longtable}
+\endgroup
+
+\noindent\textbf{Roles de Scrum}
+
+\begin{itemize}
+  \item \textbf{Scrum Master:} responsable de facilitar la aplicación de Scrum, promover el cumplimiento de las actividades y ayudar a resolver los impedimentos que puedan presentarse durante el desarrollo.
+  \item \textbf{Product Owner:} responsable de definir y priorizar los requerimientos del sistema, representar las necesidades del proyecto y mantener organizado el Product Backlog.
+  \item \textbf{Developers:} responsables del análisis, diseño, implementación, pruebas y documentación de los componentes del Sistema de Información Geográfica.
+\end{itemize}
+
+\section{2.2. Objetivo del Producto}
+
+Desarrollar un Sistema de Información Geográfica (SIG) web que permita localizar y visualizar las bibliotecas de la Universidad Autónoma Gabriel René Moreno (UAGRM) en la ciudad de Santa Cruz de la Sierra, considerando las diferentes sedes, campus y facultades donde se identifiquen bibliotecas durante el levantamiento de información.
+
+El sistema integrará información geográfica y alfanumérica mediante un mapa digital interactivo, en el cual cada biblioteca será representada mediante una entidad vectorial de tipo punto (Point), relacionada con sus respectivos atributos descriptivos, como nombre, facultad, sede o campus, edificio, piso, horarios de atención y servicios disponibles.
+
+La aplicación permitirá seleccionar los marcadores geográficos para consultar la información correspondiente a cada biblioteca, visualizar los registros mediante una tabla, realizar búsquedas y consultas espaciales y alfanuméricas. Asimismo, incorporará una leyenda cartográfica que facilite la interpretación de los elementos representados.
+
+\section{2.3. Duración de los Sprints}
+
+Para organizar el desarrollo del proyecto se utilizará la metodología Scrum, dividiendo el trabajo en Sprints que permitan avanzar progresivamente en el análisis, preparación de información geográfica, implementación y validación del sistema.
+
+Cada Sprint tendrá una duración establecida de acuerdo con el cronograma definido por el equipo. Al finalizar cada ciclo se realizará una revisión de los avances y se identificarán los aspectos que deberán mejorarse durante el siguiente Sprint.
+
+\noindent\textbf{Organización general del proyecto:}
+
+\begingroup\singlespacing\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{2.2cm}L{\dimexpr\linewidth-2.2cm-4\tabcolsep\relax}@{}}
+\caption{Organización general del proyecto}\label{tab:06}\\
+\toprule
+Etapa & Descripción \\
+\midrule
+\endfirsthead
+\toprule
+Etapa & Descripción \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Sprint 0 & Organización del equipo, definición del producto, identificación de requerimientos, selección de herramientas y elaboración del Product Backlog. \\
+Sprint 1 & Recopilación y verificación de la información de las bibliotecas, organización de los atributos y revisión de la estructura de la base de datos geoespacial existente. \\
+Sprint 2 & Preparación y digitalización de los datos geográficos mediante ArcMap 10.8, integración de las ubicaciones en la aplicación web y desarrollo de las funcionalidades de visualización cartográfica. \\
+Sprint 3 & Implementación de búsquedas, filtros y consultas espaciales y alfanuméricas, visualización de información detallada y ejecución de pruebas funcionales del sistema. \\
+\end{longtable}
+\endgroup
+
+La duración específica de cada Sprint será establecida por el equipo de acuerdo con el cronograma de trabajo.
+
+\section{2.4. Requerimientos}
+
+Los requerimientos del proyecto se establecen a partir de las necesidades identificadas para la localización, visualización y consulta de las bibliotecas de la Universidad Autónoma Gabriel René Moreno en la ciudad de Santa Cruz de la Sierra.
+
+El sistema deberá integrar información geográfica y alfanumérica, permitiendo representar las bibliotecas mediante puntos sobre un mapa digital y consultar sus características a través de una aplicación web desarrollada con React y conectada a los servicios de Supabase.
+
+\subsection{2.4.1. Requerimientos funcionales}
+
+\begingroup\singlespacing\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{2cm}L{\dimexpr\linewidth-2.0cm-4\tabcolsep\relax}@{}}
+\caption{Requerimientos funcionales}\label{tab:07}\\
+\toprule
+Código & Requerimiento \\
+\midrule
+\endfirsthead
+\toprule
+Código & Requerimiento \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RF-01 & El sistema deberá permitir visualizar un mapa digital de las bibliotecas identificadas de la UAGRM. \\
+RF-02 & El sistema deberá representar geográficamente la ubicación de cada biblioteca mediante entidades vectoriales de tipo punto (Point). \\
+RF-03 & El sistema deberá permitir visualizar la información alfanumérica asociada a cada biblioteca. \\
+RF-04 & El sistema deberá permitir seleccionar una biblioteca en el mapa para consultar sus detalles. \\
+RF-05 & El sistema deberá permitir realizar consultas espaciales sobre la información geográfica almacenada. \\
+RF-06 & El sistema deberá permitir realizar consultas alfanuméricas sobre los datos registrados. \\
+RF-07 & El sistema deberá incorporar una leyenda cartográfica que facilite la interpretación de los elementos representados en el mapa. \\
+RF-08 & El sistema deberá mostrar una tabla con la información de las bibliotecas registradas. \\
+RF-09 & El sistema deberá permitir visualizar y controlar las capas geográficas incorporadas al proyecto. \\
+RF-10 & El sistema deberá permitir buscar bibliotecas por su nombre. \\
+RF-11 & El sistema deberá permitir filtrar las bibliotecas según sus características registradas, como facultad o sede. \\
+RF-12 & El sistema deberá permitir visualizar las coordenadas y los atributos asociados a cada biblioteca mediante su selección en el mapa. \\
+\end{longtable}
+\endgroup
+
+\subsection{2.4.2. Requerimientos no funcionales}
+
+\begingroup\singlespacing\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{2cm}L{\dimexpr\linewidth-2.0cm-4\tabcolsep\relax}@{}}
+\caption{Requerimientos no funcionales}\label{tab:08}\\
+\toprule
+Código & Requerimiento \\
+\midrule
+\endfirsthead
+\toprule
+Código & Requerimiento \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+RNF-01 & El sistema deberá desarrollarse como una aplicación web accesible mediante un navegador. \\
+RNF-02 & La información geográfica deberá utilizar el sistema de referencia de coordenadas WGS 84 (EPSG:4326). \\
+RNF-03 & Los datos geográficos deberán organizarse mediante el modelo vectorial, utilizando principalmente geometrías de tipo punto para representar las bibliotecas. \\
+RNF-04 & La interfaz deberá ser clara, intuitiva y facilitar la navegación y consulta de la información. \\
+RNF-05 & La base de datos deberá permitir almacenar y administrar información geográfica y alfanumérica mediante PostgreSQL y PostGIS. \\
+RNF-06 & La aplicación deberá comunicarse con la base de datos mediante los servicios de Supabase API. \\
+RNF-07 & El acceso a los datos deberá gestionarse mediante políticas de seguridad a nivel de fila (RLS), de acuerdo con los permisos definidos. \\
+RNF-08 & El sistema deberá mantener una organización adecuada de sus componentes para facilitar su mantenimiento y futuras mejoras. \\
+\end{longtable}
+\endgroup
+
+\section{2.5. Infraestructura Tecnológica}
+
+Para el desarrollo del Sistema de Información Geográfica se utilizarán herramientas destinadas a la gestión del proyecto, preparación de información geográfica, administración de bases de datos y desarrollo de la aplicación web.
+
+La infraestructura tecnológica estará compuesta por herramientas SIG para la preparación de los datos espaciales, PostgreSQL con PostGIS para el almacenamiento de la información geográfica y alfanumérica, Supabase para la administración de la base de datos y sus servicios de acceso, y tecnologías web para desarrollar la interfaz y visualizar la información cartográfica.
+
+\subsection{2.5.1. Herramientas para la gestión del proyecto}
+
+\textbf{Scrum:} se utilizará como marco de trabajo ágil para organizar las actividades, establecer objetivos por Sprint, priorizar los requerimientos y realizar un seguimiento del avance del proyecto.
+
+\textbf{Git:} se utilizará para el control de versiones del código fuente, permitiendo registrar los cambios realizados durante el desarrollo.
+
+\textbf{GitHub:} se utilizará como plataforma para alojar el repositorio del proyecto y facilitar la colaboración entre los integrantes del equipo. La estructura inicial de la aplicación ya se encuentra publicada en el repositorio.
+
+\subsection{2.5.2. Herramientas para la implementación del software}
+
+\textbf{ArcMap 10.8:} herramienta de Sistema de Información Geográfica que se utilizará para preparar, digitalizar, editar y organizar los datos geográficos correspondientes a las bibliotecas. Permitirá trabajar con las entidades vectoriales y sus atributos.
+
+\textbf{PostgreSQL:} sistema de gestión de bases de datos relacional utilizado para almacenar y administrar la información alfanumérica del proyecto.
+
+\textbf{PostGIS:} extensión espacial de PostgreSQL que permite almacenar geometrías geográficas y ejecutar consultas espaciales sobre los datos registrados.
+
+\textbf{Supabase:} plataforma utilizada para administrar la base de datos PostgreSQL, gestionar los servicios de acceso a los datos y proporcionar mecanismos de seguridad.
+
+\textbf{Supabase API:} servicio que permite la comunicación entre la aplicación web y la base de datos, facilitando las operaciones de consulta y gestión de la información.
+
+\textbf{Row Level Security (RLS):} mecanismo de seguridad de PostgreSQL utilizado mediante Supabase para controlar el acceso a los registros de acuerdo con las políticas establecidas.
+
+\textbf{React:} biblioteca de JavaScript utilizada para construir la interfaz de usuario mediante componentes reutilizables.
+
+\textbf{TypeScript:} lenguaje basado en JavaScript que permite incorporar tipado estático al desarrollo de la aplicación, facilitando la organización y mantenimiento del código.
+
+\textbf{Vite:} herramienta de desarrollo que permite ejecutar y construir la aplicación web de manera eficiente.
+
+\textbf{Leaflet:} biblioteca de JavaScript utilizada para implementar mapas interactivos y representar información geográfica en el navegador.
+
+\textbf{React Leaflet:} biblioteca que permite integrar las funcionalidades de Leaflet dentro de los componentes de React, facilitando la visualización e interacción con los elementos geográficos.
+
+\textbf{Tailwind CSS:} framework de estilos utilizado para diseñar y organizar la interfaz de la aplicación web.
+
+\textbf{WGS 84 (EPSG:4326):} sistema de referencia de coordenadas geográficas que se utilizará para representar y almacenar las ubicaciones de las bibliotecas.
+
+\section{2.6. Product Backlog}
+
+El Product Backlog contiene la lista priorizada de funcionalidades, actividades y requerimientos necesarios para desarrollar el Sistema de Información Geográfica de las bibliotecas de la UAGRM.
+
+Los elementos del Product Backlog se organizarán de acuerdo con su importancia para el producto y servirán como base para planificar las actividades de cada Sprint. Las historias de usuario contemplan las funcionalidades destinadas a los usuarios de la aplicación y las actividades técnicas necesarias para preparar, almacenar y consultar la información geográfica.
+
+\begingroup\singlespacing\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{1.5cm}L{\dimexpr\linewidth-3.5cm-6\tabcolsep\relax}L{2cm}@{}}
+\caption{Product Backlog del proyecto}\label{tab:09}\\
+\toprule
+ID & Historia de usuario & Prioridad \\
+\midrule
+\endfirsthead
+\toprule
+ID & Historia de usuario & Prioridad \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+HU-01 & Como usuario, quiero acceder a la aplicación web para consultar la información geográfica de las bibliotecas de la UAGRM. & Alta \\
+HU-02 & Como usuario, quiero visualizar un mapa digital de las bibliotecas para conocer su distribución geográfica. & Alta \\
+HU-03 & Como usuario, quiero visualizar las bibliotecas mediante marcadores geográficos para identificar su ubicación. & Alta \\
+HU-04 & Como usuario, quiero seleccionar una biblioteca en el mapa para consultar su información detallada. & Alta \\
+HU-05 & Como usuario, quiero consultar el nombre y la dirección de cada biblioteca para identificarla correctamente. & Alta \\
+HU-06 & Como usuario, quiero visualizar una tabla con los registros de las bibliotecas para consultar sus datos de forma organizada. & Alta \\
+HU-07 & Como usuario, quiero buscar una biblioteca por su nombre para encontrarla rápidamente. & Alta \\
+HU-08 & Como usuario, quiero filtrar las bibliotecas según sus características para facilitar la búsqueda de información. & Media \\
+HU-09 & Como usuario, quiero realizar consultas alfanuméricas para obtener información según los atributos registrados. & Alta \\
+HU-10 & Como usuario, quiero realizar consultas espaciales para analizar la ubicación y distribución geográfica de las bibliotecas. & Alta \\
+HU-11 & Como usuario, quiero visualizar una leyenda cartográfica para interpretar los símbolos y elementos del mapa. & Media \\
+HU-12 & Como usuario, quiero activar y desactivar las capas geográficas para controlar la información visualizada. & Media \\
+HU-13 & Como usuario, quiero acercar, alejar y desplazarme por el mapa para explorar la información geográfica. & Media \\
+HU-14 & Como administrador, quiero registrar nuevas bibliotecas para mantener actualizada la información del sistema. & Media \\
+HU-15 & Como administrador, quiero modificar la información de las bibliotecas para corregir o actualizar sus datos. & Media \\
+HU-16 & Como administrador, quiero actualizar las coordenadas geográficas de una biblioteca para mantener correcta su ubicación en el mapa. & Alta \\
+HU-17 & Como administrador, quiero almacenar la información geográfica y alfanumérica en una base de datos PostgreSQL con PostGIS para mantener los datos centralizados. & Alta \\
+HU-18 & Como desarrollador, quiero preparar y organizar los datos geográficos en ArcMap 10.8 para incorporarlos al sistema. & Alta \\
+HU-19 & Como desarrollador, quiero utilizar el sistema de referencia WGS 84 (EPSG:4326) y almacenar las geometrías mediante PostGIS para gestionar correctamente la información espacial. & Alta \\
+HU-20 & Como desarrollador, quiero realizar pruebas de las consultas espaciales, alfanuméricas y de visualización para verificar el funcionamiento del sistema. & Alta \\
+\end{longtable}
+\endgroup
+
+El Product Backlog podrá actualizarse durante el desarrollo del proyecto, incorporando ajustes, mejoras o nuevos requerimientos que sean identificados por el equipo durante las revisiones de cada Sprint.
