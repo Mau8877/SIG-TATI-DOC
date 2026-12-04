@@ -2,48 +2,100 @@
 
 \section{5.1 Sprint Planning}
 
-\begingroup\singlespacing\small
-\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{@{}L{\dimexpr\linewidth-3.6cm-6\tabcolsep\relax}C{1.8cm}C{1.8cm}@{}}
-\caption{Casos de uso seleccionados para el Sprint 3}\label{tab:12}\\
-\toprule
-CASOS DE USO & WEB & MÓVIL \\
-\midrule
-\endfirsthead
-\toprule
-CASOS DE USO & WEB & MÓVIL \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-CU14 Buscar Biblioteca por Nombre & X & — \\
-CU15 Filtrar Bibliotecas & X & — \\
-CU16 Realizar Consultas Alfanuméricas & X & — \\
-CU17 Realizar Consultas Espaciales & X & — \\
-CU18 Registrar Nuevas Bibliotecas & X & — \\
-CU19 Modificar Información de Bibliotecas & X & — \\
-CU20 Actualizar Coordenadas Geográficas & X & — \\
-\end{longtable}
-\endgroup
-
 \subsection{5.1.1 Objetivos del Sprint}
 
 Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas espaciales y alfanuméricas y administración de bibliotecas, permitiendo que los usuarios puedan localizar bibliotecas según diferentes criterios, consultar información geográfica y descriptiva, registrar nuevos establecimientos, actualizar sus datos y verificar el correcto funcionamiento del sistema mediante pruebas.
 
-\subsection{5.1.2 Diagrama de Contexto}
+\subsection{5.1.2 Sprint Backlog}
 
-\subsection{5.1.3 Historias de Usuario}
+\sprintbacklog{
+  numero   = 3,
+  tiempo   = ,
+  inicio   = ,
+  fin      = ,
+  tareas   = {
+    \tarea{CU14}{Buscar Biblioteca por Nombre}{}{}{Completado}
+    \tarea{CU15}{Filtrar Bibliotecas}{}{}{Completado}
+    \tarea{CU16}{Realizar Consultas Alfanuméricas}{}{}{Completado}
+    \tarea{CU17}{Realizar Consultas Espaciales}{}{}{Completado}
+    \tarea{CU18}{Registrar Nuevas Bibliotecas}{}{}{Completado}
+    \tarea{CU19}{Modificar Información de Bibliotecas}{}{}{Completado}
+    \tarea{CU20}{Actualizar Coordenadas Geográficas}{}{}{Completado}
+  },
+  titulo   = Sprint Backlog del Sprint 3,
+  etiqueta = tab:12,
+}
 
-\subsection{5.1.4 Sprint Backlog}
+\begin{landscape}
+\subsection{5.1.3 Diagrama de Contexto}
 
-\subsection{5.1.5 Diseño de Consultas Espaciales y Alfanuméricas}
+\diagrama[0.72]{023_Contexto_Sprint 3.png}{Diagrama de contexto del Sprint 3}{fig:s3-contexto}
+\end{landscape}
 
-\subsection{5.1.6 Gestión y Actualización de Bibliotecas}
+\subsection{5.1.4 Historias de Usuario}
 
-\subsection{5.1.7 Lógica de Negocio}
+\reservardiagrama[0.72]{024_Identificación de paquetes.png}
+\subsection{5.1.5 Diseño de la arquitectura}
 
-\subsection{5.1.8 Pruebas de Caja Negra}
+\diagrama[0.72]{024_Identificación de paquetes.png}{Identificación de paquetes (Sprint 3)}{fig:s3-paquetes}
 
-\section{5.2 Sprint Review}
+\diagrama[0.72]{031_S3_Relación Paquete Preparación de Datos Geográficos.png}{Relación del paquete Preparación de Datos Geográficos con sus casos de uso (Sprint 3)}{fig:s3-rel31}
 
-\section{5.3 Sprint Retrospective}
+\diagrama[0.72]{032_S3_Relación Paquete Administración de Bibliotecas.png}{Relación del paquete Administración de Bibliotecas con sus casos de uso (Sprint 3)}{fig:s3-rel32}
+
+\diagrama[0.72]{033_S3_Relación Paquete Acceso y Visualización Cartográfica.png}{Relación del paquete Acceso y Visualización Cartográfica con sus casos de uso (Sprint 3)}{fig:s3-rel33}
+
+\diagrama[0.72]{034_S3_Relación Paquete Consultas y Búsqueda.png}{Relación del paquete Consultas y Búsqueda con sus casos de uso (Sprint 3)}{fig:s3-rel34}
+
+\diagrama[0.72]{035_Análisis de Paquetes.png}{Análisis de paquetes (Sprint 3)}{fig:s3-analisis}
+
+\begin{landscape}
+\diagrama[0.82]{056_Diagrama de Despliegue General.png}{Diagrama de despliegue general}{fig:despliegue}
+\end{landscape}
+
+\subsection{5.1.6 Diseño de datos}
+
+\reservardiagrama[0.34]{070_Secuencia_CU14_Buscar Biblioteca por Nombre.png}
+\subsection{5.1.7 Diseño de la lógica de negocio}
+
+\diagrama[0.34]{070_Secuencia_CU14_Buscar Biblioteca por Nombre.png}{Diagrama de secuencia del CU14 Buscar Biblioteca por Nombre}{fig:sec-cu14}
+
+\diagrama[0.34]{049_Estado_CU14_Buscar Biblioteca por Nombre.png}{Diagrama de estados del CU14 Buscar Biblioteca por Nombre}{fig:est-cu14}
+
+\clearpage
+\diagrama[0.45]{071_Secuencia_CU15_Filtrar Bibliotecas.png}{Diagrama de secuencia del CU15 Filtrar Bibliotecas}{fig:sec-cu15}
+
+\diagrama[0.42]{050_Estado_CU15_Filtrar Bibliotecas.png}{Diagrama de estados del CU15 Filtrar Bibliotecas}{fig:est-cu15}
+
+\clearpage
+\diagrama[0.45]{072_Secuencia_CU16_Realizar Consultas Alfanuméricas.png}{Diagrama de secuencia del CU16 Realizar Consultas Alfanuméricas}{fig:sec-cu16}
+
+\diagrama[0.42]{051_Estado_CU16_Realizar Consultas Alfanuméricas.png}{Diagrama de estados del CU16 Realizar Consultas Alfanuméricas}{fig:est-cu16}
+
+\clearpage
+\diagrama[0.45]{073_Secuencia_CU17_Realizar Consultas Espaciales.png}{Diagrama de secuencia del CU17 Realizar Consultas Espaciales}{fig:sec-cu17}
+
+\diagrama[0.42]{052_Estado_CU17_Realizar Consultas Espaciales.png}{Diagrama de estados del CU17 Realizar Consultas Espaciales}{fig:est-cu17}
+
+\clearpage
+\diagrama[0.45]{074_Secuencia_CU18_Registrar Nuevas Bibliotecas.png}{Diagrama de secuencia del CU18 Registrar Nuevas Bibliotecas}{fig:sec-cu18}
+
+\diagrama[0.42]{053_Estado_CU18_Registrar Nuevas Bibliotecas.png}{Diagrama de estados del CU18 Registrar Nuevas Bibliotecas}{fig:est-cu18}
+
+\clearpage
+\diagrama[0.45]{075_Secuencia_CU19_Modificar Información de Bibliotecas.png}{Diagrama de secuencia del CU19 Modificar Información de Bibliotecas}{fig:sec-cu19}
+
+\diagrama[0.42]{054_Estado_CU19_Modificar Información de Bibliotecas.png}{Diagrama de estados del CU19 Modificar Información de Bibliotecas}{fig:est-cu19}
+
+\clearpage
+\diagrama[0.45]{076_Secuencia_CU20_Actualizar Coordenadas Geográficas.png}{Diagrama de secuencia del CU20 Actualizar Coordenadas Geográficas}{fig:sec-cu20}
+
+\diagrama[0.42]{055_Estado_CU20_Actualizar Coordenadas Geográficas.png}{Diagrama de estados del CU20 Actualizar Coordenadas Geográficas}{fig:est-cu20}
+
+\subsection{5.1.8 Pruebas Caja Negra}
+
+\section{5.2 Daily Scrum}
+
+\section{5.3 Sprint Review}
+
+\section{5.4 Sprint Retrospective}

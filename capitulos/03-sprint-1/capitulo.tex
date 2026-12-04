@@ -2,46 +2,79 @@
 
 \section{3.1 Sprint Planning}
 
-\begingroup\singlespacing\small
-\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{@{}L{\dimexpr\linewidth-3.6cm-6\tabcolsep\relax}C{1.8cm}C{1.8cm}@{}}
-\caption{Casos de uso seleccionados para el Sprint 1}\label{tab:10}\\
-\toprule
-CASOS DE USO & WEB & MÓVIL \\
-\midrule
-\endfirsthead
-\toprule
-CASOS DE USO & WEB & MÓVIL \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-CU01 Organizar Información de Bibliotecas & X & — \\
-CU02 Preparar Datos Geográficos & X & — \\
-CU03 Validar Sistema de Referencia Espacial & X & — \\
-CU04 Verificar Almacenamiento Geoespacial & X & — \\
-CU05 Validar Registros de Bibliotecas & X & — \\
-\end{longtable}
-\endgroup
-
 \subsection{3.1.1 Objetivos del Sprint}
 
 Organizar y preparar la información geográfica y alfanumérica de las bibliotecas de la Universidad Autónoma Gabriel René Moreno, permitiendo identificar sus características, ubicaciones y servicios, así como validar los datos recopilados y establecer las condiciones necesarias para su almacenamiento en la base de datos geoespacial.
 
-\subsection{3.1.2 Diagrama de Contexto}
+\subsection{3.1.2 Sprint Backlog}
 
-\subsection{3.1.3 Historias de Usuario}
+\sprintbacklog{
+  numero   = 1,
+  tiempo   = ,
+  inicio   = ,
+  fin      = ,
+  tareas   = {
+    \tarea{CU01}{Organizar Información de Bibliotecas}{}{}{Completado}
+    \tarea{CU02}{Preparar Datos Geográficos}{}{}{Completado}
+    \tarea{CU03}{Validar Sistema de Referencia Espacial}{}{}{Completado}
+    \tarea{CU04}{Verificar Almacenamiento Geoespacial}{}{}{Completado}
+    \tarea{CU05}{Validar Registros de Bibliotecas}{}{}{Completado}
+  },
+  titulo   = Sprint Backlog del Sprint 1,
+  etiqueta = tab:10,
+}
 
-\subsection{3.1.4 Sprint Backlog}
+\reservardiagrama[0.72]{021_Contexto_Sprint 1.png}
+\subsection{3.1.3 Diagrama de Contexto}
 
-\subsection{3.1.5 Arquitectura del Sistema}
+\diagrama[0.72]{021_Contexto_Sprint 1.png}{Diagrama de contexto del Sprint 1}{fig:s1-contexto}
 
-\subsection{3.1.6 Diseño de Datos}
+\subsection{3.1.4 Historias de Usuario}
 
-\subsection{3.1.7 Lógica de Negocio}
+\reservardiagrama[0.72]{024_Identificación de paquetes.png}
+\subsection{3.1.5 Diseño de la arquitectura}
 
-\subsection{3.1.8 Pruebas de Caja Negra}
+\diagrama[0.72]{024_Identificación de paquetes.png}{Identificación de paquetes (Sprint 1)}{fig:s1-paquetes}
 
-\section{3.2 Sprint Review}
+\diagrama[0.72]{025_S1_Relación Paquete Preparación de Datos Geográficos.png}{Relación del paquete Preparación de Datos Geográficos con sus casos de uso (Sprint 1)}{fig:s1-rel25}
 
-\section{3.3 Sprint Retrospective}
+\diagrama[0.72]{026_S1_Relación Paquete Administración de Bibliotecas.png}{Relación del paquete Administración de Bibliotecas con sus casos de uso (Sprint 1)}{fig:s1-rel26}
+
+\diagrama[0.72]{035_Análisis de Paquetes.png}{Análisis de paquetes (Sprint 1)}{fig:s1-analisis}
+
+\subsection{3.1.6 Diseño de datos}
+
+\reservardiagrama[0.45]{057_Secuencia_CU01_Organizar Información de Bibliotecas.png}
+\subsection{3.1.7 Diseño de la lógica de negocio}
+
+\diagrama[0.45]{057_Secuencia_CU01_Organizar Información de Bibliotecas.png}{Diagrama de secuencia del CU01 Organizar Información de Bibliotecas}{fig:sec-cu01}
+
+\diagrama[0.42]{036_Estado_CU01_Organizar Información de Bibliotecas.png}{Diagrama de estados del CU01 Organizar Información de Bibliotecas}{fig:est-cu01}
+
+\clearpage
+\diagrama[0.45]{058_Secuencia_CU02_Preparar Datos Geográficos.png}{Diagrama de secuencia del CU02 Preparar Datos Geográficos}{fig:sec-cu02}
+
+\diagrama[0.42]{037_Estado_CU02_Preparar Datos Geográficos.png}{Diagrama de estados del CU02 Preparar Datos Geográficos}{fig:est-cu02}
+
+\clearpage
+\diagrama[0.45]{059_Secuencia_CU03_Validar Sistema de Referencia Espacial.png}{Diagrama de secuencia del CU03 Validar Sistema de Referencia Espacial}{fig:sec-cu03}
+
+\diagrama[0.42]{038_Estado_CU03_Validar Sistema de Referencia Espacial.png}{Diagrama de estados del CU03 Validar Sistema de Referencia Espacial}{fig:est-cu03}
+
+\clearpage
+\diagrama[0.45]{060_Secuencia_CU04_Verificar Almacenamiento Geoespacial.png}{Diagrama de secuencia del CU04 Verificar Almacenamiento Geoespacial}{fig:sec-cu04}
+
+\diagrama[0.42]{039_Estado_CU04_Verificar Almacenamiento Geoespacial.png}{Diagrama de estados del CU04 Verificar Almacenamiento Geoespacial}{fig:est-cu04}
+
+\clearpage
+\diagrama[0.45]{061_Secuencia_CU05_Validar Registros de Bibliotecas.png}{Diagrama de secuencia del CU05 Validar Registros de Bibliotecas}{fig:sec-cu05}
+
+\diagrama[0.42]{040_Estado_CU05_Validar Registros de Bibliotecas.png}{Diagrama de estados del CU05 Validar Registros de Bibliotecas}{fig:est-cu05}
+
+\subsection{3.1.8 Pruebas Caja Negra}
+
+\section{3.2 Daily Scrum}
+
+\section{3.3 Sprint Review}
+
+\section{3.4 Sprint Retrospective}

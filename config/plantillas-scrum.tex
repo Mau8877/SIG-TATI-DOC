@@ -1,6 +1,6 @@
 % =====================================================================
 %  TABLAS MODELO DE SCRUM
-%    \historiausuario{...}   \retrospectiva{...}   \sprintbacklog{...}   \revision{...}   \productbacklog{...}
+%    \historiausuario{...}   \retrospectiva{...}   \sprintbacklog{...}   \revision{...}   \productbacklog{...}   \dailyscrum{...}
 %  Ejemplos para copiar: recursos/tablas/modelo-*.tex
 %  Todos los campos son opcionales: lo que no pongas queda en blanco.
 % =====================================================================
@@ -158,7 +158,7 @@
   \sc@abrir{\sb@titulo}{\sb@etiqueta}{Sprint Backlog \sb@numero}
   \begin{tblr}[expand=\sc@cuerpo]{
       width=\linewidth,
-      colspec={X[64]X[328]X[98]X[100]X[114]X[96]},
+      colspec={X[64]X[312]X[98]X[100]X[114]X[112]},
       hlines={scrumborde}, vlines={scrumborde},
       rowsep=2.5pt, colsep=4pt,
       row{even}={bg=scrumclaro},
@@ -297,6 +297,54 @@
     \SetCell[c=7]{c} {\rule{0pt}{2ex}} &&&&&& \\
   \end{longtblr}
   \par
+  \endgroup
+}
+% ---------------------------------------------------------------------
+%  6. DAILY SCRUM  (una tabla por día, una fila por cada \daily)
+%     integrantes={\daily{Desarrollador}{Ayer}{Hoy}{Impedimento} ...}
+% ---------------------------------------------------------------------
+\def\sc@dslista{titulo,etiqueta,sprint,fecha,integrantes}
+\sc@campos{ds}{\sc@dslista}
+
+\newcommand{\sc@daily}[4]{%
+  \def\sc@resp{#2#3#4}%
+  \ifx\sc@resp\@empty
+    \g@addto@macro\sc@cuerpo{{#1\rule[-4ex]{0pt}{6ex}} & & & \\}%
+  \else
+    \g@addto@macro\sc@cuerpo{{#1} & {#2} & {#3} & {#4} \\}%
+  \fi}
+\def\sc@dsvacia{{\rule{0pt}{7ex}} & & & \\}
+
+\newcommand{\dailyscrum}[1]{%
+  \begingroup
+  \sc@limpiar{ds}{\sc@dslista}%
+  \pgfkeys{/ds/.cd,#1}%
+  \gdef\sc@cuerpo{}%
+  \ifx\ds@integrantes\@empty
+    \@tfor\sc@n:=123\do{\expandafter\g@addto@macro\expandafter\sc@cuerpo\expandafter{\sc@dsvacia}}%
+  \else
+    \let\daily\sc@daily \ds@integrantes
+  \fi
+  \sc@abrir{\ds@titulo}{\ds@etiqueta}{Daily Scrum%
+    \ifx\ds@sprint\@empty\else\ del Sprint \ds@sprint\fi
+    \ifx\ds@fecha\@empty\else, \ds@fecha\fi}
+  \begin{tblr}[expand=\sc@cuerpo]{
+      measure=vbox, hspan=minimal,
+      width=\linewidth,
+      colspec={X[22,l]X[26,l]X[26,l]X[28,l]},
+      hlines={scrumborde}, vlines={scrumborde},
+      rowsep=2.5pt, colsep=4pt,
+      row{odd}={bg=white}, row{even}={bg=scrumclaro},
+      row{1,3,Z}={bg=scrumazul, fg=white, font=\bfseries},
+      cell{4-Y}{1}={font=\bfseries},
+    }
+    \SetCell[c=4]{c} {\large Daily Scrum\ifx\ds@sprint\@empty\else\ -- Sprint \ds@sprint\fi} &&& \\
+    \SetCell[c=4]{l} {\textbf{Fecha:} \ds@fecha} &&& \\
+    \SetCell{c,m} Desarrollador & \SetCell{c,m} {¿Qué hice ayer para contribuir al Sprint?} & \SetCell{c,m} {¿Qué voy a hacer hoy para contribuir al Sprint?} & \SetCell{c,m} {¿Veo algún impedimento que impida lograr el objetivo del Sprint?} \\
+    \sc@cuerpo
+    \SetCell[c=4]{c} {\rule{0pt}{2ex}} &&& \\
+  \end{tblr}
+  \sc@cerrar
   \endgroup
 }
 \makeatother

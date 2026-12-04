@@ -17,6 +17,7 @@ archivo modelo en el capítulo y completa los campos.
 | Sprint Backlog           | `\sprintbacklog{}`   | `modelo-sprint-backlog.tex`   |
 | Revisión de Sprint       | `\revision{}`         | `modelo-revision.tex`         |
 | Product Backlog          | `\productbacklog{}`   | `modelo-product-backlog.tex`  |
+| Daily Scrum              | `\dailyscrum{}`       | `modelo-daily-scrum.tex`      |
 
 Cada tabla se numera sola y aparece en el índice de tablas. Solo el Product Backlog
 pasa de página solo; las demás deben caber en una.

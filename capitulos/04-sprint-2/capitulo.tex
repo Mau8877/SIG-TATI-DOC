@@ -2,49 +2,101 @@
 
 \section{4.1 Sprint Planning}
 
-\begingroup\singlespacing\small
-\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{@{}L{\dimexpr\linewidth-3.6cm-6\tabcolsep\relax}C{1.8cm}C{1.8cm}@{}}
-\caption{Casos de uso seleccionados para el Sprint 2}\label{tab:11}\\
-\toprule
-CASOS DE USO & WEB & MÓVIL \\
-\midrule
-\endfirsthead
-\toprule
-CASOS DE USO & WEB & MÓVIL \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-CU06 Acceder a la Aplicación Web & X & — \\
-CU07 Visualizar Mapa Digital & X & — \\
-CU08 Visualizar Bibliotecas mediante Marcadores & X & — \\
-CU09 Consultar Información de una Biblioteca & X & — \\
-CU10 Visualizar Tabla de Bibliotecas & X & — \\
-CU11 Visualizar Leyenda Cartográfica & X & — \\
-CU12 Activar y Desactivar Capas Geográficas & X & — \\
-CU13 Navegar por el Mapa Digital & X & — \\
-\end{longtable}
-\endgroup
-
 \subsection{4.1.1 Objetivos del Sprint}
 
 Desarrollar e implementar las funcionalidades de visualización geográfica de la aplicación web, permitiendo que los usuarios puedan visualizar el mapa digital de las bibliotecas de la UAGRM, identificar sus ubicaciones mediante marcadores, consultar su información descriptiva y utilizar herramientas de navegación y visualización de capas.
 
-\subsection{4.1.2 Diagrama de Contexto}
+\subsection{4.1.2 Sprint Backlog}
 
-\subsection{4.1.3 Historias de Usuario}
+\sprintbacklog{
+  numero   = 2,
+  tiempo   = ,
+  inicio   = ,
+  fin      = ,
+  tareas   = {
+    \tarea{CU06}{Acceder a la Aplicación Web}{}{}{Completado}
+    \tarea{CU07}{Visualizar Mapa Digital}{}{}{Completado}
+    \tarea{CU08}{Visualizar Bibliotecas mediante Marcadores}{}{}{Completado}
+    \tarea{CU09}{Consultar Información de una Biblioteca}{}{}{Completado}
+    \tarea{CU10}{Visualizar Tabla de Bibliotecas}{}{}{Completado}
+    \tarea{CU11}{Visualizar Leyenda Cartográfica}{}{}{Completado}
+    \tarea{CU12}{Activar y Desactivar Capas Geográficas}{}{}{Completado}
+    \tarea{CU13}{Navegar por el Mapa Digital}{}{}{Completado}
+  },
+  titulo   = Sprint Backlog del Sprint 2,
+  etiqueta = tab:11,
+}
 
-\subsection{4.1.4 Sprint Backlog}
+\reservardiagrama[0.72]{022_Contexto_Sprint 2.png}
+\subsection{4.1.3 Diagrama de Contexto}
 
-\subsection{4.1.5 Diseño de la Interfaz del Sistema}
+\diagrama[0.72]{022_Contexto_Sprint 2.png}{Diagrama de contexto del Sprint 2}{fig:s2-contexto}
 
-\subsection{4.1.6 Diseño e Integración del Mapa Digital}
+\subsection{4.1.4 Historias de Usuario}
 
-\subsection{4.1.7 Lógica de Visualización Geográfica}
+\reservardiagrama[0.72]{024_Identificación de paquetes.png}
+\subsection{4.1.5 Diseño de la arquitectura}
 
-\subsection{4.1.8 Pruebas de Caja Negra}
+\diagrama[0.72]{024_Identificación de paquetes.png}{Identificación de paquetes (Sprint 2)}{fig:s2-paquetes}
 
-\section{4.2 Sprint Review}
+\diagrama[0.72]{027_S2_Relación Paquete Preparación de Datos Geográficos.png}{Relación del paquete Preparación de Datos Geográficos con sus casos de uso (Sprint 2)}{fig:s2-rel27}
 
-\section{4.3 Sprint Retrospective}
+\diagrama[0.72]{028_S2_Relación Paquete Administración de Bibliotecas.png}{Relación del paquete Administración de Bibliotecas con sus casos de uso (Sprint 2)}{fig:s2-rel28}
+
+\diagrama[0.72]{029_S2_Relación Paquete Acceso y Visualización Cartográfica.png}{Relación del paquete Acceso y Visualización Cartográfica con sus casos de uso (Sprint 2)}{fig:s2-rel29}
+
+\diagrama[0.72]{030_S2_Relación Paquete Consultas y Búsqueda.png}{Relación del paquete Consultas y Búsqueda con sus casos de uso (Sprint 2)}{fig:s2-rel30}
+
+\diagrama[0.72]{035_Análisis de Paquetes.png}{Análisis de paquetes (Sprint 2)}{fig:s2-analisis}
+
+\subsection{4.1.6 Diseño de datos}
+
+\reservardiagrama[0.45]{062_Secuencia_CU06_Acceder a la Aplicación Web.png}
+\subsection{4.1.7 Diseño de la lógica de negocio}
+
+\diagrama[0.45]{062_Secuencia_CU06_Acceder a la Aplicación Web.png}{Diagrama de secuencia del CU06 Acceder a la Aplicación Web}{fig:sec-cu06}
+
+\diagrama[0.42]{041_Estado_CU06_Acceder a la Aplicación Web.png}{Diagrama de estados del CU06 Acceder a la Aplicación Web}{fig:est-cu06}
+
+\clearpage
+\diagrama[0.45]{063_Secuencia_CU07_Visualizar Mapa Digital.png}{Diagrama de secuencia del CU07 Visualizar Mapa Digital}{fig:sec-cu07}
+
+\diagrama[0.42]{042_Estado_CU07_Visualizar Mapa Digital.png}{Diagrama de estados del CU07 Visualizar Mapa Digital}{fig:est-cu07}
+
+\clearpage
+\diagrama[0.45]{064_Secuencia_CU08_Visualizar Bibliotecas mediante Marcadores.png}{Diagrama de secuencia del CU08 Visualizar Bibliotecas mediante Marcadores}{fig:sec-cu08}
+
+\diagrama[0.42]{043_Estado_CU08_Visualizar Bibliotecas mediante Marcadores.png}{Diagrama de estados del CU08 Visualizar Bibliotecas mediante Marcadores}{fig:est-cu08}
+
+\clearpage
+\diagrama[0.45]{065_Secuencia_CU09_Consultar Información de una Biblioteca.png}{Diagrama de secuencia del CU09 Consultar Información de una Biblioteca}{fig:sec-cu09}
+
+\diagrama[0.42]{044_Estado_CU09_Consultar Información de una Biblioteca.png}{Diagrama de estados del CU09 Consultar Información de una Biblioteca}{fig:est-cu09}
+
+\clearpage
+\diagrama[0.45]{066_Secuencia_CU10_Visualizar Tabla de Bibliotecas.png}{Diagrama de secuencia del CU10 Visualizar Tabla de Bibliotecas}{fig:sec-cu10}
+
+\diagrama[0.42]{045_Estado_CU10_Visualizar Tabla de Bibliotecas.png}{Diagrama de estados del CU10 Visualizar Tabla de Bibliotecas}{fig:est-cu10}
+
+\clearpage
+\diagrama[0.45]{067_Secuencia_CU11_Visualizar Leyenda Cartográfica.png}{Diagrama de secuencia del CU11 Visualizar Leyenda Cartográfica}{fig:sec-cu11}
+
+\diagrama[0.42]{046_Estado_CU11_Visualizar Leyenda Cartográfica.png}{Diagrama de estados del CU11 Visualizar Leyenda Cartográfica}{fig:est-cu11}
+
+\clearpage
+\diagrama[0.45]{068_Secuencia_CU12_Activar y Desactivar Capas Geográficas.png}{Diagrama de secuencia del CU12 Activar y Desactivar Capas Geográficas}{fig:sec-cu12}
+
+\diagrama[0.42]{047_Estado_CU12_Activar y Desactivar Capas Geográficas.png}{Diagrama de estados del CU12 Activar y Desactivar Capas Geográficas}{fig:est-cu12}
+
+\clearpage
+\diagrama[0.45]{069_Secuencia_CU13_Navegar por el Mapa Digital.png}{Diagrama de secuencia del CU13 Navegar por el Mapa Digital}{fig:sec-cu13}
+
+\diagrama[0.42]{048_Estado_CU13_Navegar por el Mapa Digital.png}{Diagrama de estados del CU13 Navegar por el Mapa Digital}{fig:est-cu13}
+
+\subsection{4.1.8 Pruebas Caja Negra}
+
+\section{4.2 Daily Scrum}
+
+\section{4.3 Sprint Review}
+
+\section{4.4 Sprint Retrospective}
