@@ -34,6 +34,464 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
 
 \subsection{5.1.4 Historias de Usuario}
 
+\historiausuario{
+  id={HU-14},
+  nombre={CU14: Buscar biblioteca por nombre},
+  prioridad={Alta},
+  phu={Por estimar},
+  como={usuario},
+  quiero={buscar una biblioteca por su nombre},
+  para={localizar rápidamente el registro que necesito},
+  descripcion={La aplicación ofrece un campo para ingresar el nombre completo o una parte del nombre y presenta las bibliotecas que coinciden. El usuario puede seleccionar un resultado para ubicarlo en el mapa.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre el buscador de bibliotecas.
+      \item Se muestra el campo de texto.
+      \item Escribe un nombre o fragmento.
+      \item El sistema recorta espacios externos.
+      \item Se consulta el campo nombre.
+      \item Se presentan las coincidencias encontradas.
+      \item La lista indica cuántos resultados hay.
+      \item El usuario selecciona un resultado.
+      \item El mapa identifica la biblioteca elegida.
+      \item El usuario limpia el término.
+      \item Sin coincidencias se muestra un estado vacío.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item La búsqueda utiliza el nombre registrado.
+      \item La comparación ignora diferencias entre mayúsculas y minúsculas.
+      \item Los espacios externos se eliminan antes de consultar.
+      \item Las coincidencias corresponden a registros existentes.
+      \item La búsqueda no modifica datos.
+      \item El ID del resultado se conserva.
+      \item Una cadena vacía no ejecuta consulta ambigua.
+      \item Limpiar el campo retira el criterio.
+      \item El estado vacío no se confunde con error.
+      \item La búsqueda respeta los permisos.
+      \item El texto se trata como dato y no como código.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU14 · Buscar biblioteca por nombre}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Buscar bibliotecas & Nombre: [................] [Buscar]\\\hline
+    Coincidencias & [Biblioteca] | Facultad | Sede\\\hline
+    Resultado & Biblioteca A [Localizar en mapa]\\\hline
+    Sin coincidencias & No se encontraron bibliotecas\\\hline
+    Acciones & [Limpiar búsqueda]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item El buscador acepta nombre completo o fragmento.
+      \item La consulta busca en el atributo nombre.
+      \item La comparación ignora mayúsculas y minúsculas.
+      \item Los espacios al inicio y final no alteran el criterio.
+      \item Los resultados corresponden a nombres coincidentes.
+      \item La lista informa la cantidad encontrada.
+      \item Sin coincidencias se muestra un aviso claro.
+      \item Seleccionar resultado identifica el registro correcto.
+      \item Limpiar restaura la lista sin este término.
+      \item Los datos guardados no se modifican.
+      \item Los errores se distinguen de cero coincidencias.
+    \end{enumerate}},
+  desarrollador={Klara Crisel Delgado Rivero (Product Owner; definición y aceptación funcional)},
+  titulo={HU-14: Buscar biblioteca por nombre},
+  etiqueta={tab:hu14}
+}
+
+\historiausuario{
+  id={HU-15},
+  nombre={CU15: Filtrar bibliotecas},
+  prioridad={Media},
+  phu={Por estimar},
+  como={usuario},
+  quiero={filtrar bibliotecas por sus características},
+  para={reducir el conjunto a los registros de interés},
+  descripcion={La aplicación permite filtrar el conjunto por atributos disponibles, como facultad y sede o campus. Los criterios activos se aplican y pueden retirarse para volver al conjunto completo.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre el panel de filtros.
+      \item Se cargan opciones disponibles de atributos.
+      \item Elige facultad si lo requiere.
+      \item Elige sede o campus si lo requiere.
+      \item Solicita aplicar los criterios.
+      \item Se comparan criterios con los registros.
+      \item La lista y mapa se actualizan.
+      \item Se informa el total coincidente.
+      \item El usuario modifica un criterio.
+      \item El usuario limpia los filtros.
+      \item Sin coincidencias se informa el estado.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Los filtros usan atributos documentados.
+      \item Las opciones proceden de valores registrados.
+      \item Un campo sin selección no restringe.
+      \item Varios criterios activos se combinan.
+      \item Los resultados cumplen los criterios aplicados.
+      \item Valores ausentes no se inventan.
+      \item Limpiar filtros restaura el conjunto inicial.
+      \item El conteo coincide con los resultados.
+      \item Filtrar no modifica los registros.
+      \item Los permisos se respetan.
+      \item Error de servicio y cero coincidencias son distintos.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU15 · Filtrar bibliotecas}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Filtros & Facultad: [Todas v]\\\hline
+    Sede / campus & [Todas v]\\\hline
+    Criterios activos & Facultad + sede\\\hline
+    Resultados & Coincidencias: [N]\\\hline
+    Acciones & [Aplicar filtros] [Limpiar]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item Se muestran filtros por atributos existentes.
+      \item Las opciones coinciden con datos registrados.
+      \item Un filtro vacío no limita resultados.
+      \item Aplicar filtro devuelve solo coincidencias.
+      \item Criterios combinados se aplican simultáneamente.
+      \item El conteo coincide con el resultado visible.
+      \item Cambiar un criterio actualiza la vista.
+      \item Limpiar restaura el conjunto sin filtros.
+      \item Valores ausentes no aparecen como opciones ficticias.
+      \item Errores se distinguen del estado vacío.
+      \item El filtrado no cambia registros guardados.
+    \end{enumerate}},
+  desarrollador={Klara Crisel Delgado Rivero (Product Owner; definición y aceptación funcional)},
+  titulo={HU-15: Filtrar bibliotecas},
+  etiqueta={tab:hu15}
+}
+
+\historiausuario{
+  id={HU-16},
+  nombre={CU16: Realizar consultas alfanuméricas},
+  prioridad={Alta},
+  phu={Por estimar},
+  como={usuario},
+  quiero={consultar bibliotecas mediante sus atributos descriptivos},
+  para={obtener registros de acuerdo con criterios concretos},
+  descripcion={El usuario selecciona un atributo habilitado, un criterio de comparación disponible y un valor. La aplicación devuelve los registros coincidentes sin exponer consultas técnicas arbitrarias.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre el módulo alfanumérico.
+      \item Se listan atributos consultables.
+      \item Selecciona un atributo.
+      \item Elige el criterio disponible.
+      \item Ingresa un valor de consulta.
+      \item Se valida formato y tipo.
+      \item Se ejecuta la consulta autorizada.
+      \item Se muestran registros coincidentes.
+      \item El usuario revisa datos y cantidad.
+      \item Limpia criterios para otra consulta.
+      \item Sin coincidencias se informa el estado.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Solo se consultan atributos habilitados.
+      \item Los criterios dependen del tipo de atributo.
+      \item No se permite enviar SQL libre.
+      \item Los resultados coinciden con valores almacenados.
+      \item Se respetan permisos de acceso.
+      \item Valores vacíos no se ejecutan como criterio.
+      \item Cada fila conserva el ID de biblioteca.
+      \item La cantidad coincide con resultados retornados.
+      \item Limpiar no modifica datos.
+      \item Error de consulta se distingue de resultado vacío.
+      \item Los resultados se presentan legiblemente.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU16 · Realizar consultas alfanuméricas}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Consulta alfanumérica & Atributo: [Nombre v]\\\hline
+    Comparación & [Contiene v] Valor: [..........]\\\hline
+    Resultados & ID | Nombre | Facultad | Sede\\\hline
+    Resumen & Registros coincidentes: [N]\\\hline
+    Acciones & [Consultar] [Limpiar] [Ver ficha]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item El módulo lista atributos habilitados.
+      \item El usuario puede seleccionar un atributo.
+      \item Los criterios corresponden al tipo seleccionado.
+      \item Se valida el valor antes de consultar.
+      \item Los resultados cumplen el criterio ingresado.
+      \item La interfaz no admite SQL arbitrario.
+      \item Los resultados conservan su ID.
+      \item El conteo coincide con registros mostrados.
+      \item Limpiar permite iniciar consulta nueva.
+      \item Cero coincidencias se informa claramente.
+      \item Un error de servicio no parece resultado vacío.
+    \end{enumerate}},
+  desarrollador={Andres Etienne Sanchez Sandy (Developer)},
+  titulo={HU-16: Realizar consultas alfanuméricas},
+  etiqueta={tab:hu16}
+}
+
+\historiausuario{
+  id={HU-17},
+  nombre={CU17: Realizar consultas espaciales},
+  prioridad={Alta},
+  phu={Por estimar},
+  como={usuario},
+  quiero={consultar bibliotecas por su ubicación geográfica},
+  para={analizar las que corresponden a un área del mapa},
+  descripcion={La aplicación ejecuta operaciones espaciales habilitadas sobre geometrías válidas y muestra los resultados tanto en el mapa como en una lista. El criterio aplicado queda visible para el usuario.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre la herramienta espacial.
+      \item Se muestran operaciones disponibles.
+      \item Elige una operación habilitada.
+      \item Define el área o criterio espacial.
+      \item Se valida la geometría de consulta.
+      \item Se comprueba compatibilidad de CRS.
+      \item Se ejecuta consulta autorizada.
+      \item Los resultados se resaltan en el mapa.
+      \item La lista presenta bibliotecas coincidentes.
+      \item El usuario limpia el criterio.
+      \item Sin coincidencias se informa el resultado.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Las consultas usan geometrías válidas.
+      \item Los CRS deben ser compatibles.
+      \item Solo se ofrecen operaciones implementadas.
+      \item Geometría inválida no se consulta.
+      \item Resultados cumplen relación espacial elegida.
+      \item La consulta no modifica geometrías fuente.
+      \item Permisos limitan registros consultables.
+      \item Mapa y lista muestran el mismo conjunto.
+      \item Cero coincidencias es un resultado válido.
+      \item Los errores se comunican claramente.
+      \item El criterio aplicado queda identificable.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU17 · Realizar consultas espaciales}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Consulta espacial & Operación: [Dentro del área v]\\\hline
+    Área & Extensión visible / área disponible\\\hline
+    CRS & EPSG:4326 | Estado: OK\\\hline
+    Mapa & Resultados resaltados\\\hline
+    Coincidencias & Bibliotecas encontradas: [N]\\\hline
+    Acciones & [Consultar] [Limpiar área]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item Se listan las operaciones espaciales habilitadas.
+      \item El usuario puede definir el criterio espacial.
+      \item Una geometría inválida produce aviso.
+      \item La consulta respeta el CRS configurado.
+      \item Los resultados cumplen la relación elegida.
+      \item Cada resultado se lista con biblioteca identificable.
+      \item El mapa resalta el mismo conjunto que la lista.
+      \item Seleccionar resultado muestra su ubicación.
+      \item Limpiar retira el criterio anterior.
+      \item Cero coincidencias se informa como resultado válido.
+      \item Las geometrías guardadas no se modifican.
+    \end{enumerate}},
+  desarrollador={Stephanie Noelia Silvestre Carrasco (Scrum Master; coordinación de validación funcional)},
+  titulo={HU-17: Realizar consultas espaciales},
+  etiqueta={tab:hu17}
+}
+
+\historiausuario{
+  id={HU-18},
+  nombre={CU18: Registrar nuevas bibliotecas},
+  prioridad={Media},
+  phu={Por estimar},
+  como={administrador},
+  quiero={registrar una biblioteca con sus atributos y ubicación},
+  para={mantener actualizado el inventario del sistema},
+  descripcion={El administrador autorizado completa una ficha y registra sus datos junto con una geometría de punto válida. La aplicación valida campos requeridos y posibles duplicados antes de guardar.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre el formulario de alta autorizado.
+      \item Se muestran los campos disponibles.
+      \item Ingresa nombre y atributos confirmados.
+      \item Proporciona una ubicación válida.
+      \item Se validan campos requeridos.
+      \item Se buscan posibles duplicados.
+      \item Se presentan validaciones o advertencias.
+      \item El administrador revisa el resumen.
+      \item Confirma el alta del registro.
+      \item Se guardan atributos y geometría.
+      \item La aplicación informa el resultado.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Solo administradores pueden crear registros.
+      \item El nombre es obligatorio.
+      \item Atributos respetan el esquema vigente.
+      \item La geometría debe ser un punto válido.
+      \item Los datos faltantes no se inventan.
+      \item No se permiten bibliotecas duplicadas.
+      \item Las validaciones ocurren antes del guardado.
+      \item Un fallo no confirma el alta.
+      \item Se aplican políticas de acceso.
+      \item Cada registro recibe un ID único.
+      \item El resultado se muestra al administrador.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU18 · Registrar nuevas bibliotecas}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Nueva biblioteca & Nombre: [................]\\\hline
+    Datos & Facultad [....] Sede [....] Edificio [....] Piso [..]\\\hline
+    Servicios & Horario [....] Servicios [..........]\\\hline
+    Ubicación & Latitud [....] Longitud [....] [Mapa]\\\hline
+    Estado & [Válido] [Posible duplicado]\\\hline
+    Acciones & [Guardar] [Cancelar]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item Un usuario no autorizado no puede registrar.
+      \item El formulario muestra campos definidos.
+      \item El nombre es requerido.
+      \item Los tipos y formatos se validan.
+      \item La geometría se comprueba antes de guardar.
+      \item Posibles duplicados se advierten.
+      \item Un registro válido recibe ID único.
+      \item Guardar con éxito muestra confirmación.
+      \item Un fallo no muestra éxito falso.
+      \item El registro se consulta en la lista o mapa.
+      \item Se respetan permisos administrativos.
+    \end{enumerate}},
+  desarrollador={Alejandro Contili (Developer)},
+  titulo={HU-18: Registrar nuevas bibliotecas},
+  etiqueta={tab:hu18}
+}
+
+\historiausuario{
+  id={HU-19},
+  nombre={CU19: Modificar información de bibliotecas},
+  prioridad={Media},
+  phu={Por estimar},
+  como={administrador},
+  quiero={actualizar atributos de una biblioteca registrada},
+  para={corregir datos desactualizados o erróneos},
+  descripcion={El administrador autorizado localiza un registro y edita sus atributos alfanuméricos. La identidad y geometría se conservan; la aplicación presenta los cambios antes de guardarlos.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Busca una biblioteca existente.
+      \item Selecciona el registro a editar.
+      \item Se cargan sus valores actuales.
+      \item Modifica los atributos permitidos.
+      \item Se valida tipo y formato.
+      \item Se comprueba el nombre requerido.
+      \item Se comparan valores nuevos y actuales.
+      \item Se presenta un resumen de cambios.
+      \item El administrador confirma o cancela.
+      \item Al confirmar se guardan los cambios.
+      \item La ficha muestra los valores actualizados.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Solo administradores autorizados editan registros.
+      \item El ID no cambia durante la edición.
+      \item Las coordenadas se gestionan en CU20.
+      \item Los campos respetan el esquema existente.
+      \item El nombre requerido no queda vacío.
+      \item Datos no confirmados no sustituyen valores.
+      \item Se muestran cambios antes de guardarlos.
+      \item Cancelar conserva los valores originales.
+      \item Un error no confirma la actualización.
+      \item Se aplican permisos del registro.
+      \item La consulta posterior refleja los valores guardados.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU19 · Modificar información de bibliotecas}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Editar biblioteca & Registro [ID] | [Nombre actual]\\\hline
+    Atributos & Facultad [....] Sede [....] Edificio [....]\\\hline
+    Servicios & Horario [....] Servicios [..........]\\\hline
+    Cambios & Antes [dato] | Después [dato]\\\hline
+    Acciones & [Guardar cambios] [Cancelar]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item Un usuario sin permisos no guarda cambios.
+      \item La ficha muestra los atributos actuales.
+      \item El ID se conserva después de editar.
+      \item Se validan formatos de los campos editables.
+      \item Un nombre vacío se rechaza.
+      \item Se muestra resumen antes de confirmar.
+      \item Cancelar deja el registro sin cambios.
+      \item Guardar confirma solo si la base acepta.
+      \item Un fallo conserva los datos anteriores.
+      \item La ficha posterior refleja los datos guardados.
+      \item La operación respeta permisos configurados.
+    \end{enumerate}},
+  desarrollador={Tatiana Chavez Melgar (Developer)},
+  titulo={HU-19: Modificar información de bibliotecas},
+  etiqueta={tab:hu19}
+}
+
+\historiausuario{
+  id={HU-20},
+  nombre={CU20: Actualizar coordenadas geográficas},
+  prioridad={Alta},
+  phu={Por estimar},
+  como={administrador},
+  quiero={actualizar la ubicación geográfica de una biblioteca},
+  para={mantener el marcador en su posición correcta},
+  descripcion={El administrador autorizado elige un nuevo punto en el mapa o introduce coordenadas. La aplicación valida CRS y rangos y muestra una vista previa antes de reemplazar la geometría existente.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Localiza una biblioteca registrada.
+      \item Selecciona actualizar ubicación.
+      \item Se muestra el punto actual.
+      \item Elige un nuevo punto o introduce valores.
+      \item Se verifica CRS y formato.
+      \item Se validan latitud y longitud.
+      \item Se presenta una vista previa.
+      \item El administrador confirma o cancela.
+      \item Se guarda la geometría confirmada.
+      \item El marcador se actualiza tras el guardado.
+      \item Se informa éxito o error.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Solo administradores autorizados cambian coordenadas.
+      \item La geometría debe ser de tipo punto.
+      \item Se usa el CRS destino configurado.
+      \item Latitud debe estar entre -90 y 90 grados.
+      \item Longitud debe estar entre -180 y 180 grados.
+      \item Coordenadas inválidas no se guardan.
+      \item El ID de biblioteca permanece igual.
+      \item La vista previa precede la confirmación.
+      \item Cancelar conserva geometría anterior.
+      \item Un fallo no confirma la nueva ubicación.
+      \item El mapa refleja coordenadas persistidas.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU20 · Actualizar coordenadas geográficas}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Actualizar ubicación & Biblioteca [Nombre] | ID [....]\\\hline
+    Mapa & Punto actual | [Seleccionar nuevo punto]\\\hline
+    Coordenadas & Latitud [....] Longitud [....] CRS [4326]\\\hline
+    Vista previa & Punto anterior -> Punto propuesto\\\hline
+    Validación & Rangos válidos / Revisar\\\hline
+    Acciones & [Guardar ubicación] [Cancelar]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item Un usuario sin permiso no actualiza puntos.
+      \item La ubicación anterior aparece antes de editar.
+      \item Se puede seleccionar punto o escribir coordenadas.
+      \item El sistema valida CRS antes de guardar.
+      \item Latitudes fuera de rango se rechazan.
+      \item Longitudes fuera de rango se rechazan.
+      \item La vista previa muestra el punto propuesto.
+      \item Cancelar conserva coordenadas previas.
+      \item Guardar cambia geometría del ID seleccionado.
+      \item El marcador se mueve tras persistir correctamente.
+      \item El resultado de guardar se informa claramente.
+    \end{enumerate}},
+  desarrollador={Stephanie Noelia Silvestre Carrasco (Scrum Master; coordinación de pruebas y aceptación)},
+  titulo={HU-20: Actualizar coordenadas geográficas},
+  etiqueta={tab:hu20}
+}
+
 \reservardiagrama[0.72]{024_Identificación de paquetes.png}
 \subsection{5.1.5 Diseño de la arquitectura}
 
