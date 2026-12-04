@@ -16,6 +16,7 @@ archivo modelo en el capítulo y completa los campos.
 | Retrospectiva de Sprint  | `\retrospectiva{}`   | `modelo-retrospectiva.tex`    |
 | Sprint Backlog           | `\sprintbacklog{}`   | `modelo-sprint-backlog.tex`   |
 | Revisión de Sprint       | `\revision{}`         | `modelo-revision.tex`         |
+| Product Backlog          | `\productbacklog{}`   | `modelo-product-backlog.tex`  |
 
-Cada tabla se numera sola y aparece en el índice de tablas. No debe superar una
-página: un Sprint Backlog muy largo conviene partirlo en dos.
+Cada tabla se numera sola y aparece en el índice de tablas. Solo el Product Backlog
+pasa de página solo; las demás deben caber en una.
