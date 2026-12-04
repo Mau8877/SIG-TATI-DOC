@@ -4,7 +4,7 @@
 
 \subsection{A. Contexto Institucional y Acceso a la Información Bibliotecaria}
 
-La Universidad Autónoma Gabriel René Moreno (UAGRM), ubicada en la ciudad de Santa Cruz de la Sierra, cuenta con diferentes espacios destinados al desarrollo académico, la investigación y la formación profesional de sus estudiantes. Entre estos espacios se encuentran las bibliotecas universitarias, que cumplen un papel fundamental en el acceso a recursos bibliográficos, materiales de consulta y fuentes de información necesarias para las actividades académicas.
+La Universidad Autónoma Gabriel René Moreno (UAGRM), ubicada en la ciudad de Santa Cruz de la Sierra, cuenta con diferentes espacios destinados al desarrollo académico, la investigación y la formación profesional de sus estudiantes. Entre estos espacios se encuentran las bibliotecas universitarias, que cumplen un papel fundamental en el acceso a recursos bibliográficos, materiales de consulta y fuentes de información necesarias para las actividades académicas \parencite{uagrm}.
 
 Las bibliotecas constituyen una infraestructura importante dentro de la universidad, ya que permiten a estudiantes, docentes e investigadores acceder a libros, documentos y otros recursos educativos. Sin embargo, para aprovechar adecuadamente estos servicios, los usuarios necesitan conocer dónde se encuentran ubicadas las bibliotecas, cómo llegar hasta ellas y qué servicios ofrece cada una.
 
@@ -16,19 +16,19 @@ Por esta razón, surge la necesidad de contar con una herramienta tecnológica q
 
 Tradicionalmente, la representación de espacios físicos se ha realizado mediante planos impresos, croquis y mapas convencionales. Aunque estos recursos permiten identificar determinadas ubicaciones, presentan limitaciones cuando se requiere consultar información detallada, actualizar datos o realizar búsquedas específicas sobre los elementos representados.
 
-Con el avance de las tecnologías de información, los Sistemas de Información Geográfica (SIG) han permitido integrar datos espaciales y alfanuméricos dentro de una misma plataforma, facilitando la representación, administración, análisis y consulta de elementos geográficos.
+Con el avance de las tecnologías de información, los Sistemas de Información Geográfica (SIG) han permitido integrar datos espaciales y alfanuméricos dentro de una misma plataforma, facilitando la representación, administración, análisis y consulta de elementos geográficos \parencite{longley2015,olaya2014}.
 
-A diferencia de un mapa convencional, un Sistema de Información Geográfica permite representar las bibliotecas mediante entidades geográficas vectoriales. Para el presente proyecto, cada biblioteca será representada principalmente mediante una geometría de tipo punto (Point), que permitirá identificar su ubicación geográfica. Cada punto estará relacionado con información alfanumérica como el nombre de la biblioteca, facultad, sede o campus, edificio, piso, horarios de atención y servicios disponibles.
+A diferencia de un mapa convencional, un Sistema de Información Geográfica permite representar las bibliotecas mediante entidades geográficas vectoriales \parencite{olaya2014}. Para el presente proyecto, cada biblioteca será representada principalmente mediante una geometría de tipo punto (Point), que permitirá identificar su ubicación geográfica. Cada punto estará relacionado con información alfanumérica como el nombre de la biblioteca, facultad, sede o campus, edificio, piso, horarios de atención y servicios disponibles.
 
-Mediante una base de datos geoespacial, es posible almacenar las coordenadas geográficas de cada biblioteca junto con sus respectivos atributos, como nombre, ubicación, horarios de atención, servicios disponibles, responsables y demás información relevante.
+Mediante una base de datos geoespacial, es posible almacenar las coordenadas geográficas de cada biblioteca junto con sus respectivos atributos, como nombre, ubicación, horarios de atención, servicios disponibles, responsables y demás información relevante \parencite{obe2021}.
 
-La utilización de tecnologías como PostgreSQL con PostGIS, junto con herramientas de digitalización geográfica y visualización cartográfica web, permite desarrollar soluciones que integren información espacial y descriptiva, proporcionando una herramienta de consulta accesible y dinámica.
+La utilización de tecnologías como PostgreSQL con PostGIS, junto con herramientas de digitalización geográfica y visualización cartográfica web, permite desarrollar soluciones que integren información espacial y descriptiva, proporcionando una herramienta de consulta accesible y dinámica \parencite{postgis,postgresql}.
 
 \subsection{C. Justificación del Marco de Trabajo Ágil (Scrum)}
 
 El desarrollo de un Sistema de Información Geográfica para la localización y consulta de bibliotecas universitarias involucra diferentes actividades técnicas, entre ellas la recopilación de información, digitalización de elementos geográficos, estructuración de una base de datos espacial, implementación de consultas y desarrollo de una aplicación web interactiva.
 
-Debido a que estas actividades requieren coordinación entre los integrantes del equipo y validaciones continuas de los resultados obtenidos, se propone utilizar el marco de trabajo ágil Scrum.
+Debido a que estas actividades requieren coordinación entre los integrantes del equipo y validaciones continuas de los resultados obtenidos, se propone utilizar el marco de trabajo ágil Scrum \parencite{schwaber2020}.
 
 Esta metodología permite organizar el desarrollo mediante ciclos de trabajo denominados Sprints, distribuyendo las funcionalidades en entregas incrementales. De esta manera, se facilita la planificación de actividades, la identificación temprana de dificultades y la revisión continua de los avances del proyecto.
 
@@ -91,7 +91,7 @@ Se espera desarrollar un Sistema de Información Geográfica que permita identif
 
 El sistema contará con un plano geográfico digital en el que las bibliotecas estarán representadas mediante entidades vectoriales, utilizando puntos para identificar sus ubicaciones y polígonos para representar sus edificaciones cuando corresponda. También podrán incorporarse líneas para representar caminos y vías internas que faciliten la orientación de los usuarios.
 
-La información geográfica será almacenada utilizando el sistema de referencia espacial WGS 84, garantizando que las coordenadas utilizadas correspondan a una referencia geográfica definida. Los datos espaciales estarán relacionados con una base de datos alfanumérica que contendrá información descriptiva de cada biblioteca.
+La información geográfica será almacenada utilizando el sistema de referencia espacial WGS 84, garantizando que las coordenadas utilizadas correspondan a una referencia geográfica definida \parencite{epsg4326}. Los datos espaciales estarán relacionados con una base de datos alfanumérica que contendrá información descriptiva de cada biblioteca.
 
 La aplicación web permitirá visualizar las bibliotecas sobre un mapa interactivo, seleccionar cada elemento geográfico y consultar sus características mediante ventanas informativas. Asimismo, contará con mecanismos de búsqueda y consultas que permitan identificar bibliotecas según determinados criterios y mostrar sus ubicaciones correspondientes.
 
@@ -218,7 +218,7 @@ Categoría & Descripción & Estimación \\
 \endhead
 \bottomrule
 \endlastfoot
-Software SIG & Utilización de herramientas de código abierto como ArcMap 10.8 y PostgreSQL/PostGIS. & Bajo \\
+Software SIG & Utilización de ArcMap 10.8 (software comercial de Esri, sujeto a licencia) y PostgreSQL/PostGIS (código abierto). & Bajo \\
 Hosting & Servicio de alojamiento para la aplicación web y base de datos. & Bajo / Medio \\
 Dominio & Registro de un dominio para publicar el sistema, si corresponde. & Bajo \\
 Levantamiento de información & Gastos de transporte y recopilación de información en las instalaciones & Bajo \\
@@ -229,7 +229,7 @@ Contingencia & Recursos destinados a cubrir posibles imprevistos técnicos. & Ba
 
 \section{1.7 Metodología de Desarrollo}
 
-La metodología de desarrollo propuesta para la ejecución del presente proyecto es SCRUM, debido a que este marco de trabajo ágil permite organizar el desarrollo del sistema de manera iterativa e incremental.
+La metodología de desarrollo propuesta para la ejecución del presente proyecto es SCRUM, debido a que este marco de trabajo ágil permite organizar el desarrollo del sistema de manera iterativa e incremental \parencite{schwaber2020}.
 
 Mediante la planificación y ejecución de Sprints, se busca dividir el trabajo en actividades específicas que permitan obtener avances funcionales durante cada ciclo de desarrollo. Esto facilita la organización del equipo, la asignación de responsabilidades y el seguimiento del cumplimiento de los objetivos establecidos.
 

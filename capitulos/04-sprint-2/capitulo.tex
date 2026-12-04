@@ -35,6 +35,9 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
 \clearpage
 \subsection{4.1.4 Historias de Usuario}
 
+\needspace{0.68\textheight}
+\diagrama[0.17]{006_CU06_Acceder a la Aplicación Web.png}{Diagrama de caso de uso del CU06 Acceder a la Aplicación Web}{fig:uc-cu06}
+
 \historiausuario{
   id={HU-06},
   nombre={Acceder a la Aplicación Web},
@@ -99,6 +102,9 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
   titulo={HU-06: Acceder a la Aplicación Web},
   etiqueta={tab:hu06}
 }
+
+\needspace{0.68\textheight}
+\diagrama[0.17]{007_CU07_Visualizar Mapa Digital.png}{Diagrama de caso de uso del CU07 Visualizar Mapa Digital}{fig:uc-cu07}
 
 \historiausuario{
   id={HU-07},
@@ -165,6 +171,9 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
   etiqueta={tab:hu07}
 }
 
+\needspace{0.68\textheight}
+\diagrama[0.17]{008_CU08_Visualizar Bibliotecas mediante Marcadores.png}{Diagrama de caso de uso del CU08 Visualizar Bibliotecas mediante Marcadores}{fig:uc-cu08}
+
 \historiausuario{
   id={HU-08},
   nombre={Visualizar Bibliotecas mediante Marcadores},
@@ -229,6 +238,9 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
   titulo={HU-08: Visualizar Bibliotecas mediante Marcadores},
   etiqueta={tab:hu08}
 }
+
+\needspace{0.68\textheight}
+\diagrama[0.17]{009_CU09_Consultar Información de una Biblioteca.png}{Diagrama de caso de uso del CU09 Consultar Información de una Biblioteca}{fig:uc-cu09}
 
 \historiausuario{
   id={HU-09},
@@ -295,6 +307,9 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
   etiqueta={tab:hu09}
 }
 
+\needspace{0.68\textheight}
+\diagrama[0.17]{010_CU10_Visualizar Tabla de Bibliotecas.png}{Diagrama de caso de uso del CU10 Visualizar Tabla de Bibliotecas}{fig:uc-cu10}
+
 \historiausuario{
   id={HU-10},
   nombre={Visualizar Tabla de Bibliotecas},
@@ -359,6 +374,9 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
   titulo={HU-10: Visualizar Tabla de Bibliotecas},
   etiqueta={tab:hu10}
 }
+
+\needspace{0.68\textheight}
+\diagrama[0.17]{011_CU11_Visualizar Leyenda Cartográfica.png}{Diagrama de caso de uso del CU11 Visualizar Leyenda Cartográfica}{fig:uc-cu11}
 
 \historiausuario{
   id={HU-11},
@@ -425,6 +443,9 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
   etiqueta={tab:hu11}
 }
 
+\needspace{0.68\textheight}
+\diagrama[0.17]{012_CU12_Activar y Desactivar Capas Geográficas.png}{Diagrama de caso de uso del CU12 Activar y Desactivar Capas Geográficas}{fig:uc-cu12}
+
 \historiausuario{
   id={HU-12},
   nombre={Activar y Desactivar Capas Geográficas},
@@ -490,6 +511,9 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
   titulo={HU-12: Activar y Desactivar Capas Geográficas},
   etiqueta={tab:hu12}
 }
+
+\needspace{0.68\textheight}
+\diagrama[0.17]{013_CU13_Navegar por el Mapa Digital.png}{Diagrama de caso de uso del CU13 Navegar por el Mapa Digital}{fig:uc-cu13}
 
 \historiausuario{
   id={HU-13},
@@ -571,7 +595,11 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
 
 \diagrama[0.72]{035_Análisis de Paquetes.png}{Análisis de paquetes (Sprint 2)}{fig:s2-analisis}
 
+\begin{landscape}
 \subsection{4.1.6 Diseño de datos}
+
+\diagrama[0.76]{077_Diagrama de Clases.png}{Diagrama de clases (Sprint 2)}{fig:s2-clases}
+\end{landscape}
 
 \reservardiagrama[0.45]{062_Secuencia_CU06_Acceder a la Aplicación Web.png}
 \subsection{4.1.7 Diseño de la lógica de negocio}
@@ -615,9 +643,292 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
 
 \diagrama[0.42]{048_Estado_CU13_Navegar por el Mapa Digital.png}{Diagrama de estados del CU13 Navegar por el Mapa Digital}{fig:est-cu13}
 
+\clearpage
 \subsection{4.1.8 Pruebas Caja Negra}
 
+\cajanegra{
+  hu          = HU-06,
+  nombre      = {Acceder a la Aplicación Web},
+  responsable = {Klara Delgado},
+  fecha       = 11/11/2026,
+  casos       = {
+    \caso{1}{Abrir la aplicación.}{Dirección publicada en un navegador.}{Se muestra la interfaz principal.}{Interfaz cargada correctamente.}{Aprobado}
+    \caso{2}{Servicio no disponible.}{Acceso sin conexión con la base de datos.}{Aviso comprensible con opción de reintentar.}{Aviso mostrado con botón de reintento.}{Aprobado}
+    \caso{3}{Acceso desde celular.}{Pantalla de 375 px de ancho.}{La interfaz se adapta sin superposiciones.}{Vista adaptada correctamente.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-06: Acceder a la Aplicación Web},
+  etiqueta    = tab:cn-cu06,
+}
+
+\cajanegra{
+  hu          = HU-07,
+  nombre      = {Visualizar Mapa Digital},
+  responsable = {Andres Sanchez},
+  fecha       = 12/11/2026,
+  casos       = {
+    \caso{1}{Mostrar el mapa.}{Ingreso a la sección del mapa.}{Mapa centrado en el área de estudio.}{Mapa centrado y navegable.}{Aprobado}
+    \caso{2}{Mapa base no disponible.}{Falla del servicio cartográfico.}{Se informa la falta del mapa base.}{Estado de error informado.}{Aprobado}
+    \caso{3}{Cambio de escala.}{Acercar con el control de zoom.}{El mapa se redibuja con mayor detalle.}{Vista actualizada.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-07: Visualizar Mapa Digital},
+  etiqueta    = tab:cn-cu07,
+}
+
+\cajanegra{
+  hu          = HU-08,
+  nombre      = {Visualizar Bibliotecas mediante Marcadores},
+  responsable = {Tatiana Chavez},
+  fecha       = 12/11/2026,
+  casos       = {
+    \caso{1}{Mostrar marcadores.}{Bibliotecas con coordenadas válidas.}{Un marcador por cada biblioteca.}{Marcadores en las posiciones registradas.}{Aprobado}
+    \caso{2}{Sin bibliotecas registradas.}{Consulta sin registros.}{Se muestra un estado vacío.}{Mensaje de ausencia de datos.}{Aprobado}
+    \caso{3}{Coordenada no válida.}{Registro con coordenada vacía.}{No se genera el marcador.}{Registro omitido en el mapa.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-08: Visualizar Bibliotecas mediante Marcadores},
+  etiqueta    = tab:cn-cu08,
+}
+
+\cajanegra{
+  hu          = HU-09,
+  nombre      = {Consultar Información de una Biblioteca},
+  responsable = {Tatiana Chavez},
+  fecha       = 15/11/2026,
+  casos       = {
+    \caso{1}{Consultar una biblioteca.}{Clic sobre un marcador.}{Ficha con los datos de esa biblioteca.}{Ficha correcta mostrada.}{Aprobado}
+    \caso{2}{Datos incompletos.}{Biblioteca sin teléfono.}{El campo aparece como no disponible.}{Campo señalado como no disponible.}{Aprobado}
+    \caso{3}{Cambiar la selección.}{Clic sobre otro marcador.}{La ficha se actualiza.}{Ficha actualizada.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-09: Consultar Información de una Biblioteca},
+  etiqueta    = tab:cn-cu09,
+}
+
+\cajanegra{
+  hu          = HU-10,
+  nombre      = {Visualizar Tabla de Bibliotecas},
+  responsable = {Alejandro Contili},
+  fecha       = 12/11/2026,
+  casos       = {
+    \caso{1}{Mostrar la tabla.}{Ingreso a la sección de la tabla.}{Una fila por cada biblioteca.}{Filas completas y ordenadas.}{Aprobado}
+    \caso{2}{Valores vacíos.}{Registro sin servicios.}{La celda indica que no hay dato.}{Celda marcada sin dato.}{Aprobado}
+    \caso{3}{Error de consulta.}{Servicio de datos interrumpido.}{Aviso de error y reintento.}{Aviso mostrado correctamente.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-10: Visualizar Tabla de Bibliotecas},
+  etiqueta    = tab:cn-cu10,
+}
+
+\cajanegra{
+  hu          = HU-11,
+  nombre      = {Visualizar Leyenda Cartográfica},
+  responsable = {Alejandro Contili},
+  fecha       = 15/11/2026,
+  casos       = {
+    \caso{1}{Mostrar la leyenda.}{Apertura del mapa.}{Cada símbolo tiene su descripción.}{Leyenda coincidente con el mapa.}{Aprobado}
+    \caso{2}{Cerrar la leyenda.}{Clic en cerrar.}{La leyenda se oculta y el mapa no cambia.}{Leyenda ocultada.}{Aprobado}
+    \caso{3}{Capa desactivada.}{Desactivar la capa de bibliotecas.}{La leyenda refleja el cambio.}{Leyenda actualizada.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-11: Visualizar Leyenda Cartográfica},
+  etiqueta    = tab:cn-cu11,
+}
+
+\cajanegra{
+  hu          = HU-12,
+  nombre      = {Activar y Desactivar Capas Geográficas},
+  responsable = {Stephanie Silvestre},
+  fecha       = 14/11/2026,
+  casos       = {
+    \caso{1}{Desactivar una capa.}{Desmarcar la capa de bibliotecas.}{Sus elementos desaparecen del mapa.}{Capa ocultada.}{Aprobado}
+    \caso{2}{Activar una capa.}{Marcar nuevamente la capa.}{Sus elementos vuelven a mostrarse.}{Capa visible nuevamente.}{Aprobado}
+    \caso{3}{Todas las capas apagadas.}{Desmarcar todas las capas.}{Se informa que no hay capas visibles.}{Aviso mostrado.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-12: Activar y Desactivar Capas Geográficas},
+  etiqueta    = tab:cn-cu12,
+}
+
+\cajanegra{
+  hu          = HU-13,
+  nombre      = {Navegar por el Mapa Digital},
+  responsable = {Andres Sanchez},
+  fecha       = 16/11/2026,
+  casos       = {
+    \caso{1}{Desplazar el mapa.}{Arrastrar con el cursor.}{Cambia la extensión visible.}{Mapa desplazado correctamente.}{Aprobado}
+    \caso{2}{Límite de escala.}{Acercar al nivel máximo.}{No se supera el nivel configurado.}{Zoom detenido en el límite.}{Aprobado}
+    \caso{3}{Navegación táctil.}{Gesto de pellizco en celular.}{El mapa cambia de escala.}{Gesto reconocido.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-13: Navegar por el Mapa Digital},
+  etiqueta    = tab:cn-cu13,
+}
+
+\clearpage
 \section{4.2 Daily Scrum}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Jueves 05/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Cerrar la revisión del Sprint 1.}{Planificar el sprint y detallar el CU06.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Cerrar la retrospectiva del Sprint 1.}{Facilitar el Sprint Planning del Sprint 2.}{Ninguno.}
+    \daily{Andres Sanchez}{Dejar lista la base de datos del Sprint 1.}{Estimar el CU07 y el CU13.}{Ninguno.}
+    \daily{Tatiana Chavez}{Entregar la capa de bibliotecas del Sprint 1.}{Estimar el CU08 y el CU09.}{Ninguno.}
+    \daily{Alejandro Contili}{Cerrar las correcciones de registros del Sprint 1.}{Estimar el CU10 y el CU11.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-01,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Viernes 06/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Planificar el sprint y detallar el CU06.}{Definir la pantalla inicial de la aplicación.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Facilitar el Sprint Planning del Sprint 2.}{Organizar el repositorio y las ramas en GitHub.}{Ninguno.}
+    \daily{Andres Sanchez}{Estimar el CU07 y el CU13.}{Configurar Leaflet y React Leaflet.}{Ninguno.}
+    \daily{Tatiana Chavez}{Estimar el CU08 y el CU09.}{Preparar los datos geográficos para la aplicación.}{Ninguno.}
+    \daily{Alejandro Contili}{Estimar el CU10 y el CU11.}{Diseñar las columnas de la tabla de bibliotecas.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-02,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Sábado 07/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Definir la pantalla inicial de la aplicación.}{Preparar la estructura del proyecto en React y Vite.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Organizar el repositorio y las ramas en GitHub.}{Diseñar el panel de capas geográficas.}{Ninguno.}
+    \daily{Andres Sanchez}{Configurar Leaflet y React Leaflet.}{Mostrar el mapa base centrado en el área de estudio.}{Ninguno.}
+    \daily{Tatiana Chavez}{Preparar los datos geográficos para la aplicación.}{Diseñar el símbolo de los marcadores.}{Ninguno.}
+    \daily{Alejandro Contili}{Diseñar las columnas de la tabla de bibliotecas.}{Obtener los registros para la tabla.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-03,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Domingo 08/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Preparar la estructura del proyecto en React y Vite.}{Implementar el acceso a la aplicación web.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Diseñar el panel de capas geográficas.}{Definir el estado inicial de cada capa.}{Ninguno.}
+    \daily{Andres Sanchez}{Mostrar el mapa base centrado en el área de estudio.}{Configurar la conexión con Supabase.}{Falta ajustar la conexión con Supabase.}
+    \daily{Tatiana Chavez}{Diseñar el símbolo de los marcadores.}{Implementar la carga de bibliotecas como marcadores.}{Ninguno.}
+    \daily{Alejandro Contili}{Obtener los registros para la tabla.}{Construir la tabla de bibliotecas.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-04,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Lunes 09/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Implementar el acceso a la aplicación web.}{Mostrar el estado de carga y los avisos de error.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Definir el estado inicial de cada capa.}{Dar seguimiento a la integración del mapa.}{Ninguno.}
+    \daily{Andres Sanchez}{Configurar la conexión con Supabase.}{Cargar las capas sobre el mapa digital.}{Ninguno.}
+    \daily{Tatiana Chavez}{Implementar la carga de bibliotecas como marcadores.}{Ajustar la consulta de marcadores a la base de datos.}{Los marcadores no cargan correctamente.}
+    \daily{Alejandro Contili}{Construir la tabla de bibliotecas.}{Manejar los campos vacíos en la tabla.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-05,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Martes 10/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Mostrar el estado de carga y los avisos de error.}{Probar el acceso desde distintos navegadores.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Dar seguimiento a la integración del mapa.}{Implementar el control para activar capas.}{Ninguno.}
+    \daily{Andres Sanchez}{Cargar las capas sobre el mapa digital.}{Corregir la consulta que alimenta los marcadores.}{Ninguno.}
+    \daily{Tatiana Chavez}{Ajustar la consulta de marcadores a la base de datos.}{Terminar los marcadores sobre el mapa.}{Ninguno.}
+    \daily{Alejandro Contili}{Manejar los campos vacíos en la tabla.}{Terminar la tabla y probar su carga.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-06,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Miércoles 11/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Probar el acceso desde distintos navegadores.}{Revisar el mapa digital contra los criterios de aceptación.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Implementar el control para activar capas.}{Implementar la desactivación de capas.}{Ninguno.}
+    \daily{Andres Sanchez}{Corregir la consulta que alimenta los marcadores.}{Terminar la visualización del mapa digital.}{Ninguno.}
+    \daily{Tatiana Chavez}{Terminar los marcadores sobre el mapa.}{Diseñar la ficha de información de la biblioteca.}{Ninguno.}
+    \daily{Alejandro Contili}{Terminar la tabla y probar su carga.}{Diseñar la leyenda cartográfica.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-07,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Jueves 12/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Revisar el mapa digital contra los criterios de aceptación.}{Validar los marcadores y las fichas de información.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Implementar la desactivación de capas.}{Sincronizar la leyenda con las capas visibles.}{Hay cambios sin integrar en el repositorio.}
+    \daily{Andres Sanchez}{Terminar la visualización del mapa digital.}{Apoyar la integración de los marcadores.}{Ninguno.}
+    \daily{Tatiana Chavez}{Diseñar la ficha de información de la biblioteca.}{Implementar la consulta al seleccionar un marcador.}{Ninguno.}
+    \daily{Alejandro Contili}{Diseñar la leyenda cartográfica.}{Implementar la leyenda sobre el mapa.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-08,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Viernes 13/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Validar los marcadores y las fichas de información.}{Revisar la tabla de bibliotecas y la leyenda.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Sincronizar la leyenda con las capas visibles.}{Gestionar la integración de los cambios pendientes.}{Ninguno.}
+    \daily{Andres Sanchez}{Apoyar la integración de los marcadores.}{Configurar los límites de zoom del mapa.}{Ninguno.}
+    \daily{Tatiana Chavez}{Implementar la consulta al seleccionar un marcador.}{Mostrar nombre, horario y servicios en la ficha.}{Ninguno.}
+    \daily{Alejandro Contili}{Implementar la leyenda sobre el mapa.}{Relacionar los símbolos con las capas.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-09,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Sábado 14/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Revisar la tabla de bibliotecas y la leyenda.}{Ajustar los estilos de la pantalla principal en celular.}{La vista en celular presenta desajustes.}
+    \daily{Stephanie Silvestre}{Gestionar la integración de los cambios pendientes.}{Probar las capas junto con los marcadores.}{Ninguno.}
+    \daily{Andres Sanchez}{Configurar los límites de zoom del mapa.}{Implementar el desplazamiento y los controles de navegación.}{Ninguno.}
+    \daily{Tatiana Chavez}{Mostrar nombre, horario y servicios en la ficha.}{Corregir la ficha en pantallas pequeñas.}{Ninguno.}
+    \daily{Alejandro Contili}{Relacionar los símbolos con las capas.}{Corregir la tabla en la vista móvil.}{La tabla no se adapta a pantallas pequeñas.}
+  },
+  etiqueta    = tab:daily-s2-10,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Domingo 15/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Ajustar los estilos de la pantalla principal en celular.}{Validar las capas y la navegación del mapa.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Probar las capas junto con los marcadores.}{Corregir observaciones del panel de capas.}{Ninguno.}
+    \daily{Andres Sanchez}{Implementar el desplazamiento y los controles de navegación.}{Probar la navegación táctil en celular.}{Ninguno.}
+    \daily{Tatiana Chavez}{Corregir la ficha en pantallas pequeñas.}{Probar fichas con datos incompletos.}{Ninguno.}
+    \daily{Alejandro Contili}{Corregir la tabla en la vista móvil.}{Probar la tabla y la leyenda.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-11,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Lunes 16/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Validar las capas y la navegación del mapa.}{Revisar los criterios de aceptación pendientes.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Corregir observaciones del panel de capas.}{Verificar el avance contra el Sprint Backlog.}{Ninguno.}
+    \daily{Andres Sanchez}{Probar la navegación táctil en celular.}{Corregir detalles de navegación.}{Ninguno.}
+    \daily{Tatiana Chavez}{Probar fichas con datos incompletos.}{Corregir observaciones de los marcadores.}{Ninguno.}
+    \daily{Alejandro Contili}{Probar la tabla y la leyenda.}{Integrar los últimos cambios al repositorio.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-12,
+}
+
+\dailyscrum{
+  sprint      = 2,
+  fecha       = {Martes 17/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Revisar los criterios de aceptación pendientes.}{Presentar el incremento en el Sprint Review.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Verificar el avance contra el Sprint Backlog.}{Facilitar el Sprint Review y la retrospectiva.}{Ninguno.}
+    \daily{Andres Sanchez}{Corregir detalles de navegación.}{Mostrar el mapa y la navegación en el Sprint Review.}{Ninguno.}
+    \daily{Tatiana Chavez}{Corregir observaciones de los marcadores.}{Mostrar marcadores y fichas en el Sprint Review.}{Ninguno.}
+    \daily{Alejandro Contili}{Integrar los últimos cambios al repositorio.}{Mostrar la tabla y la leyenda en el Sprint Review.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s2-13,
+}
 
 \clearpage
 \section{4.3 Sprint Review}

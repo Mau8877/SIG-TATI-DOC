@@ -55,7 +55,7 @@
   \nopagebreak
   \singlespacing\small
   \setlist[enumerate]{widest=00}% listas de 10 o más puntos dentro de la celda
-  \begin{longtblr}[theme=scrumlimpio, entry=none, label=none]{
+  \begin{longtblr}[theme=scrumlimpio, entry=none, label=none, presep=2pt, postsep=4pt]{
       measure=vbox, hspan=minimal,
       width=\linewidth,
       colspec={X[115]X[46]X[380]X[130]X[128]},
@@ -339,12 +339,13 @@
   \sc@abrir{\ds@titulo}{\ds@etiqueta}{Daily Scrum%
     \ifx\ds@sprint\@empty\else\ del Sprint \ds@sprint\fi
     \ifx\ds@fecha\@empty\else, \ds@fecha\fi}
+  \footnotesize
   \begin{tblr}[expand=\sc@cuerpo]{
       measure=vbox, hspan=minimal,
       width=\linewidth,
-      colspec={X[22,l]X[26,l]X[26,l]X[28,l]},
+      colspec={X[21,l]X[29,l]X[29,l]X[23,l]},
       hlines={scrumborde}, vlines={scrumborde},
-      rowsep=2.5pt, colsep=4pt,
+      rowsep=1pt, colsep=4pt,
       row{odd}={bg=white}, row{even}={bg=scrumclaro},
       row{1,3,Z}={bg=scrumazul, fg=white, font=\bfseries},
       cell{4-Y}{1}={font=\bfseries},
@@ -353,9 +354,51 @@
     \SetCell[c=4]{l} {\textbf{Fecha:} \ds@fecha} &&& \\
     \SetCell{c,m} Desarrollador & \SetCell{c,m} {¿Qué hice ayer para contribuir al Sprint?} & \SetCell{c,m} {¿Qué voy a hacer hoy para contribuir al Sprint?} & \SetCell{c,m} {¿Veo algún impedimento que impida lograr el objetivo del Sprint?} \\
     \sc@cuerpo
-    \SetCell[c=4]{c} {\rule{0pt}{2ex}} &&& \\
+    \SetCell[c=4]{c} {\rule{0pt}{1ex}} &&& \\
   \end{tblr}
   \sc@cerrar
   \endgroup
 }
+
+% ---------------------------------------------------------------------
+%  7. PRUEBAS DE CAJA NEGRA  (una tabla por historia, una fila por \caso)
+%     casos={\caso{N.º}{Caso de prueba}{Entrada}{Resultado esperado}{Resultado obtenido}{Estado}}
+% ---------------------------------------------------------------------
+\def\sc@cnlista{titulo,etiqueta,hu,nombre,responsable,fecha,casos}
+\sc@campos{cn}{\sc@cnlista}
+
+\newcommand{\sc@caso}[6]{\g@addto@macro\sc@cuerpo{{#1} & {#2} & {#3} & {#4} & {#5} & {#6} \\}}
+
+\newcommand{\cajanegra}[1]{%
+  \begingroup
+  \sc@limpiar{cn}{\sc@cnlista}%
+  \pgfkeys{/cn/.cd,#1}%
+  \gdef\sc@cuerpo{}%
+  \ifx\cn@casos\@empty
+    \@tfor\sc@n:=123\do{\expandafter\g@addto@macro\expandafter\sc@cuerpo\expandafter{\expandafter\sc@caso\sc@n{\rule{0pt}{5ex}}{}{}{}{}}}%
+  \else
+    \let\caso\sc@caso \cn@casos
+  \fi
+  \sc@abrir{\cn@titulo}{\cn@etiqueta}{Prueba de caja negra \cn@hu}
+  \footnotesize
+  \begin{tblr}[expand=\sc@cuerpo]{
+      measure=vbox, hspan=minimal,
+      width=\linewidth,
+      colspec={X[7,c]X[19,l]X[20,l]X[22,l]X[20,l]X[16,c]},
+      hlines={scrumborde}, vlines={scrumborde},
+      rowsep=1.5pt, colsep=3pt,
+      row{even}={bg=scrumclaro},
+      row{1,4,Z}={bg=scrumazul, fg=white, font=\bfseries},
+    }
+    \SetCell[c=6]{c} {\large Prueba de caja negra} &&&&& \\
+    \SetCell[c=6]{l} {\textbf{Historia de usuario:} \cn@hu\ -- \cn@nombre} &&&&& \\
+    \SetCell[c=3]{l} {\textbf{Responsable:} \cn@responsable} &&& \SetCell[c=3]{l} {\textbf{Fecha:} \cn@fecha} && \\
+    \SetCell{c,m} N.º & \SetCell{c,m} Caso de prueba & \SetCell{c,m} Entrada & \SetCell{c,m} Resultado esperado & \SetCell{c,m} Resultado obtenido & \SetCell{c,m} Estado \\
+    \sc@cuerpo
+    \SetCell[c=6]{c} {\rule{0pt}{1ex}} &&&&& \\
+  \end{tblr}
+  \sc@cerrar
+  \endgroup
+}
+
 \makeatother

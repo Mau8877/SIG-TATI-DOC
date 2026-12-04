@@ -32,6 +32,9 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
 \clearpage
 \subsection{3.1.4 Historias de Usuario}
 
+\needspace{0.68\textheight}
+\diagrama[0.17]{001_CU01_Organizar Información de Bibliotecas.png}{Diagrama de caso de uso del CU01 Organizar Información de Bibliotecas}{fig:uc-cu01}
+
 \historiausuario{
   id            = {HU-01},
   nombre        = {Organizar Información de Bibliotecas},
@@ -96,6 +99,9 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
   titulo        = {HU-01: Organizar Información de Bibliotecas},
   etiqueta      = {tab:hu01}
 }
+
+\needspace{0.68\textheight}
+\diagrama[0.17]{002_CU02_Preparar Datos Geográficos.png}{Diagrama de caso de uso del CU02 Preparar Datos Geográficos}{fig:uc-cu02}
 
 \historiausuario{
   id            = {HU-02},
@@ -163,6 +169,9 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
   etiqueta      = {tab:hu02}
 }
 
+\needspace{0.68\textheight}
+\diagrama[0.17]{003_CU03_Validar Sistema de Referencia Espacial.png}{Diagrama de caso de uso del CU03 Validar Sistema de Referencia Espacial}{fig:uc-cu03}
+
 \historiausuario{
   id            = {HU-03},
   nombre        = {Validar Sistema de Referencia Espacial},
@@ -228,6 +237,9 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
   titulo        = {HU-03: Validar Sistema de Referencia Espacial},
   etiqueta      = {tab:hu03}
 }
+
+\needspace{0.68\textheight}
+\diagrama[0.17]{004_CU04_Verificar Almacenamiento Geoespacial.png}{Diagrama de caso de uso del CU04 Verificar Almacenamiento Geoespacial}{fig:uc-cu04}
 
 \historiausuario{
   id            = {HU-04},
@@ -295,6 +307,9 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
   titulo        = {HU-04: Verificar Almacenamiento Geoespacial},
   etiqueta      = {tab:hu04}
 }
+
+\needspace{0.68\textheight}
+\diagrama[0.17]{005_CU05_Validar Registros de Bibliotecas.png}{Diagrama de caso de uso del CU05 Validar Registros de Bibliotecas}{fig:uc-cu05}
 
 \historiausuario{
   id            = {HU-05},
@@ -373,7 +388,11 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
 
 \diagrama[0.72]{035_Análisis de Paquetes.png}{Análisis de paquetes (Sprint 1)}{fig:s1-analisis}
 
+\begin{landscape}
 \subsection{3.1.6 Diseño de datos}
+
+\diagrama[0.76]{077_Diagrama de Clases.png}{Diagrama de clases (Sprint 1)}{fig:s1-clases}
+\end{landscape}
 
 \reservardiagrama[0.45]{057_Secuencia_CU01_Organizar Información de Bibliotecas.png}
 \subsection{3.1.7 Diseño de la lógica de negocio}
@@ -402,9 +421,237 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
 
 \diagrama[0.42]{040_Estado_CU05_Validar Registros de Bibliotecas.png}{Diagrama de estados del CU05 Validar Registros de Bibliotecas}{fig:est-cu05}
 
+\clearpage
 \subsection{3.1.8 Pruebas Caja Negra}
 
+\cajanegra{
+  hu          = HU-01,
+  nombre      = {Organizar Información de Bibliotecas},
+  responsable = {Equipo de desarrollo},
+  fecha       = 28/10/2026,
+  casos       = {
+    \caso{1}{Registrar una ficha completa.}{Nombre, facultad, sede, horario y fuente.}{La ficha se guarda con un identificador único.}{Ficha guardada con identificador único.}{Aprobado}
+    \caso{2}{Registrar con datos faltantes.}{Ficha sin horario de atención.}{El horario queda marcado como pendiente.}{Campo marcado como pendiente.}{Aprobado}
+    \caso{3}{Registrar una biblioteca duplicada.}{Nombre de una biblioteca ya inventariada.}{Se advierte el duplicado y no se crea otra ficha.}{Duplicado advertido; no se creó la ficha.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-01: Organizar Información de Bibliotecas},
+  etiqueta    = tab:cn-cu01,
+}
+
+\cajanegra{
+  hu          = HU-02,
+  nombre      = {Preparar Datos Geográficos},
+  responsable = {Equipo de desarrollo},
+  fecha       = 31/10/2026,
+  casos       = {
+    \caso{1}{Crear la capa de puntos.}{Inventario con coordenadas verificadas.}{Cada biblioteca se representa como un punto.}{Puntos creados con sus atributos.}{Aprobado}
+    \caso{2}{Registro sin coordenadas.}{Biblioteca sin ubicación comprobable.}{Se excluye de la capa y se lista aparte.}{Registro listado como pendiente.}{Aprobado}
+    \caso{3}{Ubicación fuera del área.}{Coordenada alejada del área de estudio.}{La revisión visual permite detectarla.}{Punto detectado y observado.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-02: Preparar Datos Geográficos},
+  etiqueta    = tab:cn-cu02,
+}
+
+\cajanegra{
+  hu          = HU-03,
+  nombre      = {Validar Sistema de Referencia Espacial},
+  responsable = {Equipo de desarrollo},
+  fecha       = 01/11/2026,
+  casos       = {
+    \caso{1}{Capa con referencia correcta.}{Capa declarada en EPSG:4326.}{Se valida sin aplicar transformación.}{Capa validada sin cambios.}{Aprobado}
+    \caso{2}{Capa con otra referencia.}{Capa en coordenadas proyectadas.}{Se transforma a WGS 84 en una copia.}{Copia transformada a EPSG:4326.}{Aprobado}
+    \caso{3}{Referencia desconocida.}{Capa sin sistema de referencia declarado.}{La capa queda en revisión y no se aprueba.}{Capa observada; no se aprobó.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-03: Validar Sistema de Referencia Espacial},
+  etiqueta    = tab:cn-cu03,
+}
+
+\cajanegra{
+  hu          = HU-04,
+  nombre      = {Verificar Almacenamiento Geoespacial},
+  responsable = {Equipo de desarrollo},
+  fecha       = 02/11/2026,
+  casos       = {
+    \caso{1}{Guardar y leer un registro.}{Punto de prueba con atributos.}{Los datos leídos coinciden con los enviados.}{Geometría y atributos coincidentes.}{Aprobado}
+    \caso{2}{Geometría no válida.}{Registro con geometría que no es un punto.}{La base de datos rechaza el registro.}{Registro rechazado con mensaje de error.}{Aprobado}
+    \caso{3}{Escritura sin permiso.}{Usuario sin rol autorizado.}{La política de acceso impide la escritura.}{Operación denegada.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-04: Verificar Almacenamiento Geoespacial},
+  etiqueta    = tab:cn-cu04,
+}
+
+\cajanegra{
+  hu          = HU-05,
+  nombre      = {Validar Registros de Bibliotecas},
+  responsable = {Equipo de desarrollo},
+  fecha       = 03/11/2026,
+  casos       = {
+    \caso{1}{Validar un registro completo.}{Registro con atributos y punto correctos.}{Se clasifica como aprobado.}{Registro aprobado.}{Aprobado}
+    \caso{2}{Campo obligatorio vacío.}{Registro sin nombre.}{Se clasifica como observado.}{Registro observado por nombre vacío.}{Aprobado}
+    \caso{3}{Coordenada fuera de rango.}{Latitud igual a 120.}{Se impide la aprobación del registro.}{Registro no aprobado.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-05: Validar Registros de Bibliotecas},
+  etiqueta    = tab:cn-cu05,
+}
+
+\clearpage
 \section{3.2 Daily Scrum}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Sábado 24/10/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Priorizar el Product Backlog en el Sprint 0.}{Participar en el Sprint Planning y precisar los objetivos.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Organizar el tablero de tareas del Sprint 0.}{Facilitar el Sprint Planning y distribuir las tareas.}{Ninguno.}
+    \daily{Andres Sanchez}{Revisar las herramientas definidas en el Sprint 0.}{Revisar la estructura de la base de datos existente.}{Ninguno.}
+    \daily{Tatiana Chavez}{Revisar ArcMap 10.8 y los mapas de referencia.}{Preparar el proyecto de trabajo en ArcMap 10.8.}{Ninguno.}
+    \daily{Alejandro Contili}{Reunir referencias de las bibliotecas de la universidad.}{Identificar las bibliotecas a relevar.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s1-01,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Domingo 25/10/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Participar en el Sprint Planning y precisar los objetivos.}{Definir los atributos que debe registrar cada biblioteca.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Facilitar el Sprint Planning y distribuir las tareas.}{Preparar la plantilla de recolección de datos.}{Ninguno.}
+    \daily{Andres Sanchez}{Revisar la estructura de la base de datos existente.}{Configurar el entorno de PostgreSQL con PostGIS.}{Ninguno.}
+    \daily{Tatiana Chavez}{Preparar el proyecto de trabajo en ArcMap 10.8.}{Ubicar las bibliotecas sobre el mapa base.}{Ninguno.}
+    \daily{Alejandro Contili}{Identificar las bibliotecas a relevar.}{Recopilar nombres y ubicaciones de las bibliotecas.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s1-02,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Lunes 26/10/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Definir los atributos que debe registrar cada biblioteca.}{Revisar las fuentes de información disponibles.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Preparar la plantilla de recolección de datos.}{Coordinar el levantamiento de información en campo.}{Ninguno.}
+    \daily{Andres Sanchez}{Configurar el entorno de PostgreSQL con PostGIS.}{Definir los tipos de datos de los atributos.}{Ninguno.}
+    \daily{Tatiana Chavez}{Ubicar las bibliotecas sobre el mapa base.}{Digitalizar los puntos de las primeras bibliotecas.}{Ninguno.}
+    \daily{Alejandro Contili}{Recopilar nombres y ubicaciones de las bibliotecas.}{Registrar horarios de atención y servicios.}{Algunas bibliotecas tienen datos incompletos.}
+  },
+  etiqueta    = tab:daily-s1-03,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Martes 27/10/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Revisar las fuentes de información disponibles.}{Verificar nombres y facultades de las bibliotecas.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Coordinar el levantamiento de información en campo.}{Consolidar las fichas de las bibliotecas.}{Ninguno.}
+    \daily{Andres Sanchez}{Definir los tipos de datos de los atributos.}{Preparar la tabla de ambientes con geometría de tipo punto.}{Ninguno.}
+    \daily{Tatiana Chavez}{Digitalizar los puntos de las primeras bibliotecas.}{Continuar la digitalización de bibliotecas.}{Ninguno.}
+    \daily{Alejandro Contili}{Registrar horarios de atención y servicios.}{Tomar y anotar coordenadas de referencia.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s1-04,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Miércoles 28/10/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Verificar nombres y facultades de las bibliotecas.}{Revisar los horarios y servicios recopilados.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Consolidar las fichas de las bibliotecas.}{Gestionar la consulta de los datos faltantes.}{Ninguno.}
+    \daily{Andres Sanchez}{Preparar la tabla de ambientes con geometría de tipo punto.}{Revisar las relaciones entre sedes, edificios y ambientes.}{Ninguno.}
+    \daily{Tatiana Chavez}{Continuar la digitalización de bibliotecas.}{Asociar los atributos a los puntos digitalizados.}{La digitalización toma más tiempo del estimado.}
+    \daily{Alejandro Contili}{Tomar y anotar coordenadas de referencia.}{Uniformar la escritura de los datos recopilados.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s1-05,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Jueves 29/10/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Revisar los horarios y servicios recopilados.}{Aclarar los criterios de aceptación de los datos geográficos.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Gestionar la consulta de los datos faltantes.}{Completar horarios y servicios en el inventario.}{Falta respuesta sobre algunos horarios.}
+    \daily{Andres Sanchez}{Revisar las relaciones entre sedes, edificios y ambientes.}{Apoyar la revisión del sistema de referencia WGS 84.}{Ninguno.}
+    \daily{Tatiana Chavez}{Asociar los atributos a los puntos digitalizados.}{Terminar la digitalización de los puntos pendientes.}{Ninguno.}
+    \daily{Alejandro Contili}{Uniformar la escritura de los datos recopilados.}{Consultar nuevamente los datos incompletos.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s1-06,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Viernes 30/10/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Aclarar los criterios de aceptación de los datos geográficos.}{Comprobar los puntos digitalizados contra el inventario.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Completar horarios y servicios en el inventario.}{Hacer seguimiento de las coordenadas observadas.}{Ninguno.}
+    \daily{Andres Sanchez}{Apoyar la revisión del sistema de referencia WGS 84.}{Cargar datos de prueba en la base de datos.}{Ninguno.}
+    \daily{Tatiana Chavez}{Terminar la digitalización de los puntos pendientes.}{Corregir coordenadas imprecisas con el mapa base.}{Algunas coordenadas son imprecisas.}
+    \daily{Alejandro Contili}{Consultar nuevamente los datos incompletos.}{Verificar en campo las coordenadas dudosas.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s1-07,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Sábado 31/10/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Comprobar los puntos digitalizados contra el inventario.}{Validar el sistema de referencia con el equipo.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Hacer seguimiento de las coordenadas observadas.}{Documentar la validación del sistema de referencia.}{Ninguno.}
+    \daily{Andres Sanchez}{Cargar datos de prueba en la base de datos.}{Verificar la lectura y escritura de geometrías.}{Se debe confirmar el sistema de referencia de origen.}
+    \daily{Tatiana Chavez}{Corregir coordenadas imprecisas con el mapa base.}{Transformar y verificar las coordenadas en WGS 84.}{Ninguno.}
+    \daily{Alejandro Contili}{Verificar en campo las coordenadas dudosas.}{Revisar el orden y rango de las coordenadas.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s1-08,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Domingo 01/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Validar el sistema de referencia con el equipo.}{Revisar los atributos almacenados en la base de datos.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Documentar la validación del sistema de referencia.}{Registrar los resultados de las pruebas de almacenamiento.}{Ninguno.}
+    \daily{Andres Sanchez}{Verificar la lectura y escritura de geometrías.}{Revisar los permisos de acceso a los registros.}{Ninguno.}
+    \daily{Tatiana Chavez}{Transformar y verificar las coordenadas en WGS 84.}{Exportar la capa para cargarla en PostGIS.}{Ninguno.}
+    \daily{Alejandro Contili}{Revisar el orden y rango de las coordenadas.}{Preparar los atributos para la carga en la base.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s1-09,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Lunes 02/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Revisar los atributos almacenados en la base de datos.}{Validar los registros y anotar observaciones.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Registrar los resultados de las pruebas de almacenamiento.}{Coordinar la corrección de registros observados.}{Ninguno.}
+    \daily{Andres Sanchez}{Revisar los permisos de acceso a los registros.}{Ejecutar consultas de control sobre los registros.}{Ninguno.}
+    \daily{Tatiana Chavez}{Exportar la capa para cargarla en PostGIS.}{Comparar la geometría almacenada con la capa original.}{Ninguno.}
+    \daily{Alejandro Contili}{Preparar los atributos para la carga en la base.}{Detectar registros duplicados o con campos vacíos.}{Se encontraron registros con campos vacíos.}
+  },
+  etiqueta    = tab:daily-s1-10,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Martes 03/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Validar los registros y anotar observaciones.}{Aprobar los registros corregidos.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Coordinar la corrección de registros observados.}{Verificar el avance contra el Sprint Backlog.}{Ninguno.}
+    \daily{Andres Sanchez}{Ejecutar consultas de control sobre los registros.}{Corregir los registros observados en la base de datos.}{Ninguno.}
+    \daily{Tatiana Chavez}{Comparar la geometría almacenada con la capa original.}{Corregir las ubicaciones observadas.}{Ninguno.}
+    \daily{Alejandro Contili}{Detectar registros duplicados o con campos vacíos.}{Verificar las correcciones realizadas.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s1-11,
+}
+
+\dailyscrum{
+  sprint      = 1,
+  fecha       = {Miércoles 04/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Aprobar los registros corregidos.}{Preparar el Sprint Review y participar en la retrospectiva.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Verificar el avance contra el Sprint Backlog.}{Facilitar el Sprint Review y la retrospectiva.}{Ninguno.}
+    \daily{Andres Sanchez}{Corregir los registros observados en la base de datos.}{Presentar el almacenamiento en el Sprint Review.}{Ninguno.}
+    \daily{Tatiana Chavez}{Corregir las ubicaciones observadas.}{Mostrar la capa de bibliotecas en el Sprint Review.}{Ninguno.}
+    \daily{Alejandro Contili}{Verificar las correcciones realizadas.}{Apoyar la demostración en el Sprint Review.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s1-12,
+}
 
 \clearpage
 \section{3.3 Sprint Review}

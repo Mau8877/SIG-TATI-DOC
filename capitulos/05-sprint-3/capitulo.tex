@@ -34,6 +34,9 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
 
 \subsection{5.1.4 Historias de Usuario}
 
+\needspace{0.68\textheight}
+\diagrama[0.17]{014_CU14_Buscar Biblioteca por Nombre.png}{Diagrama de caso de uso del CU14 Buscar Biblioteca por Nombre}{fig:uc-cu14}
+
 \historiausuario{
   id={HU-14},
   nombre={Buscar Biblioteca por Nombre},
@@ -98,6 +101,9 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
   titulo={HU-14: Buscar Biblioteca por Nombre},
   etiqueta={tab:hu14}
 }
+
+\needspace{0.68\textheight}
+\diagrama[0.17]{015_CU15_Filtrar Bibliotecas.png}{Diagrama de caso de uso del CU15 Filtrar Bibliotecas}{fig:uc-cu15}
 
 \historiausuario{
   id={HU-15},
@@ -164,6 +170,9 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
   etiqueta={tab:hu15}
 }
 
+\needspace{0.68\textheight}
+\diagrama[0.17]{016_CU16_Realizar Consultas Alfanuméricas.png}{Diagrama de caso de uso del CU16 Realizar Consultas Alfanuméricas}{fig:uc-cu16}
+
 \historiausuario{
   id={HU-16},
   nombre={Realizar Consultas Alfanuméricas},
@@ -228,6 +237,9 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
   titulo={HU-16: Realizar Consultas Alfanuméricas},
   etiqueta={tab:hu16}
 }
+
+\needspace{0.68\textheight}
+\diagrama[0.17]{017_CU17_Realizar Consultas Espaciales.png}{Diagrama de caso de uso del CU17 Realizar Consultas Espaciales}{fig:uc-cu17}
 
 \historiausuario{
   id={HU-17},
@@ -295,6 +307,9 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
   etiqueta={tab:hu17}
 }
 
+\needspace{0.68\textheight}
+\diagrama[0.17]{018_CU18_Registrar Nuevas Bibliotecas.png}{Diagrama de caso de uso del CU18 Registrar Nuevas Bibliotecas}{fig:uc-cu18}
+
 \historiausuario{
   id={HU-18},
   nombre={Registrar Nuevas Bibliotecas},
@@ -361,6 +376,9 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
   etiqueta={tab:hu18}
 }
 
+\needspace{0.68\textheight}
+\diagrama[0.17]{019_CU19_Modificar Información de Bibliotecas.png}{Diagrama de caso de uso del CU19 Modificar Información de Bibliotecas}{fig:uc-cu19}
+
 \historiausuario{
   id={HU-19},
   nombre={Modificar Información de Bibliotecas},
@@ -425,6 +443,9 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
   titulo={HU-19: Modificar Información de Bibliotecas},
   etiqueta={tab:hu19}
 }
+
+\needspace{0.68\textheight}
+\diagrama[0.17]{020_CU20_Actualizar Coordenadas Geográficas.png}{Diagrama de caso de uso del CU20 Actualizar Coordenadas Geográficas}{fig:uc-cu20}
 
 \historiausuario{
   id={HU-20},
@@ -511,7 +532,11 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
 \diagrama[0.82]{056_Diagrama de Despliegue General.png}{Diagrama de despliegue general}{fig:despliegue}
 \end{landscape}
 
+\begin{landscape}
 \subsection{5.1.6 Diseño de datos}
+
+\diagrama[0.76]{077_Diagrama de Clases.png}{Diagrama de clases (Sprint 3)}{fig:s3-clases}
+\end{landscape}
 
 \reservardiagrama[0.34]{070_Secuencia_CU14_Buscar Biblioteca por Nombre.png}
 \subsection{5.1.7 Diseño de la lógica de negocio}
@@ -550,9 +575,278 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
 
 \diagrama[0.42]{055_Estado_CU20_Actualizar Coordenadas Geográficas.png}{Diagrama de estados del CU20 Actualizar Coordenadas Geográficas}{fig:est-cu20}
 
+\clearpage
 \subsection{5.1.8 Pruebas Caja Negra}
 
+\cajanegra{
+  hu          = HU-14,
+  nombre      = {Buscar Biblioteca por Nombre},
+  responsable = {Klara Delgado},
+  fecha       = 23/11/2026,
+  casos       = {
+    \caso{1}{Buscar por nombre.}{Parte del nombre de una biblioteca.}{Lista de coincidencias.}{Coincidencias correctas.}{Aprobado}
+    \caso{2}{Sin coincidencias.}{Texto inexistente.}{Mensaje de resultado vacío.}{Mensaje mostrado.}{Aprobado}
+    \caso{3}{Mayúsculas y espacios.}{Nombre en mayúsculas con espacios.}{Se obtiene el mismo resultado.}{Resultado equivalente.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-14: Buscar Biblioteca por Nombre},
+  etiqueta    = tab:cn-cu14,
+}
+
+\cajanegra{
+  hu          = HU-15,
+  nombre      = {Filtrar Bibliotecas},
+  responsable = {Klara Delgado},
+  fecha       = 27/11/2026,
+  casos       = {
+    \caso{1}{Filtrar por facultad.}{Selección de una facultad.}{Solo bibliotecas de esa facultad.}{Resultados filtrados correctamente.}{Aprobado}
+    \caso{2}{Combinar filtros.}{Facultad y sede.}{Resultados que cumplen ambos criterios.}{Criterios combinados.}{Aprobado}
+    \caso{3}{Limpiar filtros.}{Botón limpiar.}{Se restaura la lista completa.}{Lista restaurada.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-15: Filtrar Bibliotecas},
+  etiqueta    = tab:cn-cu15,
+}
+
+\cajanegra{
+  hu          = HU-16,
+  nombre      = {Realizar Consultas Alfanuméricas},
+  responsable = {Andres Sanchez},
+  fecha       = 26/11/2026,
+  casos       = {
+    \caso{1}{Consultar por atributo.}{Servicio disponible en la biblioteca.}{Registros que cumplen el criterio.}{Registros correctos.}{Aprobado}
+    \caso{2}{Consulta sin valor.}{Campo de valor vacío.}{Se solicita completar el criterio.}{Validación mostrada.}{Aprobado}
+    \caso{3}{Texto con código.}{Cadena con instrucciones SQL.}{Se trata como texto y no se ejecuta.}{Sin ejecución ni resultados.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-16: Realizar Consultas Alfanuméricas},
+  etiqueta    = tab:cn-cu16,
+}
+
+\cajanegra{
+  hu          = HU-17,
+  nombre      = {Realizar Consultas Espaciales},
+  responsable = {Stephanie Silvestre},
+  fecha       = 25/11/2026,
+  casos       = {
+    \caso{1}{Bibliotecas cercanas.}{Punto de referencia y radio.}{Bibliotecas dentro del radio.}{Resultados resaltados en el mapa.}{Aprobado}
+    \caso{2}{Radio no válido.}{Radio negativo.}{Se rechaza el valor.}{Mensaje de valor no válido.}{Aprobado}
+    \caso{3}{Área sin resultados.}{Área sin bibliotecas.}{Se informa que no hay resultados.}{Mensaje mostrado.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-17: Realizar Consultas Espaciales},
+  etiqueta    = tab:cn-cu17,
+}
+
+\cajanegra{
+  hu          = HU-18,
+  nombre      = {Registrar Nuevas Bibliotecas},
+  responsable = {Alejandro Contili},
+  fecha       = 28/11/2026,
+  casos       = {
+    \caso{1}{Registrar una biblioteca.}{Datos completos y punto en el mapa.}{Registro guardado y visible.}{Biblioteca visible en mapa y tabla.}{Aprobado}
+    \caso{2}{Nombre vacío.}{Formulario sin nombre.}{No permite guardar.}{Guardado impedido con aviso.}{Aprobado}
+    \caso{3}{Usuario no autorizado.}{Registro sin rol de administrador.}{Se deniega la operación.}{Acceso denegado.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-18: Registrar Nuevas Bibliotecas},
+  etiqueta    = tab:cn-cu18,
+}
+
+\cajanegra{
+  hu          = HU-19,
+  nombre      = {Modificar Información de Bibliotecas},
+  responsable = {Tatiana Chavez},
+  fecha       = 28/11/2026,
+  casos       = {
+    \caso{1}{Modificar el horario.}{Nuevo horario de atención.}{El cambio se guarda tras confirmar.}{Ficha actualizada.}{Aprobado}
+    \caso{2}{Cancelar la edición.}{Cambios sin confirmar.}{Se conservan los datos originales.}{Datos sin cambios.}{Aprobado}
+    \caso{3}{Dato obligatorio borrado.}{Nombre vacío.}{Se rechaza la modificación.}{Validación mostrada.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-19: Modificar Información de Bibliotecas},
+  etiqueta    = tab:cn-cu19,
+}
+
+\cajanegra{
+  hu          = HU-20,
+  nombre      = {Actualizar Coordenadas Geográficas},
+  responsable = {Stephanie Silvestre},
+  fecha       = 29/11/2026,
+  casos       = {
+    \caso{1}{Actualizar la ubicación.}{Nuevo punto sobre el mapa.}{El marcador se mueve tras confirmar.}{Ubicación actualizada.}{Aprobado}
+    \caso{2}{Latitud fuera de rango.}{Latitud igual a -95.}{No permite guardar.}{Valor rechazado.}{Aprobado}
+    \caso{3}{Cancelar la actualización.}{Vista previa sin confirmar.}{Se mantiene la ubicación anterior.}{Ubicación conservada.}{Aprobado}
+  },
+  titulo      = {Prueba de caja negra HU-20: Actualizar Coordenadas Geográficas},
+  etiqueta    = tab:cn-cu20,
+}
+
+\clearpage
 \section{5.2 Daily Scrum}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Miércoles 18/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Presentar las funcionalidades del Sprint 2.}{Planificar el sprint y detallar el CU14 y el CU15.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Cerrar la retrospectiva del Sprint 2.}{Facilitar el Sprint Planning del Sprint 3.}{Ninguno.}
+    \daily{Andres Sanchez}{Entregar el mapa y la navegación del Sprint 2.}{Estimar el CU16.}{Ninguno.}
+    \daily{Tatiana Chavez}{Entregar marcadores y fichas del Sprint 2.}{Estimar el CU19.}{Ninguno.}
+    \daily{Alejandro Contili}{Entregar la tabla y la leyenda del Sprint 2.}{Estimar el CU18.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-01,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Jueves 19/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Planificar el sprint y detallar el CU14 y el CU15.}{Diseñar el buscador de bibliotecas.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Facilitar el Sprint Planning del Sprint 3.}{Revisar las funciones espaciales de PostGIS.}{Ninguno.}
+    \daily{Andres Sanchez}{Estimar el CU16.}{Definir los atributos disponibles para consultar.}{Ninguno.}
+    \daily{Tatiana Chavez}{Estimar el CU19.}{Revisar los campos editables de una biblioteca.}{Ninguno.}
+    \daily{Alejandro Contili}{Estimar el CU18.}{Revisar los datos requeridos para el registro.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-02,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Viernes 20/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Diseñar el buscador de bibliotecas.}{Implementar la búsqueda por nombre.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Revisar las funciones espaciales de PostGIS.}{Definir las consultas espaciales prioritarias.}{Ninguno.}
+    \daily{Andres Sanchez}{Definir los atributos disponibles para consultar.}{Diseñar el formulario de consultas alfanuméricas.}{Ninguno.}
+    \daily{Tatiana Chavez}{Revisar los campos editables de una biblioteca.}{Diseñar el formulario de modificación.}{Ninguno.}
+    \daily{Alejandro Contili}{Revisar los datos requeridos para el registro.}{Diseñar el formulario de registro.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-03,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Sábado 21/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Implementar la búsqueda por nombre.}{Mostrar las coincidencias y el estado sin resultados.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Definir las consultas espaciales prioritarias.}{Implementar la consulta de bibliotecas cercanas.}{Las consultas espaciales requieren más tiempo.}
+    \daily{Andres Sanchez}{Diseñar el formulario de consultas alfanuméricas.}{Preparar las consultas a la base de datos.}{Ninguno.}
+    \daily{Tatiana Chavez}{Diseñar el formulario de modificación.}{Cargar los datos actuales en el formulario.}{Ninguno.}
+    \daily{Alejandro Contili}{Diseñar el formulario de registro.}{Implementar la selección de la ubicación.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-04,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Domingo 22/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Mostrar las coincidencias y el estado sin resultados.}{Probar la búsqueda con distintos textos.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Implementar la consulta de bibliotecas cercanas.}{Optimizar la consulta espacial.}{La consulta de cercanía responde con lentitud.}
+    \daily{Andres Sanchez}{Preparar las consultas a la base de datos.}{Implementar los criterios de comparación.}{Ninguno.}
+    \daily{Tatiana Chavez}{Cargar los datos actuales en el formulario.}{Implementar la validación de campos obligatorios.}{Ninguno.}
+    \daily{Alejandro Contili}{Implementar la selección de la ubicación.}{Validar los datos antes de registrar.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-05,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Lunes 23/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Probar la búsqueda con distintos textos.}{Diseñar el panel de filtros.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Optimizar la consulta espacial.}{Implementar la consulta por área.}{Ninguno.}
+    \daily{Andres Sanchez}{Implementar los criterios de comparación.}{Mostrar los resultados en lista y mapa.}{Ninguno.}
+    \daily{Tatiana Chavez}{Implementar la validación de campos obligatorios.}{Implementar el guardado de los cambios.}{Ninguno.}
+    \daily{Alejandro Contili}{Validar los datos antes de registrar.}{Guardar la nueva biblioteca en la base de datos.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-06,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Martes 24/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Diseñar el panel de filtros.}{Implementar el filtro por facultad.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Implementar la consulta por área.}{Resaltar en el mapa los resultados espaciales.}{Ninguno.}
+    \daily{Andres Sanchez}{Mostrar los resultados en lista y mapa.}{Manejar consultas sin coincidencias.}{Ninguno.}
+    \daily{Tatiana Chavez}{Implementar el guardado de los cambios.}{Agregar la confirmación antes de guardar.}{Ninguno.}
+    \daily{Alejandro Contili}{Guardar la nueva biblioteca en la base de datos.}{Detectar posibles registros duplicados.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-07,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Miércoles 25/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Implementar el filtro por facultad.}{Implementar el filtro por sede.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Resaltar en el mapa los resultados espaciales.}{Diseñar la actualización de coordenadas.}{Ninguno.}
+    \daily{Andres Sanchez}{Manejar consultas sin coincidencias.}{Terminar las consultas alfanuméricas.}{Ninguno.}
+    \daily{Tatiana Chavez}{Agregar la confirmación antes de guardar.}{Probar la modificación con distintos usuarios.}{Ninguno.}
+    \daily{Alejandro Contili}{Detectar posibles registros duplicados.}{Mostrar la nueva biblioteca en mapa y tabla.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-08,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Jueves 26/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Implementar el filtro por sede.}{Agregar la opción para limpiar los filtros.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Diseñar la actualización de coordenadas.}{Implementar la selección del nuevo punto en el mapa.}{Ninguno.}
+    \daily{Andres Sanchez}{Terminar las consultas alfanuméricas.}{Apoyar la optimización de las consultas espaciales.}{Ninguno.}
+    \daily{Tatiana Chavez}{Probar la modificación con distintos usuarios.}{Corregir errores de validación del formulario.}{Se detectaron errores de validación.}
+    \daily{Alejandro Contili}{Mostrar la nueva biblioteca en mapa y tabla.}{Corregir errores de validación del registro.}{El formulario permite datos no válidos.}
+  },
+  etiqueta    = tab:daily-s3-09,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Viernes 27/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Agregar la opción para limpiar los filtros.}{Corregir observaciones de búsqueda y filtros.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Implementar la selección del nuevo punto en el mapa.}{Validar rangos de latitud y longitud.}{Ninguno.}
+    \daily{Andres Sanchez}{Apoyar la optimización de las consultas espaciales.}{Revisar las políticas de acceso para la administración.}{Ninguno.}
+    \daily{Tatiana Chavez}{Corregir errores de validación del formulario.}{Actualizar la ficha después de guardar.}{Ninguno.}
+    \daily{Alejandro Contili}{Corregir errores de validación del registro.}{Probar el registro con permisos de administrador.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-10,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Sábado 28/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Corregir observaciones de búsqueda y filtros.}{Validar las consultas y la administración.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Validar rangos de latitud y longitud.}{Probar la actualización de coordenadas.}{Ninguno.}
+    \daily{Andres Sanchez}{Revisar las políticas de acceso para la administración.}{Integrar consultas y administración en la aplicación.}{Ninguno.}
+    \daily{Tatiana Chavez}{Actualizar la ficha después de guardar.}{Probar el flujo completo de modificación.}{Ninguno.}
+    \daily{Alejandro Contili}{Probar el registro con permisos de administrador.}{Apoyar las pruebas de actualización de coordenadas.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-11,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Domingo 29/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Validar las consultas y la administración.}{Revisar los criterios de aceptación del proyecto.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Probar la actualización de coordenadas.}{Reunir la documentación del proyecto.}{La documentación está atrasada.}
+    \daily{Andres Sanchez}{Integrar consultas y administración en la aplicación.}{Corregir errores detectados en la integración.}{Ninguno.}
+    \daily{Tatiana Chavez}{Probar el flujo completo de modificación.}{Redactar la documentación de la modificación.}{Ninguno.}
+    \daily{Alejandro Contili}{Apoyar las pruebas de actualización de coordenadas.}{Redactar la documentación del registro.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-12,
+}
+
+\dailyscrum{
+  sprint      = 3,
+  fecha       = {Lunes 30/11/2026},
+  integrantes = {
+    \daily{Klara Delgado}{Revisar los criterios de aceptación del proyecto.}{Presentar el producto en el Sprint Review.}{Ninguno.}
+    \daily{Stephanie Silvestre}{Reunir la documentación del proyecto.}{Facilitar el Sprint Review y la retrospectiva.}{Ninguno.}
+    \daily{Andres Sanchez}{Corregir errores detectados en la integración.}{Mostrar las consultas en el Sprint Review.}{Ninguno.}
+    \daily{Tatiana Chavez}{Redactar la documentación de la modificación.}{Mostrar la modificación en el Sprint Review.}{Ninguno.}
+    \daily{Alejandro Contili}{Redactar la documentación del registro.}{Mostrar el registro en el Sprint Review.}{Ninguno.}
+  },
+  etiqueta    = tab:daily-s3-13,
+}
 
 \clearpage
 \section{5.3 Sprint Review}

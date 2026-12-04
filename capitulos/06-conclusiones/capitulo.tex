@@ -1,3 +1,38 @@
 \chapter*{Conclusión y Recomendaciones}
 \phantomsection
 \addcontentsline{toc}{chapter}{Conclusión y Recomendaciones}
+
+\section*{Conclusiones}
+\phantomsection
+\addcontentsline{toc}{section}{Conclusiones}
+
+El proyecto permitió desarrollar un Sistema de Información Geográfica para la localización, identificación y consulta de las bibliotecas de la Universidad Autónoma Gabriel René Moreno, integrando en una sola aplicación web la ubicación geográfica de cada biblioteca con su información descriptiva. De esta forma se responde a la pregunta planteada: la combinación de datos vectoriales, una base de datos geoespacial y un mapa interactivo ofrece un medio centralizado de consulta frente a las indicaciones verbales, las referencias físicas y las búsquedas manuales.
+
+En relación con los objetivos específicos, se concluye lo siguiente:
+
+\begin{itemize}
+  \item La recopilación y organización de la información permitió identificar las bibliotecas, sus ubicaciones y sus características principales bajo una estructura común de atributos.
+  \item La digitalización mediante entidades vectoriales de tipo punto permitió relacionar las coordenadas de cada biblioteca con sus atributos alfanuméricos.
+  \item El uso del sistema de referencia WGS 84 (EPSG:4326) proporcionó una base común para almacenar y representar correctamente las coordenadas \parencite{epsg4326}.
+  \item La base de datos en PostgreSQL con PostGIS permitió almacenar y relacionar la información espacial y descriptiva, y sirvió de soporte a las consultas del sistema \parencite{obe2021}.
+  \item Los marcadores, la leyenda, el control de capas y la navegación facilitaron la identificación visual de las bibliotecas sobre el mapa digital.
+  \item La búsqueda por nombre, los filtros y las consultas alfanuméricas permitieron localizar bibliotecas y obtener información sobre sus características, servicios y horarios.
+  \item Las consultas espaciales permitieron identificar y representar geográficamente las bibliotecas según criterios de ubicación.
+  \item La aplicación web reunió la visualización, la consulta y la administración de las bibliotecas en una interfaz utilizable desde computadoras y dispositivos móviles.
+  \item El marco de trabajo Scrum permitió organizar el desarrollo en tres Sprints, distribuir responsabilidades y detectar dificultades a tiempo mediante las reuniones diarias, las revisiones y las retrospectivas \parencite{schwaber2020}.
+\end{itemize}
+
+\section*{Recomendaciones}
+\phantomsection
+\addcontentsline{toc}{section}{Recomendaciones}
+
+\begin{itemize}
+  \item Definir un responsable y una periodicidad para actualizar los horarios, servicios, responsables y ubicaciones de las bibliotecas, registrando la fecha de la última verificación.
+  \item Comprobar en campo las coordenadas de las bibliotecas antes de incorporar o modificar registros.
+  \item Repetir las pruebas de caja negra después de cada cambio en el sistema y ampliarlas con nuevos casos antes de ponerlo a disposición de la comunidad universitaria.
+  \item Revisar periódicamente las políticas de seguridad a nivel de fila y los roles de acceso, y programar copias de respaldo de la base de datos \parencite{supabaserls}.
+  \item Incorporar en una siguiente versión los polígonos de las edificaciones y las líneas de caminos y vías internas, de modo que el sistema oriente al usuario hasta la biblioteca.
+  \item Evaluar la migración de las tareas de edición geográfica desde ArcMap hacia ArcGIS Pro u otra herramienta SIG vigente.
+  \item Recoger observaciones de estudiantes, docentes y visitantes para priorizar mejoras de usabilidad.
+  \item Ampliar el sistema a otros ambientes universitarios aprovechando la misma estructura de datos.
+\end{itemize}
