@@ -11,14 +11,14 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
 \sprintbacklog{
   numero   = 1,
   tiempo   = {2 semanas (46 hrs)},
-  inicio   = 28/09/2026,
-  fin      = 09/10/2026,
+  inicio   = 24/10/2026,
+  fin      = 04/11/2026,
   tareas   = {
-    \tarea{CU01}{Organizar Información de Bibliotecas}{10 hrs}{}{Completado}
-    \tarea{CU02}{Preparar Datos Geográficos}{14 hrs}{}{Completado}
-    \tarea{CU03}{Validar Sistema de Referencia Espacial}{6 hrs}{}{Completado}
-    \tarea{CU04}{Verificar Almacenamiento Geoespacial}{8 hrs}{}{Completado}
-    \tarea{CU05}{Validar Registros de Bibliotecas}{8 hrs}{}{Completado}
+    \tarea{CU01}{Organizar Información de Bibliotecas}{10 hrs}{Equipo}{Completado}
+    \tarea{CU02}{Preparar Datos Geográficos}{14 hrs}{Equipo}{Completado}
+    \tarea{CU03}{Validar Sistema de Referencia Espacial}{6 hrs}{Equipo}{Completado}
+    \tarea{CU04}{Verificar Almacenamiento Geoespacial}{8 hrs}{Equipo}{Completado}
+    \tarea{CU05}{Validar Registros de Bibliotecas}{8 hrs}{Equipo}{Completado}
   },
   titulo   = Sprint Backlog del Sprint 1,
   etiqueta = tab:10,
@@ -34,9 +34,9 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
 
 \historiausuario{
   id            = {HU-01},
-  nombre        = {Organizar información de bibliotecas},
+  nombre        = {Organizar Información de Bibliotecas},
   prioridad     = {Alta},
-  phu           = {Por estimar},
+  phu           = {8},
   como          = {Desarrollador del sistema},
   quiero        = {recopilar y estructurar los datos descriptivos de cada biblioteca},
   para          = {contar con un inventario uniforme y trazable antes de preparar sus datos geográficos},
@@ -93,15 +93,15 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
     \item El equipo puede revisar y exportar el inventario consolidado.
   \end{enumerate}},
   desarrollador = {Equipo de desarrollo},
-  titulo        = {HU-01: Organizar información de bibliotecas},
+  titulo        = {HU-01: Organizar Información de Bibliotecas},
   etiqueta      = {tab:hu01}
 }
 
 \historiausuario{
   id            = {HU-02},
-  nombre        = {Preparar datos geográficos},
+  nombre        = {Preparar Datos Geográficos},
   prioridad     = {Alta},
-  phu           = {Por estimar},
+  phu           = {13},
   como          = {Desarrollador SIG},
   quiero        = {preparar la capa geográfica de las bibliotecas con sus atributos asociados},
   para          = {disponer de datos espaciales organizados que puedan validarse e integrarse al sistema},
@@ -159,15 +159,15 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
     \item Se entrega el archivo y los metadatos para la validación espacial.
   \end{enumerate}},
   desarrollador = {Equipo de desarrollo},
-  titulo        = {HU-02: Preparar datos geográficos},
+  titulo        = {HU-02: Preparar Datos Geográficos},
   etiqueta      = {tab:hu02}
 }
 
 \historiausuario{
   id            = {HU-03},
-  nombre        = {Validar sistema de referencia espacial},
+  nombre        = {Validar Sistema de Referencia Espacial},
   prioridad     = {Alta},
-  phu           = {Por estimar},
+  phu           = {3},
   como          = {Desarrollador SIG},
   quiero        = {comprobar y transformar las coordenadas al sistema WGS 84 (EPSG:4326) cuando corresponda},
   para          = {asegurar que las ubicaciones se interpreten correctamente en el sistema geográfico},
@@ -225,15 +225,15 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
     \item El informe permite repetir o auditar la validación realizada.
   \end{enumerate}},
   desarrollador = {Equipo de desarrollo},
-  titulo        = {HU-03: Validar sistema de referencia espacial},
+  titulo        = {HU-03: Validar Sistema de Referencia Espacial},
   etiqueta      = {tab:hu03}
 }
 
 \historiausuario{
   id            = {HU-04},
-  nombre        = {Verificar almacenamiento geoespacial},
+  nombre        = {Verificar Almacenamiento Geoespacial},
   prioridad     = {Alta},
-  phu           = {Por estimar},
+  phu           = {5},
   como          = {Desarrollador del sistema},
   quiero        = {comprobar que geometrías y atributos se almacenen y recuperen en PostgreSQL con PostGIS},
   para          = {garantizar que el conjunto validado quede disponible para su integración con el SIG},
@@ -292,15 +292,15 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
     \item Se registra evidencia suficiente para aceptar o rechazar el almacenamiento.
   \end{enumerate}},
   desarrollador = {Equipo de desarrollo},
-  titulo        = {HU-04: Verificar almacenamiento geoespacial},
+  titulo        = {HU-04: Verificar Almacenamiento Geoespacial},
   etiqueta      = {tab:hu04}
 }
 
 \historiausuario{
   id            = {HU-05},
-  nombre        = {Validar registros de bibliotecas},
+  nombre        = {Validar Registros de Bibliotecas},
   prioridad     = {Alta},
-  phu           = {Por estimar},
+  phu           = {5},
   como          = {Responsable de calidad de datos},
   quiero        = {revisar integridad, consistencia y correspondencia de cada registro},
   para          = {aprobar únicamente información confiable para el sistema geográfico},
@@ -358,7 +358,7 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
     \item Se genera una salida separada de aprobados, observados y pendientes.
   \end{enumerate}},
   desarrollador = {Equipo de desarrollo},
-  titulo        = {HU-05: Validar registros de bibliotecas},
+  titulo        = {HU-05: Validar Registros de Bibliotecas},
   etiqueta      = {tab:hu05}
 }
 
@@ -412,7 +412,7 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
 \revision{
   proyecto      = {SIG de las Bibliotecas de la UAGRM -- Revisión N.º 1},
   objetivo      = {Revisar la información recopilada de las bibliotecas y su preparación para el almacenamiento geoespacial.},
-  lugar         = {Reunión virtual (Google Meet), 09/10/2026, 19:00},
+  lugar         = {Reunión virtual (Google Meet), 04/11/2026, 19:00},
   participantes = {
     \participante{Klara Crisel Delgado Rivero}{Product Owner}
     \participante{Stephanie Noelia Silvestre Carrasco}{Scrum Master}
@@ -447,7 +447,7 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
   proyecto      = {SIG de las Bibliotecas de la UAGRM -- Retrospectiva N.º 1},
   objetivos     = {Evaluar el trabajo del equipo en la preparación de los datos geográficos y acordar mejoras.},
   lugar         = {Reunión virtual (Google Meet)},
-  fecha         = 09/10/2026,
+  fecha         = 04/11/2026,
   hora          = 20:00,
   participantes = {
     \item Klara Crisel Delgado Rivero

@@ -11,16 +11,16 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
 \sprintbacklog{
   numero   = 3,
   tiempo   = {2 semanas (58 hrs)},
-  inicio   = 26/10/2026,
-  fin      = 06/11/2026,
+  inicio   = 18/11/2026,
+  fin      = 30/11/2026,
   tareas   = {
-    \tarea{CU14}{Buscar Biblioteca por Nombre}{6 hrs}{}{Completado}
-    \tarea{CU15}{Filtrar Bibliotecas}{6 hrs}{}{Completado}
-    \tarea{CU16}{Realizar Consultas Alfanuméricas}{10 hrs}{}{Completado}
-    \tarea{CU17}{Realizar Consultas Espaciales}{14 hrs}{}{Completado}
-    \tarea{CU18}{Registrar Nuevas Bibliotecas}{8 hrs}{}{Completado}
-    \tarea{CU19}{Modificar Información de Bibliotecas}{6 hrs}{}{Completado}
-    \tarea{CU20}{Actualizar Coordenadas Geográficas}{8 hrs}{}{Completado}
+    \tarea{CU14}{Buscar Biblioteca por Nombre}{6 hrs}{Klara Delgado}{Completado}
+    \tarea{CU15}{Filtrar Bibliotecas}{6 hrs}{Klara Delgado}{Completado}
+    \tarea{CU16}{Realizar Consultas Alfanuméricas}{10 hrs}{Andres Sanchez}{Completado}
+    \tarea{CU17}{Realizar Consultas Espaciales}{14 hrs}{Stephanie Silvestre}{Completado}
+    \tarea{CU18}{Registrar Nuevas Bibliotecas}{8 hrs}{Alejandro Contili}{Completado}
+    \tarea{CU19}{Modificar Información de Bibliotecas}{6 hrs}{Tatiana Chavez}{Completado}
+    \tarea{CU20}{Actualizar Coordenadas Geográficas}{8 hrs}{Stephanie Silvestre}{Completado}
   },
   titulo   = Sprint Backlog del Sprint 3,
   etiqueta = tab:12,
@@ -36,9 +36,9 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
 
 \historiausuario{
   id={HU-14},
-  nombre={CU14: Buscar biblioteca por nombre},
+  nombre={Buscar Biblioteca por Nombre},
   prioridad={Alta},
-  phu={Por estimar},
+  phu={3},
   como={usuario},
   quiero={buscar una biblioteca por su nombre},
   para={localizar rápidamente el registro que necesito},
@@ -72,7 +72,7 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item El texto se trata como dato y no como código.
     \end{enumerate}},
   mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
-    \textbf{CU14 · Buscar biblioteca por nombre}\\[2pt]
+    \textbf{HU-14 · Buscar biblioteca por nombre}\\[2pt]
     \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
     Buscar bibliotecas & Nombre: [................] [Buscar]\\\hline
     Coincidencias & [Biblioteca] | Facultad | Sede\\\hline
@@ -95,15 +95,15 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item Los errores se distinguen de cero coincidencias.
     \end{enumerate}},
   desarrollador={Klara Crisel Delgado Rivero (Product Owner; definición y aceptación funcional)},
-  titulo={HU-14: Buscar biblioteca por nombre},
+  titulo={HU-14: Buscar Biblioteca por Nombre},
   etiqueta={tab:hu14}
 }
 
 \historiausuario{
   id={HU-15},
-  nombre={CU15: Filtrar bibliotecas},
+  nombre={Filtrar Bibliotecas},
   prioridad={Media},
-  phu={Por estimar},
+  phu={3},
   como={usuario},
   quiero={filtrar bibliotecas por sus características},
   para={reducir el conjunto a los registros de interés},
@@ -137,7 +137,7 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item Error de servicio y cero coincidencias son distintos.
     \end{enumerate}},
   mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
-    \textbf{CU15 · Filtrar bibliotecas}\\[2pt]
+    \textbf{HU-15 · Filtrar bibliotecas}\\[2pt]
     \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
     Filtros & Facultad: [Todas v]\\\hline
     Sede / campus & [Todas v]\\\hline
@@ -160,15 +160,15 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item El filtrado no cambia registros guardados.
     \end{enumerate}},
   desarrollador={Klara Crisel Delgado Rivero (Product Owner; definición y aceptación funcional)},
-  titulo={HU-15: Filtrar bibliotecas},
+  titulo={HU-15: Filtrar Bibliotecas},
   etiqueta={tab:hu15}
 }
 
 \historiausuario{
   id={HU-16},
-  nombre={CU16: Realizar consultas alfanuméricas},
+  nombre={Realizar Consultas Alfanuméricas},
   prioridad={Alta},
-  phu={Por estimar},
+  phu={8},
   como={usuario},
   quiero={consultar bibliotecas mediante sus atributos descriptivos},
   para={obtener registros de acuerdo con criterios concretos},
@@ -202,7 +202,7 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item Los resultados se presentan legiblemente.
     \end{enumerate}},
   mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
-    \textbf{CU16 · Realizar consultas alfanuméricas}\\[2pt]
+    \textbf{HU-16 · Realizar consultas alfanuméricas}\\[2pt]
     \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
     Consulta alfanumérica & Atributo: [Nombre v]\\\hline
     Comparación & [Contiene v] Valor: [..........]\\\hline
@@ -225,15 +225,15 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item Un error de servicio no parece resultado vacío.
     \end{enumerate}},
   desarrollador={Andres Etienne Sanchez Sandy (Developer)},
-  titulo={HU-16: Realizar consultas alfanuméricas},
+  titulo={HU-16: Realizar Consultas Alfanuméricas},
   etiqueta={tab:hu16}
 }
 
 \historiausuario{
   id={HU-17},
-  nombre={CU17: Realizar consultas espaciales},
+  nombre={Realizar Consultas Espaciales},
   prioridad={Alta},
-  phu={Por estimar},
+  phu={13},
   como={usuario},
   quiero={consultar bibliotecas por su ubicación geográfica},
   para={analizar las que corresponden a un área del mapa},
@@ -267,7 +267,7 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item El criterio aplicado queda identificable.
     \end{enumerate}},
   mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
-    \textbf{CU17 · Realizar consultas espaciales}\\[2pt]
+    \textbf{HU-17 · Realizar consultas espaciales}\\[2pt]
     \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
     Consulta espacial & Operación: [Dentro del área v]\\\hline
     Área & Extensión visible / área disponible\\\hline
@@ -291,15 +291,15 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item Las geometrías guardadas no se modifican.
     \end{enumerate}},
   desarrollador={Stephanie Noelia Silvestre Carrasco (Scrum Master; coordinación de validación funcional)},
-  titulo={HU-17: Realizar consultas espaciales},
+  titulo={HU-17: Realizar Consultas Espaciales},
   etiqueta={tab:hu17}
 }
 
 \historiausuario{
   id={HU-18},
-  nombre={CU18: Registrar nuevas bibliotecas},
+  nombre={Registrar Nuevas Bibliotecas},
   prioridad={Media},
-  phu={Por estimar},
+  phu={5},
   como={administrador},
   quiero={registrar una biblioteca con sus atributos y ubicación},
   para={mantener actualizado el inventario del sistema},
@@ -333,7 +333,7 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item El resultado se muestra al administrador.
     \end{enumerate}},
   mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
-    \textbf{CU18 · Registrar nuevas bibliotecas}\\[2pt]
+    \textbf{HU-18 · Registrar nuevas bibliotecas}\\[2pt]
     \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
     Nueva biblioteca & Nombre: [................]\\\hline
     Datos & Facultad [....] Sede [....] Edificio [....] Piso [..]\\\hline
@@ -357,15 +357,15 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item Se respetan permisos administrativos.
     \end{enumerate}},
   desarrollador={Alejandro Contili (Developer)},
-  titulo={HU-18: Registrar nuevas bibliotecas},
+  titulo={HU-18: Registrar Nuevas Bibliotecas},
   etiqueta={tab:hu18}
 }
 
 \historiausuario{
   id={HU-19},
-  nombre={CU19: Modificar información de bibliotecas},
+  nombre={Modificar Información de Bibliotecas},
   prioridad={Media},
-  phu={Por estimar},
+  phu={3},
   como={administrador},
   quiero={actualizar atributos de una biblioteca registrada},
   para={corregir datos desactualizados o erróneos},
@@ -399,7 +399,7 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item La consulta posterior refleja los valores guardados.
     \end{enumerate}},
   mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
-    \textbf{CU19 · Modificar información de bibliotecas}\\[2pt]
+    \textbf{HU-19 · Modificar información de bibliotecas}\\[2pt]
     \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
     Editar biblioteca & Registro [ID] | [Nombre actual]\\\hline
     Atributos & Facultad [....] Sede [....] Edificio [....]\\\hline
@@ -422,15 +422,15 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item La operación respeta permisos configurados.
     \end{enumerate}},
   desarrollador={Tatiana Chavez Melgar (Developer)},
-  titulo={HU-19: Modificar información de bibliotecas},
+  titulo={HU-19: Modificar Información de Bibliotecas},
   etiqueta={tab:hu19}
 }
 
 \historiausuario{
   id={HU-20},
-  nombre={CU20: Actualizar coordenadas geográficas},
+  nombre={Actualizar Coordenadas Geográficas},
   prioridad={Alta},
-  phu={Por estimar},
+  phu={5},
   como={administrador},
   quiero={actualizar la ubicación geográfica de una biblioteca},
   para={mantener el marcador en su posición correcta},
@@ -464,7 +464,7 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item El mapa refleja coordenadas persistidas.
     \end{enumerate}},
   mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
-    \textbf{CU20 · Actualizar coordenadas geográficas}\\[2pt]
+    \textbf{HU-20 · Actualizar coordenadas geográficas}\\[2pt]
     \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
     Actualizar ubicación & Biblioteca [Nombre] | ID [....]\\\hline
     Mapa & Punto actual | [Seleccionar nuevo punto]\\\hline
@@ -488,7 +488,7 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
       \item El resultado de guardar se informa claramente.
     \end{enumerate}},
   desarrollador={Stephanie Noelia Silvestre Carrasco (Scrum Master; coordinación de pruebas y aceptación)},
-  titulo={HU-20: Actualizar coordenadas geográficas},
+  titulo={HU-20: Actualizar Coordenadas Geográficas},
   etiqueta={tab:hu20}
 }
 
@@ -560,7 +560,7 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
 \revision{
   proyecto      = {SIG de las Bibliotecas de la UAGRM -- Revisión N.º 3},
   objetivo      = {Presentar las búsquedas, consultas y la administración de las bibliotecas.},
-  lugar         = {Reunión virtual (Google Meet), 06/11/2026, 19:00},
+  lugar         = {Reunión virtual (Google Meet), 30/11/2026, 19:00},
   participantes = {
     \participante{Klara Crisel Delgado Rivero}{Product Owner}
     \participante{Stephanie Noelia Silvestre Carrasco}{Scrum Master}
@@ -594,7 +594,7 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
   proyecto      = {SIG de las Bibliotecas de la UAGRM -- Retrospectiva N.º 3},
   objetivos     = {Evaluar el cierre del desarrollo del sistema y las lecciones aprendidas por el equipo.},
   lugar         = {Reunión virtual (Google Meet)},
-  fecha         = 06/11/2026,
+  fecha         = 30/11/2026,
   hora          = 20:00,
   participantes = {
     \item Klara Crisel Delgado Rivero
