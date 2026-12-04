@@ -10,18 +10,18 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
 
 \sprintbacklog{
   numero   = 2,
-  tiempo   = ,
-  inicio   = ,
-  fin      = ,
+  tiempo   = {2 semanas (52 hrs)},
+  inicio   = 12/10/2026,
+  fin      = 23/10/2026,
   tareas   = {
-    \tarea{CU06}{Acceder a la Aplicación Web}{}{}{Completado}
-    \tarea{CU07}{Visualizar Mapa Digital}{}{}{Completado}
-    \tarea{CU08}{Visualizar Bibliotecas mediante Marcadores}{}{}{Completado}
-    \tarea{CU09}{Consultar Información de una Biblioteca}{}{}{Completado}
-    \tarea{CU10}{Visualizar Tabla de Bibliotecas}{}{}{Completado}
-    \tarea{CU11}{Visualizar Leyenda Cartográfica}{}{}{Completado}
-    \tarea{CU12}{Activar y Desactivar Capas Geográficas}{}{}{Completado}
-    \tarea{CU13}{Navegar por el Mapa Digital}{}{}{Completado}
+    \tarea{CU06}{Acceder a la Aplicación Web}{6 hrs}{}{Completado}
+    \tarea{CU07}{Visualizar Mapa Digital}{10 hrs}{}{Completado}
+    \tarea{CU08}{Visualizar Bibliotecas mediante Marcadores}{8 hrs}{}{Completado}
+    \tarea{CU09}{Consultar Información de una Biblioteca}{8 hrs}{}{Completado}
+    \tarea{CU10}{Visualizar Tabla de Bibliotecas}{6 hrs}{}{Completado}
+    \tarea{CU11}{Visualizar Leyenda Cartográfica}{4 hrs}{}{Completado}
+    \tarea{CU12}{Activar y Desactivar Capas Geográficas}{6 hrs}{}{Completado}
+    \tarea{CU13}{Navegar por el Mapa Digital}{4 hrs}{}{Completado}
   },
   titulo   = Sprint Backlog del Sprint 2,
   etiqueta = tab:11,
@@ -97,6 +97,65 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
 
 \section{4.2 Daily Scrum}
 
+\clearpage
 \section{4.3 Sprint Review}
 
+\revision{
+  proyecto      = {SIG de las Bibliotecas de la UAGRM -- Revisión N.º 2},
+  objetivo      = {Presentar las funcionalidades de visualización geográfica de la aplicación web.},
+  lugar         = {Reunión virtual (Google Meet), 23/10/2026, 19:00},
+  participantes = {
+    \participante{Klara Crisel Delgado Rivero}{Product Owner}
+    \participante{Stephanie Noelia Silvestre Carrasco}{Scrum Master}
+    \participante{Andres Etienne Sanchez Sandy}{Developer}
+    \participante{Tatiana Chavez Melgar}{Developer}
+    \participante{Alejandro Contili}{Developer}
+  },
+  funciones     = {
+    \funcion{Acceso a la aplicación y mapa digital}{El mapa carga correctamente en computadora y celular.}
+    \funcion{Marcadores y consulta de información}{Mostrar primero el nombre y el horario de la biblioteca.}
+    \funcion{Tabla, leyenda, capas y navegación}{Usar símbolos más diferenciados en la leyenda.}
+  },
+  completadas   = {
+    \elemento{CU06 Acceder a la Aplicación Web y CU07 Visualizar Mapa Digital: Terminados.}
+    \elemento{CU08 Visualizar Bibliotecas mediante Marcadores y CU09 Consultar Información de una Biblioteca: Terminados.}
+    \elemento{CU10 Visualizar Tabla de Bibliotecas y CU11 Visualizar Leyenda Cartográfica: Terminados.}
+    \elemento{CU12 Activar y Desactivar Capas Geográficas y CU13 Navegar por el Mapa Digital: Terminados.}
+  },
+  siguiente     = {
+    \elemento{Implementar las búsquedas, los filtros y las consultas.}
+    \elemento{Mejorar la simbología de la leyenda cartográfica.}
+  },
+  titulo        = {Revisión del Sprint 2},
+  etiqueta      = tab:review2,
+}
+
+\clearpage
 \section{4.4 Sprint Retrospective}
+
+\retrospectiva{
+  proyecto      = {SIG de las Bibliotecas de la UAGRM -- Retrospectiva N.º 2},
+  objetivos     = {Evaluar el desarrollo de la visualización cartográfica y acordar mejoras para el siguiente sprint.},
+  lugar         = {Reunión virtual (Google Meet)},
+  fecha         = 23/10/2026,
+  hora          = 20:00,
+  participantes = {
+    \item Klara Crisel Delgado Rivero
+    \item Stephanie Noelia Silvestre Carrasco
+    \item Andres Etienne Sanchez Sandy
+    \item Tatiana Chavez Melgar
+    \item Alejandro Contili
+  },
+  bien1 = {Leaflet permitió integrar el mapa con rapidez.},
+  bien2 = {Las tareas se distribuyeron de forma equilibrada.},
+  bien3 = {La interfaz fue clara para los usuarios que la probaron.},
+  bien4 = {Se cumplieron todos los casos de uso planificados.},
+  mal1 = {Hubo problemas al cargar los marcadores; se ajustó la consulta a la base de datos.},
+  mal2 = {La vista en celular presentó desajustes; se corrigieron los estilos.},
+  mal3 = {Algunos cambios se integraron tarde en el repositorio.},
+  mejora1 = {Integrar los cambios en GitHub con mayor frecuencia.},
+  mejora2 = {Probar en dispositivos móviles durante el desarrollo.},
+  mejora3 = {Revisar en equipo el diseño antes de programarlo.},
+  titulo        = {Retrospectiva del Sprint 2},
+  etiqueta      = tab:retro2,
+}

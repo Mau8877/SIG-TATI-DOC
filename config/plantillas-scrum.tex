@@ -216,17 +216,16 @@
   \sc@add{%
     \SetRow{bg=scrumazul, fg=white, font=\bfseries}
     \SetCell[c=2]{c} Presentación del incremento & \\
-    \SetRow{bg=scrumclaro}
-    \SetCell{l} {{\centering\textbf{Función presentada}\par}\textcolor{scrumgris}{[Elemento de trabajo a presentar]}} &
-    \SetCell{l} {{\centering\textbf{Retroalimentación}\par}\textcolor{scrumgris}{[Preguntas y comentarios]}} \\}%
+    \SetRow{bg=scrumclaro, font=\bfseries}
+    \SetCell{c} Función presentada & \SetCell{c} Retroalimentación \\}%
   \sc@filas{\rv@funciones}{3}{\sc@par{}{}}%
   \sc@add{%
-    \SetRow{bg=scrumazul, fg=white}
-    \SetCell[c=2]{l} {{\centering\textbf{Tareas completadas}\par}{\footnotesize[Marque los elementos de trabajo como \enquote{Terminado} que cumplieron con los criterios de aceptación. Para los elementos que necesitan más trabajo, determine si pasarán al siguiente sprint o volverán al Product Backlog]\par}} & \\}%
+    \SetRow{bg=scrumazul, fg=white, font=\bfseries}
+    \SetCell[c=2]{c} Tareas completadas & \\}%
   \sc@filas{\rv@completadas}{3}{\sc@uno{}}%
   \sc@add{%
-    \SetRow{bg=scrumazul, fg=white}
-    \SetCell[c=2]{l} {{\centering\textbf{Para lo que viene}\par}{\footnotesize[Agregar elementos de acción para actualizar el Product Backlog y futuros sprints en relación al entorno del negocio]\par}} & \\}%
+    \SetRow{bg=scrumazul, fg=white, font=\bfseries}
+    \SetCell[c=2]{c} Para lo que viene & \\}%
   \sc@filas{\rv@siguiente}{3}{\sc@uno{}}%
   \sc@add{%
     \SetRow{bg=scrumazul}

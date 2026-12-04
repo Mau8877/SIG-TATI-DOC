@@ -10,17 +10,17 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
 
 \sprintbacklog{
   numero   = 3,
-  tiempo   = ,
-  inicio   = ,
-  fin      = ,
+  tiempo   = {2 semanas (58 hrs)},
+  inicio   = 26/10/2026,
+  fin      = 06/11/2026,
   tareas   = {
-    \tarea{CU14}{Buscar Biblioteca por Nombre}{}{}{Completado}
-    \tarea{CU15}{Filtrar Bibliotecas}{}{}{Completado}
-    \tarea{CU16}{Realizar Consultas Alfanuméricas}{}{}{Completado}
-    \tarea{CU17}{Realizar Consultas Espaciales}{}{}{Completado}
-    \tarea{CU18}{Registrar Nuevas Bibliotecas}{}{}{Completado}
-    \tarea{CU19}{Modificar Información de Bibliotecas}{}{}{Completado}
-    \tarea{CU20}{Actualizar Coordenadas Geográficas}{}{}{Completado}
+    \tarea{CU14}{Buscar Biblioteca por Nombre}{6 hrs}{}{Completado}
+    \tarea{CU15}{Filtrar Bibliotecas}{6 hrs}{}{Completado}
+    \tarea{CU16}{Realizar Consultas Alfanuméricas}{10 hrs}{}{Completado}
+    \tarea{CU17}{Realizar Consultas Espaciales}{14 hrs}{}{Completado}
+    \tarea{CU18}{Registrar Nuevas Bibliotecas}{8 hrs}{}{Completado}
+    \tarea{CU19}{Modificar Información de Bibliotecas}{6 hrs}{}{Completado}
+    \tarea{CU20}{Actualizar Coordenadas Geográficas}{8 hrs}{}{Completado}
   },
   titulo   = Sprint Backlog del Sprint 3,
   etiqueta = tab:12,
@@ -96,6 +96,65 @@ Desarrollar e implementar las funcionalidades de búsqueda, filtrado, consultas 
 
 \section{5.2 Daily Scrum}
 
+\clearpage
 \section{5.3 Sprint Review}
 
+\revision{
+  proyecto      = {SIG de las Bibliotecas de la UAGRM -- Revisión N.º 3},
+  objetivo      = {Presentar las búsquedas, consultas y la administración de las bibliotecas.},
+  lugar         = {Reunión virtual (Google Meet), 06/11/2026, 19:00},
+  participantes = {
+    \participante{Klara Crisel Delgado Rivero}{Product Owner}
+    \participante{Stephanie Noelia Silvestre Carrasco}{Scrum Master}
+    \participante{Andres Etienne Sanchez Sandy}{Developer}
+    \participante{Tatiana Chavez Melgar}{Developer}
+    \participante{Alejandro Contili}{Developer}
+  },
+  funciones     = {
+    \funcion{Búsqueda y filtrado de bibliotecas}{Permitir limpiar los filtros con un solo botón.}
+    \funcion{Consultas alfanuméricas y espaciales}{Resaltar en el mapa los resultados de cada consulta.}
+    \funcion{Registro y actualización de bibliotecas}{Confirmar antes de guardar nuevas coordenadas.}
+  },
+  completadas   = {
+    \elemento{CU14 Buscar Biblioteca por Nombre y CU15 Filtrar Bibliotecas: Terminados.}
+    \elemento{CU16 Realizar Consultas Alfanuméricas y CU17 Realizar Consultas Espaciales: Terminados.}
+    \elemento{CU18 Registrar Nuevas Bibliotecas y CU19 Modificar Información de Bibliotecas: Terminados.}
+    \elemento{CU20 Actualizar Coordenadas Geográficas: Terminado.}
+  },
+  siguiente     = {
+    \elemento{Recoger observaciones de los usuarios sobre el sistema.}
+    \elemento{Registrar como mejoras futuras las rutas y vías internas.}
+  },
+  titulo        = {Revisión del Sprint 3},
+  etiqueta      = tab:review3,
+}
+
+\clearpage
 \section{5.4 Sprint Retrospective}
+
+\retrospectiva{
+  proyecto      = {SIG de las Bibliotecas de la UAGRM -- Retrospectiva N.º 3},
+  objetivos     = {Evaluar el cierre del desarrollo del sistema y las lecciones aprendidas por el equipo.},
+  lugar         = {Reunión virtual (Google Meet)},
+  fecha         = 06/11/2026,
+  hora          = 20:00,
+  participantes = {
+    \item Klara Crisel Delgado Rivero
+    \item Stephanie Noelia Silvestre Carrasco
+    \item Andres Etienne Sanchez Sandy
+    \item Tatiana Chavez Melgar
+    \item Alejandro Contili
+  },
+  bien1 = {PostGIS facilitó la implementación de las consultas espaciales.},
+  bien2 = {El equipo resolvió las dudas en conjunto.},
+  bien3 = {La administración de bibliotecas quedó funcionando.},
+  bien4 = {Se completaron todos los casos de uso del proyecto.},
+  mal1 = {Las consultas espaciales tomaron más tiempo; se priorizaron las más usadas.},
+  mal2 = {Se detectaron errores de validación en los formularios; se corrigieron.},
+  mal3 = {La documentación se avanzó al final del sprint.},
+  mejora1 = {Documentar al mismo tiempo que se desarrolla.},
+  mejora2 = {Definir casos de prueba antes de programar.},
+  mejora3 = {Reservar tiempo para imprevistos en la planificación.},
+  titulo        = {Retrospectiva del Sprint 3},
+  etiqueta      = tab:retro3,
+}

@@ -10,15 +10,15 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
 
 \sprintbacklog{
   numero   = 1,
-  tiempo   = ,
-  inicio   = ,
-  fin      = ,
+  tiempo   = {2 semanas (46 hrs)},
+  inicio   = 28/09/2026,
+  fin      = 09/10/2026,
   tareas   = {
-    \tarea{CU01}{Organizar Información de Bibliotecas}{}{}{Completado}
-    \tarea{CU02}{Preparar Datos Geográficos}{}{}{Completado}
-    \tarea{CU03}{Validar Sistema de Referencia Espacial}{}{}{Completado}
-    \tarea{CU04}{Verificar Almacenamiento Geoespacial}{}{}{Completado}
-    \tarea{CU05}{Validar Registros de Bibliotecas}{}{}{Completado}
+    \tarea{CU01}{Organizar Información de Bibliotecas}{10 hrs}{}{Completado}
+    \tarea{CU02}{Preparar Datos Geográficos}{14 hrs}{}{Completado}
+    \tarea{CU03}{Validar Sistema de Referencia Espacial}{6 hrs}{}{Completado}
+    \tarea{CU04}{Verificar Almacenamiento Geoespacial}{8 hrs}{}{Completado}
+    \tarea{CU05}{Validar Registros de Bibliotecas}{8 hrs}{}{Completado}
   },
   titulo   = Sprint Backlog del Sprint 1,
   etiqueta = tab:10,
@@ -75,6 +75,66 @@ Organizar y preparar la información geográfica y alfanumérica de las bibliote
 
 \section{3.2 Daily Scrum}
 
+\clearpage
 \section{3.3 Sprint Review}
 
+\revision{
+  proyecto      = {SIG de las Bibliotecas de la UAGRM -- Revisión N.º 1},
+  objetivo      = {Revisar la información recopilada de las bibliotecas y su preparación para el almacenamiento geoespacial.},
+  lugar         = {Reunión virtual (Google Meet), 09/10/2026, 19:00},
+  participantes = {
+    \participante{Klara Crisel Delgado Rivero}{Product Owner}
+    \participante{Stephanie Noelia Silvestre Carrasco}{Scrum Master}
+    \participante{Andres Etienne Sanchez Sandy}{Developer}
+    \participante{Tatiana Chavez Melgar}{Developer}
+    \participante{Alejandro Contili}{Developer}
+  },
+  funciones     = {
+    \funcion{Información organizada de las bibliotecas}{Unificar la escritura de los horarios de atención.}
+    \funcion{Datos geográficos preparados en ArcMap 10.8}{Revisar la posición de algunos puntos sobre el mapa base.}
+    \funcion{Almacenamiento en PostgreSQL con PostGIS}{Conforme; mantener WGS 84 en todas las capas.}
+  },
+  completadas   = {
+    \elemento{CU01 Organizar Información de Bibliotecas: Terminado.}
+    \elemento{CU02 Preparar Datos Geográficos: Terminado.}
+    \elemento{CU03 Validar Sistema de Referencia Espacial: Terminado.}
+    \elemento{CU04 Verificar Almacenamiento Geoespacial: Terminado.}
+    \elemento{CU05 Validar Registros de Bibliotecas: Terminado.}
+  },
+  siguiente     = {
+    \elemento{Iniciar la visualización de las bibliotecas en el mapa web.}
+    \elemento{Completar los atributos pendientes de los registros.}
+  },
+  titulo        = {Revisión del Sprint 1},
+  etiqueta      = tab:review1,
+}
+
+\clearpage
 \section{3.4 Sprint Retrospective}
+
+\retrospectiva{
+  proyecto      = {SIG de las Bibliotecas de la UAGRM -- Retrospectiva N.º 1},
+  objetivos     = {Evaluar el trabajo del equipo en la preparación de los datos geográficos y acordar mejoras.},
+  lugar         = {Reunión virtual (Google Meet)},
+  fecha         = 09/10/2026,
+  hora          = 20:00,
+  participantes = {
+    \item Klara Crisel Delgado Rivero
+    \item Stephanie Noelia Silvestre Carrasco
+    \item Andres Etienne Sanchez Sandy
+    \item Tatiana Chavez Melgar
+    \item Alejandro Contili
+  },
+  bien1 = {El equipo recopiló la información de las bibliotecas a tiempo.},
+  bien2 = {La comunicación entre los integrantes fue constante.},
+  bien3 = {Se definió desde el inicio el sistema de referencia WGS 84.},
+  bien4 = {La base de datos geoespacial quedó organizada.},
+  mal1 = {Algunas bibliotecas tenían datos incompletos; se completaron consultando nuevamente.},
+  mal2 = {Hubo coordenadas imprecisas; se corrigieron comparándolas con el mapa base.},
+  mal3 = {La estimación de la digitalización fue menor al tiempo real.},
+  mejora1 = {Usar una plantilla única para registrar los datos en campo.},
+  mejora2 = {Verificar las coordenadas antes de cargarlas.},
+  mejora3 = {Dividir las tareas grandes en actividades más pequeñas.},
+  titulo        = {Retrospectiva del Sprint 1},
+  etiqueta      = tab:retro1,
+}
