@@ -45,18 +45,26 @@
   \ifx\hu@criterios\@empty
     \def\hu@criterios{\textcolor{scrumgris}{Lista de condiciones que deben cumplirse para que la historia se considere terminada.}}%
   \fi
-  \sc@abrir{\hu@titulo}{\hu@etiqueta}{Historia de usuario \hu@id}
-  \begin{tblr}{
+  \par\Needspace{10\baselineskip}%
+  \ifx\hu@titulo\@empty
+    \captionof{table}{Historia de usuario \hu@id}%
+  \else
+    \captionof{table}{\hu@titulo}%
+  \fi
+  \ifx\hu@etiqueta\@empty\else\label{\hu@etiqueta}\fi
+  \nopagebreak
+  \singlespacing\small
+  \begin{longtblr}[entry=none,label=none]{
       measure=vbox, hspan=minimal,
       width=\linewidth,
       colspec={X[115]X[46]X[380]X[130]X[128]},
       hlines={scrumborde}, vlines={scrumborde},
-      rowsep=2pt, colsep=4pt,
-      row{1,3,9,11,15}={bg=scrumazul, fg=white, font=\bfseries},
-      row{4,6}={bg=scrumclaro},
-      row{13,14}={bg=scrumclaro},
+      rowsep=1pt, colsep=3pt,
+      rowhead=4,
+      row{1,3}={bg=scrumazul, fg=white, font=\bfseries},
+      row{4,6,11,12}={bg=scrumclaro},
       cell{5-8}{1}={bg=scrumazul, fg=white, font=\bfseries},
-      cell{13,14}{1}={bg=scrumazul, fg=white, font=\bfseries},
+      cell{11}{1}={bg=scrumazul, fg=white, font=\bfseries},
     }
     \SetCell[c=5]{c} {\large Historia de usuario} &&&& \\
     \SetCell[c=5]{l} {\rule{0pt}{2.4ex}} &&&& \\
@@ -66,18 +74,21 @@
     \SetCell{r} Quiero : & \SetCell[c=4]{l} {\hu@quiero} &&& \\
     \SetCell{r} Para : & \SetCell[c=4]{l} {\hu@para} &&& \\
     \SetCell{r,h} Descripción: & \SetCell[c=4]{l,h} {\sc@alto{\hu@descripcion}{6ex}} &&& \\
-    \SetCell[c=5]{c} {Conversación/Reglas {\scriptsize(opcional)}} &&&& \\
-    \SetCell[c=5]{l} {\sc@alto{\hu@reglas}{1.6cm}} &&&& \\
-    \SetCell[c=5]{c} {Prototipo/Mockup {\scriptsize(opcional)}} &&&& \\
-    \SetCell[c=5]{c} {\sc@alto{\hu@mockup}{2.2cm}} &&&& \\
+    \SetCell[c=5]{l,h} {
+      {\centering\textbf{Conversación/Reglas}\par}\smallskip
+      \sc@alto{\hu@reglas}{1.6cm}
+    } &&&& \\
+    \SetCell[c=5]{c,h} {
+      {\centering\textbf{Prototipo/Mockup}\par}\smallskip
+      \sc@alto{\hu@mockup}{2.2cm}
+    } &&&& \\
     \SetCell[c=2]{c,m} {Criterios de\\ aceptación} && \SetCell[c=3]{l,h} {\hu@criterios} && \\
-    \SetCell[c=2]{c} Desarrollador && \SetCell[c=3]{l} {\hu@desarrollador} && \\
+    \SetCell[c=2]{c} Responsable asignado && \SetCell[c=3]{l} {\hu@desarrollador} && \\
     \SetCell[c=5]{c} {\rule{0pt}{1.6ex}} &&&& \\
-  \end{tblr}
-  \sc@cerrar
+  \end{longtblr}
+  \par
   \endgroup
 }
-
 % ---------------------------------------------------------------------
 %  2. RETROSPECTIVA DE SPRINT
 %     participantes={\item Nombre \item Nombre}

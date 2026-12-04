@@ -35,6 +35,528 @@ Desarrollar e implementar las funcionalidades de visualización geográfica de l
 
 \subsection{4.1.3 Historias de Usuario}
 
+\historiausuario{
+  id={HU-06},
+  nombre={CU06: Acceder a la aplicación web},
+  prioridad={Alta},
+  phu={Por estimar},
+  como={usuario},
+  quiero={acceder a la aplicación web desde un navegador},
+  para={consultar las funcionalidades geográficas disponibles},
+  descripcion={Al ingresar a la dirección publicada, la aplicación presenta su interfaz principal y comunica el estado de carga de los servicios. Las funciones visibles deben corresponder al acceso habilitado para cada usuario.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre la dirección publicada.
+      \item El navegador solicita la aplicación.
+      \item Se carga la estructura principal.
+      \item Aparece el encabezado y la navegación.
+      \item Se verifica la conexión con los servicios.
+      \item Se muestra el estado de carga inicial.
+      \item Se presenta la vista disponible.
+      \item El usuario elige una sección.
+      \item La aplicación abre la sección solicitada.
+      \item Un fallo genera un aviso comprensible.
+      \item El usuario puede reintentar la carga.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item La dirección debe ser válida y publicada.
+      \item La interfaz debe adaptarse al ancho disponible.
+      \item Las opciones visibles deben estar implementadas.
+      \item El acceso administrativo respeta los permisos configurados.
+      \item No se muestran credenciales ni secretos.
+      \item Carga y ausencia de datos son estados distintos.
+      \item Los errores no exponen trazas internas.
+      \item Reintentar no duplica operaciones.
+      \item La navegación conserva el contexto actual.
+      \item Un servicio desconectado no se declara disponible.
+      \item El acceso no depende de rutas locales.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU06 · Acceder a la aplicación web}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Cabecera & SIG Bibliotecas UAGRM | Inicio | Mapa | Tabla\\\hline
+    Estado & Cargando información... / Aplicación lista\\\hline
+    Vista & Mapa y panel inicial de bibliotecas\\\hline
+    Aviso & No se pudo conectar. [Reintentar]\\\hline
+    Acciones & [Abrir mapa] [Consultar tabla]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item La dirección publicada abre en navegador compatible.
+      \item La interfaz principal aparece sin superposiciones.
+      \item El sistema señala la carga inicial.
+      \item Al terminar la carga se muestra la vista inicial.
+      \item Un servicio caído genera un aviso legible.
+      \item El aviso ofrece reintentar.
+      \item Los errores no revelan datos sensibles.
+      \item Las opciones abren secciones implementadas.
+      \item La navegación conserva el contexto de la aplicación.
+      \item Las funciones administrativas respetan los permisos.
+      \item La interfaz sigue usable en anchos distintos.
+    \end{enumerate}},
+  desarrollador={Klara Crisel Delgado Rivero (Product Owner; definición y aceptación funcional)},
+  titulo={HU-06: Acceder a la aplicación web},
+  etiqueta={tab:hu06}
+}
+
+\historiausuario{
+  id={HU-07},
+  nombre={CU07: Visualizar el mapa digital},
+  prioridad={Alta},
+  phu={Por estimar},
+  como={usuario},
+  quiero={visualizar el mapa digital del área de estudio},
+  para={comprender la distribución de bibliotecas},
+  descripcion={La aplicación muestra un mapa navegable centrado en el área de estudio de Santa Cruz de la Sierra. El mapa sirve de base para representar las bibliotecas y las capas disponibles.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre la sección del mapa.
+      \item La aplicación solicita la vista cartográfica.
+      \item El mapa centra el área definida.
+      \item Se carga el fondo cartográfico configurado.
+      \item Aparecen los controles de navegación.
+      \item Se dibujan las capas habilitadas.
+      \item El usuario observa la extensión visible.
+      \item El usuario cambia escala o extensión.
+      \item El sistema actualiza la vista.
+      \item Un fallo del fondo muestra su estado.
+      \item El usuario puede reintentar la carga.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item La vista inicial corresponde al área del proyecto.
+      \item La escala mantiene una extensión válida.
+      \item Las capas usan la referencia espacial configurada.
+      \item El fondo no oculta las capas del sistema.
+      \item La falta del mapa base se informa.
+      \item No se representan ubicaciones inventadas.
+      \item El zoom actualiza la escala mostrada.
+      \item Navegar no borra registros cargados.
+      \item La extensión se redibuja tras cada cambio.
+      \item Se conserva atribución cartográfica requerida.
+      \item El mapa cabe en su panel de interfaz.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU07 · Visualizar el mapa digital}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Título & Mapa de bibliotecas UAGRM\\\hline
+    Vista & Área de Santa Cruz sobre mapa base\\\hline
+    Controles & [ + ] [ - ] [Arrastrar para desplazar]\\\hline
+    Capas & Bibliotecas | Otras capas disponibles\\\hline
+    Estado & Mapa cargado / Servicio no disponible\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item Se muestra un mapa del área de estudio definida.
+      \item El fondo carga cuando el servicio está disponible.
+      \item La vista inicial identifica Santa Cruz de la Sierra.
+      \item Las capas habilitadas aparecen sobre el mapa.
+      \item Acercar y alejar actualizan la escala.
+      \item Desplazar cambia el área visible.
+      \item La vista se redibuja tras la navegación.
+      \item Un fallo del fondo genera un aviso.
+      \item Se puede reintentar después del fallo.
+      \item Navegar no elimina capas cargadas.
+      \item La atribución de la fuente aparece cuando corresponde.
+    \end{enumerate}},
+  desarrollador={Andres Etienne Sanchez Sandy (Developer)},
+  titulo={HU-07: Visualizar el mapa digital},
+  etiqueta={tab:hu07}
+}
+
+\historiausuario{
+  id={HU-08},
+  nombre={CU08: Visualizar bibliotecas mediante marcadores},
+  prioridad={Alta},
+  phu={Por estimar},
+  como={usuario},
+  quiero={ver cada biblioteca como marcador en el mapa},
+  para={identificar sus ubicaciones registradas},
+  descripcion={La aplicación representa las ubicaciones válidas mediante símbolos puntuales sobre el mapa. Cada marcador conserva la relación con el registro y sus coordenadas geográficas.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre el mapa digital.
+      \item La aplicación solicita ubicaciones disponibles.
+      \item Se excluyen coordenadas inválidas.
+      \item Se convierten coordenadas al formato del mapa.
+      \item Se crea un punto por ubicación confirmada.
+      \item Se dibujan los marcadores sobre el fondo.
+      \item El usuario distingue los puntos visibles.
+      \item El usuario selecciona un marcador.
+      \item El sistema identifica su registro asociado.
+      \item Sin puntos, se muestra un estado vacío.
+      \item Al mover el mapa se actualizan los puntos.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Cada marcador representa una biblioteca registrada.
+      \item La posición procede de coordenadas guardadas.
+      \item No se muestran puntos con coordenadas inválidas.
+      \item El símbolo debe contrastar con el fondo.
+      \item Cada marcador conserva el ID de biblioteca.
+      \item Ubicaciones ausentes se informan aparte.
+      \item La representación no desplaza coordenadas arbitrariamente.
+      \item Se usa el CRS de visualización configurado.
+      \item Un punto seleccionado se asocia a su registro.
+      \item Vacío y error de carga son estados distintos.
+      \item El total coincide con puntos válidos visibles.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU08 · Visualizar bibliotecas mediante marcadores}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Mapa & Fondo cartográfico del área de estudio\\\hline
+    Símbolos & [● Biblioteca A] [● Biblioteca B]\\\hline
+    Selección & Marcador activo resaltado\\\hline
+    Sin datos & No hay ubicaciones válidas para mostrar\\\hline
+    Resumen & Marcadores visibles: [N]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item Cada ubicación válida aparece como marcador.
+      \item Su posición coincide con las coordenadas almacenadas.
+      \item Coordenadas inválidas no generan puntos.
+      \item Los símbolos se distinguen del mapa base.
+      \item Cada marcador conserva el ID de biblioteca.
+      \item Al seleccionar un punto se identifica el registro correcto.
+      \item El estado vacío informa si no hay ubicaciones.
+      \item Un error no se presenta como lista vacía.
+      \item Los puntos se actualizan al mover el mapa.
+      \item El total coincide con registros válidos visibles.
+      \item La representación no altera las coordenadas.
+    \end{enumerate}},
+  desarrollador={Tatiana Chavez Melgar (Developer)},
+  titulo={HU-08: Visualizar bibliotecas mediante marcadores},
+  etiqueta={tab:hu08}
+}
+
+\historiausuario{
+  id={HU-09},
+  nombre={CU09: Consultar información de una biblioteca},
+  prioridad={Alta},
+  phu={Por estimar},
+  como={usuario},
+  quiero={seleccionar una biblioteca y consultar sus datos},
+  para={conocer sus características registradas},
+  descripcion={Al seleccionar un marcador, la aplicación muestra una ficha con los atributos disponibles del registro asociado. Los datos ausentes se señalan sin inferir información.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Selecciona un marcador del mapa.
+      \item Se obtiene el ID asociado.
+      \item Se consultan sus atributos registrados.
+      \item Se verifica el ID de respuesta.
+      \item Se abre una ficha junto al mapa.
+      \item Se muestra el nombre y datos disponibles.
+      \item Los campos ausentes se identifican.
+      \item Se presenta ubicación si está registrada.
+      \item El usuario cierra o cambia la selección.
+      \item La ficha se actualiza al elegir otro punto.
+      \item Un fallo informa y permite reintentar.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item La ficha corresponde al marcador seleccionado.
+      \item El ID asocia geometría y atributos.
+      \item Solo se muestran datos disponibles.
+      \item Campos vacíos indican dato no disponible.
+      \item No se infieren direcciones desde coordenadas.
+      \item Cambiar marcador actualiza la ficha.
+      \item Cerrar ficha no modifica el registro.
+      \item Un error conserva el mapa visible.
+      \item La ficha identifica claramente la biblioteca.
+      \item Permisos restringen datos administrativos.
+      \item El contenido se mantiene legible.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU09 · Consultar información de una biblioteca}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Mapa & Marcador seleccionado y resaltado\\\hline
+    Ficha & Biblioteca: [Nombre registrado]\\\hline
+    Ubicación & Facultad | Sede | Edificio\\\hline
+    Servicios & Horario | Servicios disponibles\\\hline
+    Acciones & [Cerrar] [Seleccionar otra]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item Seleccionar un marcador abre su ficha.
+      \item El nombre coincide con el registro asociado.
+      \item Los atributos proceden del registro consultado.
+      \item Campos vacíos aparecen como no disponibles.
+      \item Otra selección actualiza la ficha.
+      \item Cerrar ficha no recarga el mapa.
+      \item Un fallo muestra aviso y permite reintentar.
+      \item El ID consultado coincide con el marcador.
+      \item No se muestran valores inferidos.
+      \item La ficha se lee en la vista de escritorio.
+      \item Los permisos limitan datos restringidos.
+    \end{enumerate}},
+  desarrollador={Tatiana Chavez Melgar (Developer)},
+  titulo={HU-09: Consultar información de una biblioteca},
+  etiqueta={tab:hu09}
+}
+
+\historiausuario{
+  id={HU-10},
+  nombre={CU10: Visualizar tabla de bibliotecas},
+  prioridad={Alta},
+  phu={Por estimar},
+  como={usuario},
+  quiero={consultar las bibliotecas en una tabla organizada},
+  para={revisar sus atributos alfanuméricos con claridad},
+  descripcion={La aplicación presenta los registros disponibles en una tabla vinculada al conjunto de bibliotecas. La vista distingue carga, resultados vacíos y errores de consulta.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre la sección de registros.
+      \item Se solicita el conjunto de bibliotecas.
+      \item Se muestra el indicador de carga.
+      \item Se valida la estructura recibida.
+      \item Se construyen las columnas configuradas.
+      \item Cada fila representa un registro.
+      \item Los valores vacíos se identifican.
+      \item El usuario revisa las filas.
+      \item Se informa la cantidad cargada.
+      \item Sin filas, se indica estado vacío.
+      \item Un fallo ofrece aviso y reintento.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Cada fila corresponde a un registro único.
+      \item Las columnas usan nombres comprensibles.
+      \item Solo se muestran atributos habilitados.
+      \item Los valores reflejan los datos recibidos.
+      \item Vacío y error de carga se distinguen.
+      \item No se crean filas desde valores nulos.
+      \item La cantidad coincide con las filas recibidas.
+      \item La tabla se ajusta al ancho de vista.
+      \item Los permisos aplican en esta vista.
+      \item Un fallo ofrece una acción posible.
+      \item La tabla refleja la información recibida vigente.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU10 · Visualizar tabla de bibliotecas}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Tabla de bibliotecas & [Buscar] [Filtros]\\\hline
+    Columnas & Nombre | Facultad | Sede | Edificio | Piso\\\hline
+    Fila & Biblioteca A | Facultad | Campus | Edificio | Piso\\\hline
+    Estado & Cargando / Sin registros / Error\\\hline
+    Resumen & Registros encontrados: [N]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item La sección muestra la tabla de bibliotecas.
+      \item Cada fila representa una biblioteca consultada.
+      \item Los encabezados describen los atributos visibles.
+      \item Los valores coinciden con la respuesta del servicio.
+      \item Los campos vacíos aparecen como no disponibles.
+      \item La cantidad total coincide con las filas.
+      \item El indicador aparece durante la carga.
+      \item La vista vacía aparece sin registros.
+      \item Un fallo permite reintentar la consulta.
+      \item La tabla no se desborda en escritorio.
+      \item Se respetan los permisos definidos.
+    \end{enumerate}},
+  desarrollador={Alejandro Contili (Developer)},
+  titulo={HU-10: Visualizar tabla de bibliotecas},
+  etiqueta={tab:hu10}
+}
+
+\historiausuario{
+  id={HU-11},
+  nombre={CU11: Visualizar leyenda cartográfica},
+  prioridad={Media},
+  phu={Por estimar},
+  como={usuario},
+  quiero={consultar una leyenda que explique los símbolos},
+  para={interpretar los elementos representados en el mapa},
+  descripcion={La interfaz muestra una leyenda asociada a las capas y estilos cartográficos activos. Sus entradas describen los símbolos que realmente utiliza el mapa.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre la vista del mapa.
+      \item La aplicación lee capas y estilos.
+      \item Se generan las entradas configuradas.
+      \item Cada símbolo aparece con su descripción.
+      \item El usuario compara símbolos y mapa.
+      \item El usuario cambia visibilidad de capa.
+      \item La leyenda refleja el estado actualizado.
+      \item El usuario abre o contrae la leyenda.
+      \item Sin entradas, se informa el estado.
+      \item Cerrar leyenda conserva el mapa.
+      \item Cambios de estilo actualizan las entradas.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item La leyenda corresponde a estilos reales.
+      \item Todo símbolo visible tiene descripción.
+      \item Las entradas reflejan las capas activas.
+      \item El nombre coincide con la etiqueta configurada.
+      \item No se inventan categorías cartográficas.
+      \item Colores y formas deben ser distinguibles.
+      \item El marcador de biblioteca tiene explicación.
+      \item Ocultar leyenda no quita capas.
+      \item Cambiar visibilidad actualiza la leyenda.
+      \item Una leyenda vacía no oculta el mapa.
+      \item El contenido debe ser legible.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU11 · Visualizar leyenda cartográfica}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Leyenda cartográfica & [−] [Cerrar]\\\hline
+    ● & Biblioteca registrada\\\hline
+    ■ & Capa de referencia\\\hline
+    Símbolo & Correspondencia con estilo configurado\\\hline
+    Panel & Entradas de capas visibles\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item El mapa presenta una leyenda accesible.
+      \item Cada entrada incluye símbolo y descripción.
+      \item Los símbolos coinciden con el estilo del mapa.
+      \item Los nombres coinciden con las etiquetas de capa.
+      \item No aparecen categorías inexistentes.
+      \item La leyenda se actualiza al cambiar capas.
+      \item Abrir y cerrar no altera datos cartográficos.
+      \item El estado vacío se comunica claramente.
+      \item Los símbolos contrastan con el fondo.
+      \item La leyenda cabe en su panel.
+      \item Cerrar la leyenda conserva los marcadores.
+    \end{enumerate}},
+  desarrollador={Alejandro Contili (Developer)},
+  titulo={HU-11: Visualizar leyenda cartográfica},
+  etiqueta={tab:hu11}
+}
+
+\historiausuario{
+  id={HU-12},
+  nombre={CU12: Activar y desactivar capas geográficas},
+  prioridad={Media},
+  phu={Por estimar},
+  como={usuario},
+  quiero={controlar la visibilidad de las capas geográficas},
+  para={consultar solo la información visual que necesito},
+  descripcion={El usuario modifica la visibilidad de las capas configuradas desde un panel de control. La selección actualiza el mapa y la leyenda sin modificar los registros.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre el panel de capas.
+      \item Se listan las capas disponibles.
+      \item Cada capa muestra su estado.
+      \item Activa una capa deshabilitada.
+      \item La aplicación dibuja sus elementos.
+      \item Desactiva una capa activa.
+      \item La aplicación retira sus elementos de la vista.
+      \item La leyenda refleja la visibilidad.
+      \item El usuario cambia otra capa.
+      \item La selección se conserva durante la vista.
+      \item Un fallo de capa se informa.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Solo se controlan capas configuradas.
+      \item Los nombres coinciden con las capas reales.
+      \item La visibilidad no altera los datos guardados.
+      \item Desactivar una capa no elimina registros.
+      \item El estado activo debe distinguirse claramente.
+      \item La leyenda refleja las capas visibles.
+      \item La falla de una capa no bloquea las demás.
+      \item Dependencias respetan la configuración del mapa.
+      \item Las capas restringidas no se ofrecen al usuario.
+      \item La selección dura mientras la vista esté activa.
+      \item Se informa si ninguna capa está visible.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU12 · Activar y desactivar capas geográficas}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Control de capas & Capas del mapa\\\hline
+    [x] & Bibliotecas\\\hline
+    [ ] & Capa de referencia\\\hline
+    [x] & Límite del área\\\hline
+    Leyenda & Actualizada según selección\\\hline
+    Acciones & [Aplicar] [Cerrar panel]\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item El panel lista capas disponibles.
+      \item Cada capa muestra su estado activo o inactivo.
+      \item Activar una capa dibuja sus elementos.
+      \item Desactivar una capa oculta sus elementos.
+      \item Los datos almacenados permanecen intactos.
+      \item La leyenda refleja el estado visible.
+      \item Un fallo se informa junto a la capa.
+      \item Otras capas siguen funcionando tras una falla.
+      \item Se ocultan capas no autorizadas.
+      \item La selección permanece en la vista activa.
+      \item Se informa cuando ninguna capa está visible.
+    \end{enumerate}},
+  desarrollador={Stephanie Noelia Silvestre Carrasco (Scrum Master; coordinación de validación funcional)},
+  titulo={HU-12: Activar y desactivar capas geográficas},
+  etiqueta={tab:hu12}
+}
+
+\historiausuario{
+  id={HU-13},
+  nombre={CU13: Navegar por el mapa digital},
+  prioridad={Media},
+  phu={Por estimar},
+  como={usuario},
+  quiero={acercar, alejar y desplazarme por el mapa},
+  para={explorar ubicaciones con el nivel de detalle requerido},
+  descripcion={El usuario cambia la escala y la extensión del mapa mediante controles e interacciones compatibles con el dispositivo. Las capas y marcadores se actualizan para la nueva vista.},
+  reglas={\textbf{Flujo general}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Abre el mapa en su extensión inicial.
+      \item Selecciona acercar.
+      \item La escala del mapa aumenta.
+      \item Selecciona alejar.
+      \item La escala del mapa disminuye.
+      \item Arrastra para desplazar la vista.
+      \item Se actualizan los límites visibles.
+      \item Las capas se redibujan.
+      \item Usa rueda o gesto compatible.
+      \item Se aplican límites de escala configurados.
+      \item Continúa explorando las ubicaciones.
+    \end{enumerate}
+    \textbf{Reglas de negocio}\par
+    \begin{enumerate}[leftmargin=*,nosep]
+      \item Acercar y alejar deben estar disponibles.
+      \item El mapa conserva el centro apropiado.
+      \item La escala respeta límites configurados.
+      \item Desplazar no altera coordenadas guardadas.
+      \item Las capas permanecen activas al navegar.
+      \item Los marcadores conservan su asociación.
+      \item Navegar no modifica atributos.
+      \item Rueda o tacto funciona donde se admita.
+      \item El mapa se recupera en los límites.
+      \item Los controles no ocultan contenido esencial.
+      \item La vista funciona en dispositivos soportados.
+    \end{enumerate}},
+  mockup={\fbox{\begin{minipage}{0.94\linewidth}\centering\scriptsize
+    \textbf{CU13 · Navegar por el mapa digital}\\[2pt]
+    \begin{tabular}{|p{0.22\linewidth}|p{0.64\linewidth}|}\hline
+    Mapa & Vista cartográfica con bibliotecas\\\hline
+    Zoom & [ + ] [ − ]\\\hline
+    Desplazar & Arrastrar mapa / gesto táctil\\\hline
+    Escala & [Nivel actual]\\\hline
+    Capas & Visibilidad conservada\\\hline
+    \end{tabular}
+  \end{minipage}}},
+  criterios={\begin{enumerate}[leftmargin=*,nosep]
+      \item Acercar amplía la escala del mapa.
+      \item Alejar reduce la escala.
+      \item Arrastrar cambia la extensión geográfica.
+      \item Los marcadores conservan su posición relativa.
+      \item Las capas activas permanecen visibles.
+      \item La navegación no modifica registros.
+      \item No se rebasa el límite de escala.
+      \item Rueda o gesto responde en dispositivos compatibles.
+      \item Los controles son visibles y utilizables.
+      \item La vista se actualiza después del movimiento.
+      \item La navegación funciona en tamaños soportados.
+    \end{enumerate}},
+  desarrollador={Andres Etienne Sanchez Sandy (Developer)},
+  titulo={HU-13: Navegar por el mapa digital},
+  etiqueta={tab:hu13}
+}
+
+
 \subsection{4.1.4 Sprint Backlog}
 
 \subsection{4.1.5 Diseño de la Interfaz del Sistema}
