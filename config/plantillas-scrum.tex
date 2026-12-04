@@ -1,0 +1,247 @@
+% =====================================================================
+%  TABLAS MODELO DE SCRUM
+%    \historiausuario{...}   \retrospectiva{...}   \sprintbacklog{...}   \revision{...}
+%  Ejemplos para copiar: recursos/tablas/modelo-*.tex
+%  Todos los campos son opcionales: lo que no pongas queda en blanco.
+% =====================================================================
+\usepackage{tabularray}
+\UseTblrLibrary{varwidth}
+\usepackage{pgfkeys}
+
+\definecolor{scrumazul}{HTML}{00B0F0}
+\definecolor{scrumclaro}{HTML}{DEEAF6}
+\definecolor{scrumborde}{HTML}{9CC2E5}
+\definecolor{scrumgris}{HTML}{A6A6A6}
+
+\makeatletter
+% Declara campos de texto: \sc@campos{prefijo}{lista}
+\newcommand{\sc@campos}[2]{%
+  \@for\sc@c:=#2\do{%
+    \edef\sc@tmp{\noexpand\pgfkeys{/#1/\sc@c/.store in=\expandafter\noexpand\csname #1@\sc@c\endcsname}}%
+    \sc@tmp}}
+% Vacía los campos antes de cada tabla
+\newcommand{\sc@limpiar}[2]{%
+  \@for\sc@c:=#2\do{\expandafter\let\csname #1@\sc@c\endcsname\@empty}}
+% Contenido del campo, o un espacio de la altura indicada si está vacío
+\newcommand{\sc@alto}[2]{\ifx#1\@empty\rule[\dimexpr1.6ex-#2\relax]{0pt}{#2}\else#1\fi}
+% Título y etiqueta comunes
+\newcommand{\sc@abrir}[3]{%
+  \begin{table}[H]%
+    \ifx#1\@empty\caption{#3}\else\caption{#1}\fi
+    \ifx#2\@empty\else\label{#2}\fi
+    \singlespacing\small}
+\newcommand{\sc@cerrar}{\end{table}}
+
+% ---------------------------------------------------------------------
+%  1. HISTORIA DE USUARIO
+% ---------------------------------------------------------------------
+\def\sc@hulista{titulo,etiqueta,id,nombre,prioridad,phu,como,quiero,para,descripcion,reglas,mockup,criterios,desarrollador}
+\sc@campos{hu}{\sc@hulista}
+
+\newcommand{\historiausuario}[1]{%
+  \begingroup
+  \sc@limpiar{hu}{\sc@hulista}%
+  \pgfkeys{/hu/.cd,#1}%
+  \ifx\hu@criterios\@empty
+    \def\hu@criterios{\textcolor{scrumgris}{Lista de condiciones que deben cumplirse para que la historia se considere terminada.}}%
+  \fi
+  \sc@abrir{\hu@titulo}{\hu@etiqueta}{Historia de usuario \hu@id}
+  \begin{tblr}{
+      measure=vbox, hspan=minimal,
+      width=\linewidth,
+      colspec={X[115]X[46]X[380]X[130]X[128]},
+      hlines={scrumborde}, vlines={scrumborde},
+      rowsep=2pt, colsep=4pt,
+      row{1,3,9,11,15}={bg=scrumazul, fg=white, font=\bfseries},
+      row{4,6}={bg=scrumclaro},
+      row{13,14}={bg=scrumclaro},
+      cell{5-8}{1}={bg=scrumazul, fg=white, font=\bfseries},
+      cell{13,14}{1}={bg=scrumazul, fg=white, font=\bfseries},
+    }
+    \SetCell[c=5]{c} {\large Historia de usuario} &&&& \\
+    \SetCell[c=5]{l} {\rule{0pt}{2.4ex}} &&&& \\
+    \SetCell{c} Id. & \SetCell[c=2]{c} Nombre corto de HU && \SetCell{c} Prioridad & \SetCell{c} PHU \\
+    {\sc@alto{\hu@id}{2.2ex}} & \SetCell[c=2]{l} {\hu@nombre} && {\hu@prioridad} & {\hu@phu} \\
+    \SetCell{r} Como : & \SetCell[c=4]{l} {\hu@como} &&& \\
+    \SetCell{r} Quiero : & \SetCell[c=4]{l} {\hu@quiero} &&& \\
+    \SetCell{r} Para : & \SetCell[c=4]{l} {\hu@para} &&& \\
+    \SetCell{r,h} Descripción: & \SetCell[c=4]{l,h} {\sc@alto{\hu@descripcion}{6ex}} &&& \\
+    \SetCell[c=5]{c} {Conversación/Reglas {\scriptsize(opcional)}} &&&& \\
+    \SetCell[c=5]{l} {\sc@alto{\hu@reglas}{1.6cm}} &&&& \\
+    \SetCell[c=5]{c} {Prototipo/Mockup {\scriptsize(opcional)}} &&&& \\
+    \SetCell[c=5]{c} {\sc@alto{\hu@mockup}{2.2cm}} &&&& \\
+    \SetCell[c=2]{c,m} {Criterios de\\ aceptación} && \SetCell[c=3]{l,h} {\hu@criterios} && \\
+    \SetCell[c=2]{c} Desarrollador && \SetCell[c=3]{l} {\hu@desarrollador} && \\
+    \SetCell[c=5]{c} {\rule{0pt}{1.6ex}} &&&& \\
+  \end{tblr}
+  \sc@cerrar
+  \endgroup
+}
+
+% ---------------------------------------------------------------------
+%  2. RETROSPECTIVA DE SPRINT
+%     participantes={\item Nombre \item Nombre}
+%     bien1..bien5, mal1..mal5, mejora1..mejora6
+% ---------------------------------------------------------------------
+\def\sc@rtlista{titulo,etiqueta,proyecto,objetivos,lugar,fecha,hora,participantes,bien1,bien2,bien3,bien4,bien5,mal1,mal2,mal3,mal4,mal5,mejora1,mejora2,mejora3,mejora4,mejora5,mejora6}
+\sc@campos{rt}{\sc@rtlista}
+
+\newcommand{\sc@linea}[1]{\expandafter\sc@alto\csname rt@#1\endcsname{2ex}}
+
+\newcommand{\retrospectiva}[1]{%
+  \begingroup
+  \sc@limpiar{rt}{\sc@rtlista}%
+  \pgfkeys{/rt/.cd,#1}%
+  \ifx\rt@participantes\@empty \def\rt@participantes{\item \item}\fi
+  \sc@abrir{\rt@titulo}{\rt@etiqueta}{Retrospectiva de Sprint}
+  \begin{tblr}{
+      measure=vbox, hspan=minimal,
+      width=\linewidth,
+      colspec={X[118,m]X[43]X[250]X[148]X[187]},
+      hlines={scrumborde}, vlines={scrumborde},
+      rowsep=1.5pt, colsep=4pt,
+      row{1,6,12,18,25}={bg=scrumazul, fg=white, font=\bfseries},
+      cell{7,13,19}{1}={bg=scrumazul, fg=white, font=\bfseries},
+    }
+    \SetCell[c=5]{c} {\large Retrospectiva de Sprint} &&&& \\
+    \SetCell[c=5]{l} {\textbf{Nombre del proyecto y número de retrospectiva:}\\ \sc@alto{\rt@proyecto}{2.2ex}} &&&& \\
+    \SetCell[c=5]{l} {\textbf{Objetivos de la retrospectiva:}\\ \sc@alto{\rt@objetivos}{2.2ex}} &&&& \\
+    \SetCell[c=2]{r} {\textbf{Lugar, Fecha y hora:}} && {\rt@lugar} & {\rt@fecha} & {\rt@hora} \\
+    \SetCell[c=5]{l} {\textbf{Participantes}
+      \begin{itemize}[leftmargin=2.5em, nosep]\rt@participantes\end{itemize}} &&&& \\
+    \SetCell[c=5]{c} Discusión &&&& \\
+    \SetCell[r=6]{c,m} {¿Qué salió bien?} & \SetCell[c=4]{l} {\sc@linea{bien1}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{bien2}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{bien3}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{bien4}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{bien5}} &&& \\
+    & \SetCell[c=4]{l} {\rule{0pt}{2ex}} &&& \\
+    \SetCell[r=6]{c,m} {¿Qué no salió bien?\\ {\mdseries\scriptsize Qué problemas se encontraron y cómo esos problemas fueron (o no fueron) resueltos\par}} & \SetCell[c=4]{l} {\sc@linea{mal1}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{mal2}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{mal3}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{mal4}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{mal5}} &&& \\
+    & \SetCell[c=4]{l} {\rule{0pt}{2ex}} &&& \\
+    \SetCell[r=7]{c,m} {¿Qué debemos cambiar para mejorar?} & \SetCell[c=4]{l} {\sc@linea{mejora1}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{mejora2}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{mejora3}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{mejora4}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{mejora5}} &&& \\
+    & \SetCell[c=4]{l} {\sc@linea{mejora6}} &&& \\
+    & \SetCell[c=4]{l} {\rule{0pt}{2ex}} &&& \\
+  \end{tblr}
+  \sc@cerrar
+  \endgroup
+}
+
+% ---------------------------------------------------------------------
+%  3. SPRINT BACKLOG  (tantas filas como \tarea escribas)
+%     tareas={\tarea{Id}{Tarea}{Estimación}{Responsable}{Estado} ...}
+% ---------------------------------------------------------------------
+\def\sc@sblista{titulo,etiqueta,numero,tiempo,inicio,fin,tareas}
+\sc@campos{sb}{\sc@sblista}
+
+\def\sc@filavacia{{\rule{0pt}{2.2ex}} & \SetCell[c=2]{l} && & & \\}
+\newcommand{\sc@agregar}[5]{%
+  \g@addto@macro\sc@cuerpo{{#1} & \SetCell[c=2]{l} {#2} && {#3} & {#4} & {#5} \\}}
+
+\newcommand{\sprintbacklog}[1]{%
+  \begingroup
+  \sc@limpiar{sb}{\sc@sblista}%
+  \pgfkeys{/sb/.cd,#1}%
+  \gdef\sc@cuerpo{}%
+  \ifx\sb@tareas\@empty
+    \@tfor\sc@n:=1234567\do{\expandafter\g@addto@macro\expandafter\sc@cuerpo\expandafter{\sc@filavacia}}%
+  \else
+    \let\tarea\sc@agregar \sb@tareas
+  \fi
+  \sc@abrir{\sb@titulo}{\sb@etiqueta}{Sprint Backlog \sb@numero}
+  \begin{tblr}[expand=\sc@cuerpo]{
+      width=\linewidth,
+      colspec={X[64]X[328]X[98]X[100]X[114]X[96]},
+      hlines={scrumborde}, vlines={scrumborde},
+      rowsep=2.5pt, colsep=4pt,
+      row{even}={bg=scrumclaro},
+      row{1,4,Z}={bg=scrumazul, fg=white, font=\bfseries},
+      cell{5-Y}{1}={font=\bfseries},
+    }
+    \SetCell[c=6]{c} {\large Sprint Backlog} &&&&& \\
+    \SetCell[c=2]{l} {Sprint número : \sb@numero} && \SetCell[c=4]{l} {Tiempo programado : \sb@tiempo} &&& \\
+    \SetCell[c=2]{l} {Fecha de inicio del Sprint : \sb@inicio} && \SetCell[c=4]{l} {Fecha de finalización del Sprint: \sb@fin} &&& \\
+    \SetCell{c} Id & \SetCell[c=2]{c} Tarea && \SetCell{c} Estimación & \SetCell{c} Responsable & \SetCell{c} Estado \\
+    \sc@cuerpo
+    \SetCell[c=6]{c} {\rule{0pt}{2ex}} &&&&& \\
+  \end{tblr}
+  \sc@cerrar
+  \endgroup
+}
+% ---------------------------------------------------------------------
+%  4. REVISIÓN DE SPRINT  (tantas filas como escribas en cada lista)
+%     participantes={\participante{Nombre}{Rol} ...}
+%     funciones={\funcion{Función presentada}{Retroalimentación} ...}
+%     completadas={\elemento{Texto} ...}   siguiente={\elemento{Texto} ...}
+% ---------------------------------------------------------------------
+\def\sc@rvlista{titulo,etiqueta,proyecto,objetivo,lugar,participantes,funciones,completadas,siguiente}
+\sc@campos{rv}{\sc@rvlista}
+
+\newcommand{\sc@par}[2]{\g@addto@macro\sc@cuerpo{{#1\rule{0pt}{2ex}} & {#2} \\}}
+\newcommand{\sc@uno}[1]{\g@addto@macro\sc@cuerpo{\SetCell[c=2]{l} {#1\rule{0pt}{2ex}} & \\}}
+% Filas de una lista; si está vacía, #2 filas en blanco con #3
+\newcommand{\sc@filas}[3]{%
+  \ifx#1\@empty
+    \count@=#2\relax
+    \@whilenum\count@>\z@\do{#3\advance\count@\m@ne}%
+  \else #1\fi}
+\newcommand{\sc@add}[1]{\g@addto@macro\sc@cuerpo{#1}}
+
+\newcommand{\revision}[1]{%
+  \begingroup
+  \sc@limpiar{rv}{\sc@rvlista}%
+  \pgfkeys{/rv/.cd,#1}%
+  \let\participante\sc@par
+  \let\funcion\sc@par
+  \let\elemento\sc@uno
+  \gdef\sc@cuerpo{}%
+  \sc@add{%
+    \SetRow{bg=scrumazul, fg=white, font=\bfseries}
+    \SetCell[c=2]{c} {\large Revisión de Sprint} & \\
+    \SetCell[c=2]{l} {\textbf{Nombre del proyecto y número de revisión:}\\ \sc@alto{\rv@proyecto}{2.2ex}} & \\
+    \SetCell[c=2]{l} {\textbf{Objetivo de la revisión:}\\ \sc@alto{\rv@objetivo}{2.2ex}} & \\
+    \SetCell[c=2]{l} {\textbf{Lugar, fecha, hora:} \rv@lugar} & \\
+    \SetRow{bg=scrumazul, fg=white, font=\bfseries}
+    \SetCell[c=2]{c} Participantes & \\
+    \SetRow{bg=scrumclaro, font=\bfseries}
+    \SetCell{c} Nombre & \SetCell{c} Rol \\}%
+  \sc@filas{\rv@participantes}{2}{\sc@par{}{}}%
+  \sc@add{%
+    \SetRow{bg=scrumazul, fg=white, font=\bfseries}
+    \SetCell[c=2]{c} Presentación del incremento & \\
+    \SetRow{bg=scrumclaro}
+    \SetCell{l} {{\centering\textbf{Función presentada}\par}\textcolor{scrumgris}{[Elemento de trabajo a presentar]}} &
+    \SetCell{l} {{\centering\textbf{Retroalimentación}\par}\textcolor{scrumgris}{[Preguntas y comentarios]}} \\}%
+  \sc@filas{\rv@funciones}{3}{\sc@par{}{}}%
+  \sc@add{%
+    \SetRow{bg=scrumazul, fg=white}
+    \SetCell[c=2]{l} {{\centering\textbf{Tareas completadas}\par}{\footnotesize[Marque los elementos de trabajo como \enquote{Terminado} que cumplieron con los criterios de aceptación. Para los elementos que necesitan más trabajo, determine si pasarán al siguiente sprint o volverán al Product Backlog]\par}} & \\}%
+  \sc@filas{\rv@completadas}{3}{\sc@uno{}}%
+  \sc@add{%
+    \SetRow{bg=scrumazul, fg=white}
+    \SetCell[c=2]{l} {{\centering\textbf{Para lo que viene}\par}{\footnotesize[Agregar elementos de acción para actualizar el Product Backlog y futuros sprints en relación al entorno del negocio]\par}} & \\}%
+  \sc@filas{\rv@siguiente}{3}{\sc@uno{}}%
+  \sc@add{%
+    \SetRow{bg=scrumazul}
+    \SetCell[c=2]{c} {\rule{0pt}{2ex}} & \\}%
+  \sc@abrir{\rv@titulo}{\rv@etiqueta}{Revisión de Sprint}
+  \begin{tblr}[expand=\sc@cuerpo]{
+      measure=vbox, hspan=minimal,
+      width=\linewidth,
+      colspec={X[313]X[369]},
+      hlines={scrumborde}, vlines={scrumborde},
+      rowsep=1.5pt, colsep=4pt,
+    }
+    \sc@cuerpo
+  \end{tblr}
+  \sc@cerrar
+  \endgroup
+}
+\makeatother

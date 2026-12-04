@@ -91,6 +91,15 @@
   \renewcommand{\appendixname}{Apéndice}%
 }
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+% Índices de tablas y figuras: "Tabla 1. Nombre" y "Figura 1. Nombre"
+\renewcommand{\cfttabpresnum}{\tablename~}
+\renewcommand{\cfttabaftersnum}{.}
+\renewcommand{\cftfigpresnum}{\figurename~}
+\renewcommand{\cftfigaftersnum}{.}
+\setlength{\cfttabnumwidth}{4.6em}
+\setlength{\cftfignumwidth}{5em}
+\setlength{\cfttabindent}{0pt}
+\setlength{\cftfigindent}{0pt}
 
 % --- Referencias: sangría francesa de 1.27 cm ---
 \setlength{\bibhang}{\sangriaapa}
